@@ -6,6 +6,7 @@ import mallImg from "@/assets/mall-village.jpg";
 import aboutImg from "@/assets/about-architecture.jpg";
 import heroImg from "@/assets/hero-complex.jpg";
 import residencesImg from "@/assets/residences-interior.jpg";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -32,15 +33,16 @@ const articles: { date: string; category: Exclude<Cat, "All">; title: string; ex
 ];
 
 function NewsPage() {
+  const { t } = useT();
   const [cat, setCat] = useState<Cat>("All");
   const list = articles.filter(a => cat === "All" || a.category === cat);
 
   return (
     <>
       <SectionHero
-        eyebrow="News & events"
-        title="What's happening at Vinex Park."
-        subtitle="Construction milestones, new tenants, community events and announcements — all in one place."
+        eyebrow={t("News & events")}
+        title={t("What's happening at Vinex Park.")}
+        subtitle={t("Construction milestones, new tenants, community events and announcements — all in one place.")}
         image={mallImg}
       />
 
@@ -54,7 +56,7 @@ function NewsPage() {
                 cat === c ? "bg-charcoal text-cream border-charcoal" : "border-border hover:border-gold hover:text-gold"
               }`}
             >
-              {c}
+              {t(c)}
             </button>
           ))}
         </div>
@@ -63,16 +65,16 @@ function NewsPage() {
           {list.map((a) => (
             <article key={a.title} className="bg-card border border-border hover-lift overflow-hidden">
               <div className="aspect-[16/10] overflow-hidden">
-                <img src={a.img} alt={a.title} loading="lazy" className="size-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
+                <img src={a.img} alt={t(a.title)} loading="lazy" className="size-full object-cover transition-transform duration-[1200ms] hover:scale-105" />
               </div>
               <div className="p-7">
                 <div className="flex items-center justify-between text-xs">
                   <span className="flex items-center gap-2 text-foreground/60"><Calendar className="size-3.5 text-gold" /> {a.date}</span>
-                  <span className="text-gold uppercase tracking-[0.18em]">{a.category}</span>
+                  <span className="text-gold uppercase tracking-[0.18em]">{t(a.category)}</span>
                 </div>
-                <h3 className="mt-4 font-display text-2xl leading-snug">{a.title}</h3>
-                <p className="mt-3 text-sm text-foreground/70">{a.excerpt}</p>
-                <Link to="/news" className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/70 hover:text-gold">Read article <ArrowRight className="size-3.5" /></Link>
+                <h3 className="mt-4 font-display text-2xl leading-snug">{t(a.title)}</h3>
+                <p className="mt-3 text-sm text-foreground/70">{t(a.excerpt)}</p>
+                <Link to="/news" className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/70 hover:text-gold">{t("Read article")} <ArrowRight className="size-3.5" /></Link>
               </div>
             </article>
           ))}
