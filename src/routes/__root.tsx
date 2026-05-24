@@ -15,13 +15,14 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageProvider, useT } from "@/lib/i18n";
 
 function NotFoundComponent() {
+  const { t } = useT();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="eyebrow">Error 404</div>
-        <h1 className="mt-4 font-display text-6xl">Page not found</h1>
-        <p className="mt-3 text-muted-foreground">The page you're looking for doesn't exist.</p>
-        <Link to="/" className="mt-8 inline-flex border border-gold text-gold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all">Return home</Link>
+        <div className="eyebrow">{t("Error 404")}</div>
+        <h1 className="mt-4 font-display text-6xl">{t("Page not found")}</h1>
+        <p className="mt-3 text-muted-foreground">{t("The page you're looking for doesn't exist.")}</p>
+        <Link to="/" className="mt-8 inline-flex border border-gold text-gold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all">{t("Return home")}</Link>
       </div>
     </div>
   );
