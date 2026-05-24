@@ -87,11 +87,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader transparentOnTop={isHome} />
-      <main className="min-h-screen">
-        <Outlet />
-      </main>
-      <SiteFooter />
+      <LanguageProvider>
+        <SiteHeader transparentOnTop={isHome} />
+        <main className="min-h-screen">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
