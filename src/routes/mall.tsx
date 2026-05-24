@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Search, ShoppingBag, UtensilsCrossed, Sparkles, Film, ArrowRight } from "lucide-react";
 import { SectionHero } from "@/components/SectionHero";
 import mallImg from "@/assets/mall-village.jpg";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/mall")({
   head: () => ({
@@ -42,6 +43,7 @@ const stores: { name: string; category: Exclude<Cat, "all">; tagline: string }[]
 ];
 
 function MallPage() {
+  const { t } = useT();
   const [active, setActive] = useState<Cat>("all");
   const [query, setQuery] = useState("");
 
@@ -55,16 +57,16 @@ function MallPage() {
   return (
     <>
       <SectionHero
-        eyebrow="The Village Mall"
-        title="Where the city slows down."
-        subtitle="An open-air promenade of fashion, dining, services and entertainment — a destination, not just a stop."
+        eyebrow={t("The Village Mall")}
+        title={t("Where the city slows down.")}
+        subtitle={t("An open-air promenade of fashion, dining, services and entertainment — a destination, not just a stop.")}
         image={mallImg}
       />
 
       {/* Departments */}
       <section className="container-luxe py-24">
-        <div className="eyebrow">Departments</div>
-        <h2 className="mt-4 font-display text-5xl">Everything, walkable.</h2>
+        <div className="eyebrow">{t("Departments")}</div>
+        <h2 className="mt-4 font-display text-5xl">{t("Everything, walkable.")}</h2>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.filter(c => c.id !== "all").map((c) => (
             <button
@@ -73,9 +75,9 @@ function MallPage() {
               className="text-left bg-card p-8 hover-lift border border-border"
             >
               <c.icon className="size-7 text-gold" />
-              <h3 className="mt-6 font-display text-2xl">{c.label}</h3>
-              <p className="mt-2 text-sm text-foreground/65">Explore {c.label.toLowerCase()} across The Village.</p>
-              <div className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">View <ArrowRight className="size-3.5" /></div>
+              <h3 className="mt-6 font-display text-2xl">{t(c.label)}</h3>
+              <p className="mt-2 text-sm text-foreground/65">Explore {t(c.label).toLowerCase()}.</p>
+              <div className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">{t("View")} <ArrowRight className="size-3.5" /></div>
             </button>
           ))}
         </div>
@@ -84,28 +86,23 @@ function MallPage() {
       {/* Interactive map */}
       <section className="bg-secondary/40 py-24">
         <div className="container-luxe">
-          <div className="eyebrow">Mall map</div>
-          <h2 className="mt-4 font-display text-5xl">Find your way.</h2>
-          <p className="mt-4 max-w-xl text-foreground/70">An overview of the central plaza, north and south promenades, and anchor venues.</p>
+          <div className="eyebrow">{t("Mall map")}</div>
+          <h2 className="mt-4 font-display text-5xl">{t("Find your way.")}</h2>
+          <p className="mt-4 max-w-xl text-foreground/70">{t("An overview of the central plaza, north and south promenades, and anchor venues.")}</p>
 
           <div className="mt-12 bg-card p-6 border border-border">
             <svg viewBox="0 0 800 400" className="w-full h-auto" role="img" aria-label="Vinex Park mall map">
               <rect x="0" y="0" width="800" height="400" fill="oklch(0.94 0.01 75)" />
-              {/* North promenade */}
               <rect x="60" y="60" width="680" height="70" fill="oklch(0.88 0.012 75)" />
               <text x="400" y="100" textAnchor="middle" fontFamily="Outfit" fontSize="13" fill="oklch(0.30 0.012 60)">North Promenade · Shopping</text>
-              {/* Plaza */}
               <circle cx="400" cy="200" r="55" fill="oklch(0.82 0.08 80)" />
               <text x="400" y="205" textAnchor="middle" fontFamily="Cormorant Garamond" fontSize="18" fill="oklch(0.20 0.012 60)">Central Plaza</text>
-              {/* South promenade */}
               <rect x="60" y="270" width="680" height="70" fill="oklch(0.88 0.012 75)" />
               <text x="400" y="310" textAnchor="middle" fontFamily="Outfit" fontSize="13" fill="oklch(0.30 0.012 60)">South Promenade · Dining</text>
-              {/* Anchors */}
               <rect x="60" y="140" width="120" height="120" fill="oklch(0.78 0.012 75)" />
               <text x="120" y="205" textAnchor="middle" fontFamily="Outfit" fontSize="12" fill="oklch(0.20 0.012 60)">Cinema</text>
               <rect x="620" y="140" width="120" height="120" fill="oklch(0.78 0.012 75)" />
               <text x="680" y="205" textAnchor="middle" fontFamily="Outfit" fontSize="12" fill="oklch(0.20 0.012 60)">Wellness</text>
-              {/* Hotspots */}
               {[
                 { x: 180, y: 95, label: "Maison Lior" },
                 { x: 520, y: 95, label: "Forma" },
@@ -128,15 +125,15 @@ function MallPage() {
       <section id="directory" className="container-luxe py-24">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
-            <div className="eyebrow">Store directory</div>
-            <h2 className="mt-4 font-display text-5xl">Who you'll find.</h2>
+            <div className="eyebrow">{t("Store directory")}</div>
+            <h2 className="mt-4 font-display text-5xl">{t("Who you'll find.")}</h2>
           </div>
           <div className="relative">
             <Search className="size-4 absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search stores"
+              placeholder={t("Search stores")}
               maxLength={60}
               className="w-72 max-w-full pl-11 pr-4 py-3 bg-card border border-border focus:outline-none focus:border-gold transition-colors text-sm"
             />
@@ -154,7 +151,7 @@ function MallPage() {
                   : "border-border hover:border-gold hover:text-gold"
               }`}
             >
-              {c.label}
+              {t(c.label)}
             </button>
           ))}
         </div>
@@ -168,7 +165,7 @@ function MallPage() {
             </div>
           ))}
           {filtered.length === 0 && (
-            <div className="bg-card p-12 col-span-full text-center text-foreground/60">No stores match your search.</div>
+            <div className="bg-card p-12 col-span-full text-center text-foreground/60">{t("No stores match your search.")}</div>
           )}
         </div>
       </section>
@@ -177,13 +174,13 @@ function MallPage() {
       <section className="bg-charcoal text-cream">
         <div className="container-luxe py-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="eyebrow text-gold">Leasing</div>
-            <h2 className="mt-4 font-display text-5xl text-balance">Bring your brand to The Village.</h2>
-            <p className="mt-5 text-cream/75 max-w-xl">Prime retail units from 40m² to 2,000m² are now available. Speak with our leasing team for a tailored proposal.</p>
+            <div className="eyebrow text-gold">{t("Leasing")}</div>
+            <h2 className="mt-4 font-display text-5xl text-balance">{t("Bring your brand to The Village.")}</h2>
+            <p className="mt-5 text-cream/75 max-w-xl">{t("Prime retail units from 40m² to 2,000m² are now available. Speak with our leasing team for a tailored proposal.")}</p>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <Link to="/contact" className="inline-flex items-center gap-2 bg-gold text-charcoal px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-gold-soft transition-all">
-              Request a leasing pack <ArrowRight className="size-4" />
+              {t("Request a leasing pack")} <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
