@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SectionHero } from "@/components/SectionHero";
 import aboutImg from "@/assets/about-architecture.jpg";
 import heroImg from "@/assets/hero-complex.jpg";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -29,37 +30,38 @@ const values = [
 ];
 
 function AboutPage() {
+  const { t } = useT();
   return (
     <>
       <SectionHero
-        eyebrow="About the project"
-        title="Built with intention. Designed for life."
-        subtitle="A long-term vision by Vinex — a developer rooted in Kosovo, building for the next generation of urban living."
+        eyebrow={t("About the project")}
+        title={t("Built with intention. Designed for life.")}
+        subtitle={t("A long-term vision by Vinex — a developer rooted in Kosovo, building for the next generation of urban living.")}
         image={aboutImg}
       />
 
       <section className="container-luxe py-28 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
-          <div className="eyebrow">Our story</div>
-          <h2 className="mt-4 font-display text-5xl text-balance">A village, reimagined for the modern city.</h2>
+          <div className="eyebrow">{t("Our story")}</div>
+          <h2 className="mt-4 font-display text-5xl text-balance">{t("A village, reimagined for the modern city.")}</h2>
         </div>
         <div className="lg:col-span-7 text-lg leading-relaxed text-foreground/80 space-y-5">
-          <p>Vinex Park was born from a simple question: what if the warmth of an old village square could meet the comfort, design and quality of a contemporary city development?</p>
-          <p>The answer is an integrated neighbourhood where residences open onto a walkable mall, where a Saturday morning at the bakery is a few steps from the door, and where children grow up in safe, generous public spaces.</p>
-          <p>Developed by Vinex — one of Kosovo's most respected construction groups — the project draws on three decades of building experience and a long-standing belief that good buildings make better communities.</p>
+          <p>{t("Vinex Park was born from a simple question: what if the warmth of an old village square could meet the comfort, design and quality of a contemporary city development?")}</p>
+          <p>{t("The answer is an integrated neighbourhood where residences open onto a walkable mall, where a Saturday morning at the bakery is a few steps from the door, and where children grow up in safe, generous public spaces.")}</p>
+          <p>{t("Developed by Vinex — one of Kosovo's most respected construction groups — the project draws on three decades of building experience and a long-standing belief that good buildings make better communities.")}</p>
         </div>
       </section>
 
       <section className="bg-secondary/40 py-28">
         <div className="container-luxe">
-          <div className="eyebrow">Values</div>
-          <h2 className="mt-4 font-display text-5xl">What guides us.</h2>
+          <div className="eyebrow">{t("Values")}</div>
+          <h2 className="mt-4 font-display text-5xl">{t("What guides us.")}</h2>
           <div className="mt-14 grid md:grid-cols-3 gap-10">
             {values.map((v) => (
               <div key={v.title}>
                 <span className="gold-rule" />
-                <h3 className="mt-5 font-display text-2xl">{v.title}</h3>
-                <p className="mt-3 text-foreground/70">{v.text}</p>
+                <h3 className="mt-5 font-display text-2xl">{t(v.title)}</h3>
+                <p className="mt-3 text-foreground/70">{t(v.text)}</p>
               </div>
             ))}
           </div>
@@ -67,8 +69,8 @@ function AboutPage() {
       </section>
 
       <section className="container-luxe py-28">
-        <div className="eyebrow">Timeline</div>
-        <h2 className="mt-4 font-display text-5xl">From vision to village.</h2>
+        <div className="eyebrow">{t("Timeline")}</div>
+        <h2 className="mt-4 font-display text-5xl">{t("From vision to village.")}</h2>
         <div className="mt-14 relative">
           <div className="absolute left-0 right-0 top-6 h-px bg-border hidden md:block" />
           <div className="grid md:grid-cols-4 gap-12">
@@ -76,8 +78,8 @@ function AboutPage() {
               <div key={m.year} className="relative">
                 <div className="size-3 bg-gold rounded-full mb-6 hidden md:block" />
                 <div className="font-display text-3xl text-gold">{m.year}</div>
-                <div className="mt-2 font-display text-xl">{m.title}</div>
-                <p className="mt-2 text-sm text-foreground/70">{m.text}</p>
+                <div className="mt-2 font-display text-xl">{t(m.title)}</div>
+                <p className="mt-2 text-sm text-foreground/70">{t(m.text)}</p>
               </div>
             ))}
           </div>
