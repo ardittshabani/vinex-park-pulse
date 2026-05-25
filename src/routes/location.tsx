@@ -17,11 +17,11 @@ export const Route = createFileRoute("/location")({
 });
 
 const points = [
-  { icon: Building, title: "City Centre", text: "8 minutes" },
-  { icon: GraduationCap, title: "International School", text: "5 minutes" },
-  { icon: Hospital, title: "Regional Hospital", text: "10 minutes" },
+  { icon: Building, title: "City Centre", text: "10 minutes" },
+  { icon: GraduationCap, title: "International School", text: "8 minutes" },
+  { icon: Hospital, title: "Regional Hospital", text: "12 minutes" },
   { icon: Car, title: "Highway M2", text: "Direct access" },
-  { icon: Plane, title: "Prishtina Airport", text: "15 minutes" },
+  { icon: Plane, title: "Prishtina Airport", text: "35 minutes" },
   { icon: Train, title: "Public Transit", text: "On-site stop" },
 ];
 
