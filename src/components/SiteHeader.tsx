@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
+import logo from "@/assets/vinex-logo.png";
+
 
 const nav = [
   { to: "/", label: "Home" },
@@ -51,11 +53,13 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
       }`}
     >
       <div className="container-luxe flex h-20 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-3 group">
+          <img src={logo} alt="Vinex Park" className="size-10 object-contain" />
           <span className={`font-display text-2xl tracking-tight ${solid ? "text-foreground" : "text-cream"}`}>
             Vinex<span className="text-gold">.</span>Park
           </span>
         </Link>
+
 
         <nav className="hidden lg:flex items-center gap-9">
           {nav.map((item) => (
@@ -98,7 +102,7 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
       {open && (
         <div className="fixed inset-0 z-50 bg-charcoal text-cream animate-fade-in">
           <div className="container-luxe flex h-20 items-center justify-between">
-            <span className="font-display text-2xl">Vinex<span className="text-gold">.</span>Park</span>
+            <span className="flex items-center gap-3 font-display text-2xl"><img src={logo} alt="" className="size-9 object-contain" />Vinex<span className="text-gold">.</span>Park</span>
             <div className="flex items-center gap-6">
               <LangSwitch solid={false} />
               <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button>

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import logo from "@/assets/vinex-logo.png";
 
 export function SiteFooter() {
   const { t } = useT();
@@ -8,9 +9,13 @@ export function SiteFooter() {
     <footer className="bg-charcoal text-cream/80 mt-32">
       <div className="container-luxe py-20 grid gap-14 md:grid-cols-12">
         <div className="md:col-span-4">
-          <div className="font-display text-3xl text-cream">
-            Vinex<span className="text-gold">.</span>Park
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="Vinex Park" className="size-12 object-contain" />
+            <div className="font-display text-3xl text-cream">
+              Vinex<span className="text-gold">.</span>Park
+            </div>
           </div>
+
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/60">
             {t("A new urban village — where refined residences, an open-air mall, and community life come together under one architectural vision.")}
           </p>
