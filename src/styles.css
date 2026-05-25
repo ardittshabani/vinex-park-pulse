@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Cormorant Garamond", "Playfair Display", serif;
-  --font-body: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Anton", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "DM Sans", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -41,17 +41,19 @@
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.125rem;
 
-  /* Brand palette */
-  --charcoal: oklch(0.20 0.012 60);
-  --stone-warm: oklch(0.62 0.025 70);
-  --gold: oklch(0.72 0.13 75);
-  --gold-soft: oklch(0.82 0.08 80);
-  --cream: oklch(0.97 0.012 80);
+  /* Vinex Park brand palette — forest green + lime yellow + cream */
+  /* `charcoal` token = deep forest green (primary brand) */
+  --charcoal: oklch(0.34 0.07 150);
+  --stone-warm: oklch(0.55 0.05 145);
+  /* `gold` token = electric lime/yellow accent */
+  --gold: oklch(0.93 0.20 115);
+  --gold-soft: oklch(0.96 0.16 110);
+  --cream: oklch(0.97 0.015 95);
 
-  --background: oklch(0.98 0.008 80);
-  --foreground: oklch(0.20 0.012 60);
+  --background: oklch(0.98 0.012 95);
+  --foreground: oklch(0.22 0.05 150);
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -59,22 +61,22 @@
 
   --primary: var(--charcoal);
   --primary-foreground: var(--cream);
-  --secondary: oklch(0.93 0.012 75);
+  --secondary: oklch(0.94 0.018 110);
   --secondary-foreground: var(--charcoal);
-  --muted: oklch(0.94 0.01 75);
-  --muted-foreground: oklch(0.45 0.015 65);
+  --muted: oklch(0.95 0.015 110);
+  --muted-foreground: oklch(0.45 0.03 145);
   --accent: var(--gold);
   --accent-foreground: var(--charcoal);
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: var(--cream);
-  --border: oklch(0.88 0.012 75);
-  --input: oklch(0.90 0.01 75);
+  --border: oklch(0.88 0.018 110);
+  --input: oklch(0.90 0.015 110);
   --ring: var(--gold);
 
   --shadow-elegant: 0 30px 80px -30px color-mix(in oklab, var(--charcoal) 35%, transparent);
   --shadow-soft: 0 12px 40px -16px color-mix(in oklab, var(--charcoal) 20%, transparent);
   --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
-  --gradient-overlay: linear-gradient(to bottom, color-mix(in oklab, var(--charcoal) 30%, transparent) 0%, color-mix(in oklab, var(--charcoal) 75%, transparent) 100%);
+  --gradient-overlay: linear-gradient(to bottom, color-mix(in oklab, var(--charcoal) 30%, transparent) 0%, color-mix(in oklab, var(--charcoal) 80%, transparent) 100%);
 
   --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
