@@ -11,7 +11,6 @@ const nav = [
   { to: "/mall", label: "The Mall" },
   { to: "/residences", label: "Residences" },
   { to: "/location", label: "Location" },
-  { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -79,12 +78,6 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
 
         <div className="hidden lg:flex items-center gap-6">
           <LangSwitch solid={solid} />
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 border border-gold text-gold px-5 py-2.5 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all"
-          >
-            {t("Lease a Space →")}
-          </Link>
         </div>
 
         <div className="lg:hidden flex items-center gap-4">
@@ -119,13 +112,6 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
                 {t(item.label)}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-6 inline-flex w-fit border border-gold text-gold px-6 py-3 text-xs uppercase tracking-[0.18em]"
-            >
-              {t("Lease a Space →")}
-            </Link>
           </nav>
         </div>
       )}
