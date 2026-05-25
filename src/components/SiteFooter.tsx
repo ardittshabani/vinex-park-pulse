@@ -43,7 +43,7 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <div className="eyebrow text-gold">{t("Contact")}</div>
           <ul className="mt-5 space-y-3 text-sm">
-            <li className="flex gap-3"><MapPin className="size-4 mt-0.5 text-gold" /> {t("Vinex Park, Prishtina, Kosovo")}</li>
+            <li className="flex gap-3"><MapPin className="size-4 mt-0.5 text-gold" /> {t("Vinex Park, M2 Highway, Shtime, Kosovo")}</li>
             <li className="flex gap-3"><Phone className="size-4 mt-0.5 text-gold" /> +383 44 000 000</li>
             <li className="flex gap-3"><Mail className="size-4 mt-0.5 text-gold" /> hello@vinexpark.com</li>
           </ul>

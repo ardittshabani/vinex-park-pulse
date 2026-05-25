@@ -26,7 +26,7 @@ const SQ: Record<string, string> = {
   "Speak with our team about retail leasing, residential reservations and investment opportunities.":
     "Bisedoni me ekipin tonë për qiradhënie, rezervime banesash dhe mundësi investimi.",
   "Get in touch →": "Na kontaktoni →",
-  "Vinex Park, Prishtina, Kosovo": "Vinex Park, Prishtinë, Kosovë",
+  "Vinex Park, M2 Highway, Shtime, Kosovo": "Vinex Park, Autostrada M2, Shtime, Kosovë",
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
   "Privacy": "Privatësia",
   "Terms": "Kushtet",
