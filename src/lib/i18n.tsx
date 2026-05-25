@@ -32,7 +32,7 @@ const SQ: Record<string, string> = {
   "Terms": "Kushtet",
 
   // ===== Home — Hero =====
-  "Vinex Park · Prishtina": "Vinex Park · Prishtinë",
+  "Vinex Park · Shtime": "Vinex Park · Shtime",
   "A new way to": "Një mënyrë e re për të",
   "live": "jetuar",
   ", shop & thrive.": ", blerë dhe lulëzuar.",
