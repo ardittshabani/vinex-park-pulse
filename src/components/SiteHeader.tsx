@@ -53,11 +53,13 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
       }`}
     >
       <div className="container-luxe flex h-20 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-3 group">
+          <img src={logo} alt="Vinex Park" className="size-10 object-contain" />
           <span className={`font-display text-2xl tracking-tight ${solid ? "text-foreground" : "text-cream"}`}>
             Vinex<span className="text-gold">.</span>Park
           </span>
         </Link>
+
 
         <nav className="hidden lg:flex items-center gap-9">
           {nav.map((item) => (
