@@ -48,7 +48,7 @@ function Index() {
         <img src={heroImg} alt="Vinex Park complex at twilight" className="absolute inset-0 size-full object-cover scale-105" />
         <div className="absolute inset-0" style={{ background: "var(--gradient-overlay)" }} />
         <div className="relative h-full container-luxe flex flex-col justify-end pb-24 text-cream">
-          <div className="eyebrow text-gold reveal">{t("Vinex Park · Prishtina")}</div>
+          <div className="eyebrow text-gold reveal">{t("Vinex Park · Shtime")}</div>
           <h1 className="mt-5 font-display text-6xl md:text-8xl max-w-5xl leading-[0.95] text-balance reveal reveal-delay-1">
             {t("A new way to")} <em className="text-gold not-italic">{t("live")}</em>{t(", shop & thrive.")}
           </h1>

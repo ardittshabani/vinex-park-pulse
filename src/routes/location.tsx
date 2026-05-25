@@ -17,11 +17,11 @@ export const Route = createFileRoute("/location")({
 });
 
 const points = [
-  { icon: Building, title: "City Centre", text: "8 minutes" },
-  { icon: GraduationCap, title: "International School", text: "5 minutes" },
-  { icon: Hospital, title: "Regional Hospital", text: "10 minutes" },
+  { icon: Building, title: "City Centre", text: "10 minutes" },
+  { icon: GraduationCap, title: "International School", text: "8 minutes" },
+  { icon: Hospital, title: "Regional Hospital", text: "12 minutes" },
   { icon: Car, title: "Highway M2", text: "Direct access" },
-  { icon: Plane, title: "Prishtina Airport", text: "15 minutes" },
+  { icon: Plane, title: "Prishtina Airport", text: "35 minutes" },
   { icon: Train, title: "Public Transit", text: "On-site stop" },
 ];
 
@@ -58,13 +58,13 @@ function LocationPage() {
             <div className="aspect-[4/3] w-full bg-secondary overflow-hidden border border-border">
               <iframe
                 title="Vinex Park map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=21.155%2C42.660%2C21.180%2C42.680&amp;layer=mapnik&amp;marker=42.670,21.167"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=21.345%2C42.317%2C21.385%2C42.337&amp;layer=mapnik&amp;marker=42.327298,21.365924"
                 className="size-full"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <p className="mt-3 text-xs text-foreground/55">{t("Vinex Park, Prishtina, Kosovo")}</p>
+            <p className="mt-3 text-xs text-foreground/55">{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</p>
           </div>
         </div>
       </section>

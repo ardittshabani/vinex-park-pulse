@@ -112,7 +112,7 @@ function ContactPage() {
               <MapPin className="size-5 text-gold mt-0.5" />
               <div>
                 <div className="font-display text-xl">{t("Vinex Park Sales Pavilion")}</div>
-                <p className="text-foreground/70 mt-1">Magjistralja Prishtinë–Mitrovicë<br />{t("Vinex Park, Prishtina, Kosovo")}</p>
+                <p className="text-foreground/70 mt-1">M2 Highway<br />{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</p>
               </div>
             </div>
           </div>
