@@ -102,7 +102,7 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
       {open && (
         <div className="fixed inset-0 z-50 bg-charcoal text-cream animate-fade-in">
           <div className="container-luxe flex h-20 items-center justify-between">
-            <span className="font-display text-2xl">Vinex<span className="text-gold">.</span>Park</span>
+            <span className="flex items-center gap-3 font-display text-2xl"><img src={logo} alt="" className="size-9 object-contain" />Vinex<span className="text-gold">.</span>Park</span>
             <div className="flex items-center gap-6">
               <LangSwitch solid={false} />
               <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button>
