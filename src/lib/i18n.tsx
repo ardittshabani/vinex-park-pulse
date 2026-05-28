@@ -25,7 +25,7 @@ const SQ: Record<string, string> = {
     "Një fshat i ri urban — ku banesat e rafinuara, qendra tregtare në natyrë dhe jeta e komunitetit bashkohen nën një vizion arkitektonik.",
   "Speak with our team about retail leasing, residential reservations and investment opportunities.":
     "Bisedoni me ekipin tonë për qiradhënie, rezervime banesash dhe mundësi investimi.",
-  "Get in touch →": "Na kontaktoni →",
+  
   "Vinex Park, M2 Highway, Shtime, Kosovo": "Vinex Park, Autostrada M2, Shtime, Kosovë",
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
   "Privacy": "Privatësia",

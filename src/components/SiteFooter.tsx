@@ -51,9 +51,6 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <div className="eyebrow text-gold">{t("Leasing & Sales")}</div>
           <p className="mt-5 text-sm text-cream/60">{t("Speak with our team about retail leasing, residential reservations and investment opportunities.")}</p>
-          <Link to="/contact" className="mt-6 inline-flex items-center gap-2 border border-gold text-gold px-5 py-2.5 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all">
-            {t("Get in touch →")}
-          </Link>
         </div>
       </div>
 
