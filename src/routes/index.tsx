@@ -59,9 +59,6 @@ function Index() {
             <Link to="/about" className="inline-flex items-center gap-2 bg-gold text-charcoal px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-gold-soft transition-all">
               {t("Explore the Complex")} <ArrowRight className="size-4" />
             </Link>
-            <Link to="/contact" className="inline-flex items-center gap-2 border border-cream/40 text-cream px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-all">
-              {t("Lease a Space")}
-            </Link>
           </div>
         </div>
         <div className="absolute bottom-10 right-10 hidden md:flex flex-col items-center gap-3 text-cream/60 text-[10px] uppercase tracking-[0.3em]">
