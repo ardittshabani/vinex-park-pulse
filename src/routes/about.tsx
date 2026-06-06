@@ -69,6 +69,20 @@ function AboutPage() {
       </section>
 
       <section className="container-luxe py-28">
+        <div className="eyebrow">{t("Why Vinex Park")}</div>
+        <h2 className="mt-4 font-display text-5xl max-w-2xl text-balance">{t("What sets us apart from other developments.")}</h2>
+        <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+          {differentiators.map((d, i) => (
+            <div key={d.title} className="relative">
+              <div className="text-gold font-display text-4xl">0{i + 1}</div>
+              <h3 className="mt-4 font-display text-xl">{t(d.title)}</h3>
+              <p className="mt-2 text-foreground/70 leading-relaxed">{t(d.text)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-luxe py-28">
         <div className="eyebrow">{t("Timeline")}</div>
         <h2 className="mt-4 font-display text-5xl">{t("From vision to village.")}</h2>
         <div className="mt-14 relative">
