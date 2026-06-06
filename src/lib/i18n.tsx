@@ -128,6 +128,26 @@ const SQ: Record<string, string> = {
   "Residential cores and mall structure complete.": "Bërthamat e banimit dhe struktura e qendrës të përfunduara.",
   "The Village opens": "Fshati hapet",
   "First retail tenants and residences delivered.": "Qiramarrësit e parë tregtarë dhe banesat e dorëzuara.",
+  "Why Vinex Park": "Pse Vinex Park",
+  "What sets us apart from other developments.": "Çfarë na dallon nga zhvillimet e tjera.",
+  "Integrated village concept": "Koncept i integruar fshati",
+  "640 residences, an open-air village mall, dining and lifestyle services — all in one walkable neighbourhood, not isolated towers or standalone retail.":
+    "640 banesa, një qendër tregtare fshati në natyrë, restorante dhe shërbime stili jetese — të gjitha në një lagje këmbësore, jo kulla të izoluara ose tregti të vetme.",
+  "Human-scale design": "Dizajn në shkallë njerëzore",
+  "Courtyards, a central plaza and pedestrian streets create genuine community life instead of anonymous high-rise corridors.":
+    "Oborret, sheshi qendror dhe rrugët këmbësore krijojnë një jetë të vërtetë komunitare, në vend të korridoreve anonime të ndërtesave të larta.",
+  "Proven developer pedigree": "Përvojë e provuar e zhvilluesit",
+  "Built by Vinex, one of Kosovo's most established construction groups with three decades of delivery and a reputation that outlasts market cycles.":
+    "I ndërtuar nga Vinex, një nga grupet ndërtimore më të vendosura në Kosovë, me tri dekada përvojë dhe një reputacion që tejkalon ciklet e tregut.",
+  "Considered interiors": "Interierë të menduar",
+  "A warm, restrained palette of oak, stone and brushed metals with high-performance acoustic and thermal insulation — not generic white-box finishes.":
+    "Një paletë e ngrohtë dhe e përmbajtur dushku, guri dhe metale të fërkuara me izolim akustik dhe termik me performancë të lartë — jo përfundime të gjenerisë së bardhë.",
+  "Full amenity stack on-site": "Të gjitha komoditetet në vend",
+  "Underground parking, gym, spa, pool, 24/7 concierge, smart-home prewiring, sky terraces and landscaped courtyards — everything you need, downstairs.":
+    "Parkim nëntokësor, palestër, spa, pishinë, recepsion 24/7, instalim paraprak për shtëpi inteligjente, tarraca në qiell dhe oborre të rregulluara — gjithçka që ju nevojitet, poshtë.",
+  "Location, designed in": "Lokacioni, i projektuar brenda",
+  "The Prishtina-area site puts daily retail, services and transit literally at your doorstep — so your Saturday morning starts with a short walk, not a long drive.":
+    "Vendndodhja në zonën e Prishtinës i vendit tregtinë e përditshme, shërbimet dhe transportin dosido në pragun tuaj — kështu që mëngjesi juaj i shtunë fillon me një shëtitje të shkurtër, jo një udhëtim të gjatë.",
 
   // ===== Residences =====
   "A quieter life, in the heart of it all.": "Një jetë më e qetë, në zemër të çdo gjëje.",
