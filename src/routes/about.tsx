@@ -29,6 +29,15 @@ const values = [
   { title: "Built to last", text: "Engineered to international standards by a developer with a long-term view." },
 ];
 
+const differentiators = [
+  { title: "Integrated village concept", text: "640 residences, an open-air village mall, dining and lifestyle services — all in one walkable neighbourhood, not isolated towers or standalone retail." },
+  { title: "Human-scale design", text: "Courtyards, a central plaza and pedestrian streets create genuine community life instead of anonymous high-rise corridors." },
+  { title: "Proven developer pedigree", text: "Built by Vinex, one of Kosovo's most established construction groups with three decades of delivery and a reputation that outlasts market cycles." },
+  { title: "Considered interiors", text: "A warm, restrained palette of oak, stone and brushed metals with high-performance acoustic and thermal insulation — not generic white-box finishes." },
+  { title: "Full amenity stack on-site", text: "Underground parking, gym, spa, pool, 24/7 concierge, smart-home prewiring, sky terraces and landscaped courtyards — everything you need, downstairs." },
+  { title: "Location, designed in", text: "The Prishtina-area site puts daily retail, services and transit literally at your doorstep — so your Saturday morning starts with a short walk, not a long drive." },
+];
+
 function AboutPage() {
   const { t } = useT();
   return (
