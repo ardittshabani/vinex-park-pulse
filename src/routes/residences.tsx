@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Car, Trees, Dumbbell, Shield, Wifi, Sun, ArrowRight } from "lucide-react";
-import { SectionHero } from "@/components/SectionHero";
-import residencesImg from "@/assets/residences-interior.jpg";
+import { ResidencesHero3D } from "@/components/ResidencesHero3D";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/residences")({
@@ -55,11 +54,10 @@ function ResidencesPage() {
 
   return (
     <>
-      <SectionHero
+      <ResidencesHero3D
         eyebrow={t("Residences")}
         title={t("A quieter life, in the heart of it all.")}
         subtitle={t("640 considered residences — from compact studios to sky-terraced penthouses — designed for how people actually live.")}
-        image={residencesImg}
       />
 
       <section className="container-luxe py-28 grid lg:grid-cols-12 gap-12">
