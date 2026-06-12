@@ -1,44 +1,40 @@
 import { useRef, type CSSProperties } from "react";
 
 /**
- * Procedural CSS-only 3D massing of the Vinex Park complex.
- * No external libraries — pure CSS 3D transforms.
+ * Procedural CSS-only 3D massing of the Vinex Park complex — monochrome,
+ * ornament-free version. Pure CSS 3D transforms; no external libraries.
  */
 
 type Volume = {
-  w: number;   // width (x)
-  d: number;   // depth (z)
-  h: number;   // height (y)
-  x: number;   // ground offset x
-  z: number;   // ground offset z
-  tone?: "light" | "dark" | "gold";
+  w: number; d: number; h: number;
+  x: number; z: number;
+  tone?: "light" | "mid" | "dark";
 };
 
-// Stylised cluster: two towers, low-rise wings, plaza in the middle.
 const VOLUMES: Volume[] = [
-  { w: 70,  d: 70,  h: 220, x: -90, z: -40, tone: "dark" },   // tall tower L
-  { w: 60,  d: 60,  h: 180, x:  90, z:  20, tone: "light" },  // tall tower R
-  { w: 130, d: 50,  h:  70, x: -30, z:  90, tone: "light" },  // front low-rise
-  { w: 50,  d: 110, h:  90, x: -110, z:  70, tone: "gold"  }, // L wing
-  { w: 50,  d: 90,  h:  80, x:  110, z: -50, tone: "light" }, // R wing
-  { w: 80,  d: 40,  h:  50, x:  10, z: -90, tone: "dark"  },  // back block
+  { w: 70,  d: 70,  h: 220, x: -90, z: -40, tone: "dark"  },
+  { w: 60,  d: 60,  h: 180, x:  90, z:  20, tone: "mid"   },
+  { w: 130, d: 50,  h:  70, x: -30, z:  90, tone: "light" },
+  { w: 50,  d: 110, h:  90, x: -110, z: 70, tone: "mid"   },
+  { w: 50,  d: 90,  h:  80, x:  110, z: -50, tone: "light"},
+  { w: 80,  d: 40,  h:  50, x:  10,  z: -90, tone: "dark" },
 ];
 
 const TONES: Record<NonNullable<Volume["tone"]>, { face: string; top: string; edge: string }> = {
   light: {
-    face: "linear-gradient(180deg, rgba(245,240,232,0.95), rgba(210,200,185,0.85))",
-    top:  "linear-gradient(135deg, #f5f0e8, #d8cebd)",
-    edge: "rgba(180,150,90,0.55)",
+    face: "linear-gradient(180deg, rgba(245,245,240,1), rgba(220,220,215,1))",
+    top:  "linear-gradient(135deg, #f5f5f0, #d8d8d2)",
+    edge: "rgba(40,60,45,0.20)",
+  },
+  mid: {
+    face: "linear-gradient(180deg, rgba(170,180,170,1), rgba(120,135,125,1))",
+    top:  "linear-gradient(135deg, #aab5aa, #7a877d)",
+    edge: "rgba(20,40,25,0.30)",
   },
   dark: {
-    face: "linear-gradient(180deg, rgba(38,38,40,0.95), rgba(20,20,22,0.95))",
-    top:  "linear-gradient(135deg, #3a3a3c, #1a1a1c)",
-    edge: "rgba(212,175,110,0.55)",
-  },
-  gold: {
-    face: "linear-gradient(180deg, rgba(212,175,110,0.9), rgba(150,115,55,0.9))",
-    top:  "linear-gradient(135deg, #e3c98a, #a98847)",
-    edge: "rgba(255,235,180,0.7)",
+    face: "linear-gradient(180deg, rgba(50,70,55,1), rgba(28,42,33,1))",
+    top:  "linear-gradient(135deg, #3a523f, #1a2c20)",
+    edge: "rgba(255,255,255,0.10)",
   },
 };
 
@@ -50,13 +46,6 @@ function Box({ vol }: { vol: Volume }) {
   const faceBase: CSSProperties = {
     background: tone.face,
     border: `1px solid ${tone.edge}`,
-    boxShadow: "inset 0 0 40px rgba(0,0,0,0.18)",
-  };
-  // Faux window grid using repeating gradient.
-  const windowed: CSSProperties = {
-    ...faceBase,
-    backgroundImage: `${tone.face}, repeating-linear-gradient(90deg, transparent 0 14px, rgba(0,0,0,0.18) 14px 15px), repeating-linear-gradient(0deg, transparent 0 18px, rgba(0,0,0,0.22) 18px 19px)`,
-    backgroundBlendMode: "normal, multiply, multiply",
   };
 
   return (
@@ -71,15 +60,10 @@ function Box({ vol }: { vol: Volume }) {
         transform: `translate3d(${x - half(w)}px, ${-h}px, ${z - half(d)}px)`,
       }}
     >
-      {/* Front */}
-      <div className="face-3d" style={{ ...windowed, width: w, height: h, transform: `translateZ(${half(d)}px)` }} />
-      {/* Back */}
-      <div className="face-3d" style={{ ...windowed, width: w, height: h, transform: `translateZ(${-half(d)}px) rotateY(180deg)` }} />
-      {/* Left */}
-      <div className="face-3d" style={{ ...windowed, width: d, height: h, transform: `translateX(${-half(w)}px) rotateY(-90deg)`, left: 0, top: 0 }} />
-      {/* Right */}
-      <div className="face-3d" style={{ ...windowed, width: d, height: h, transform: `translateX(${half(w)}px) rotateY(90deg)`, left: `calc(100% - ${d}px)`, top: 0 }} />
-      {/* Top */}
+      <div className="face-3d" style={{ ...faceBase, width: w, height: h, transform: `translateZ(${half(d)}px)` }} />
+      <div className="face-3d" style={{ ...faceBase, width: w, height: h, transform: `translateZ(${-half(d)}px) rotateY(180deg)` }} />
+      <div className="face-3d" style={{ ...faceBase, width: d, height: h, transform: `translateX(${-half(w)}px) rotateY(-90deg)`, left: 0, top: 0 }} />
+      <div className="face-3d" style={{ ...faceBase, width: d, height: h, transform: `translateX(${half(w)}px) rotateY(90deg)`, left: `calc(100% - ${d}px)`, top: 0 }} />
       <div
         className="face-3d"
         style={{
@@ -108,8 +92,8 @@ export function Building3D() {
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     rafRef.current = requestAnimationFrame(() => {
-      el.style.setProperty("--tilt-y", `${px * 14}deg`);
-      el.style.setProperty("--tilt-x", `${-py * 8}deg`);
+      el.style.setProperty("--tilt-y", `${px * 12}deg`);
+      el.style.setProperty("--tilt-x", `${-py * 6}deg`);
     });
   };
 
@@ -122,13 +106,12 @@ export function Building3D() {
 
   return (
     <div
-      className="scene-3d relative h-[440px] md:h-[560px] w-full select-none"
+      className="scene-3d relative h-[420px] md:h-[520px] w-full select-none"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       aria-hidden="true"
     >
       <div ref={sceneRef} className="scene-3d-stage absolute inset-0 mx-auto" style={{ width: "100%", height: "100%" }}>
-        {/* Ground plane */}
         <div
           style={{
             position: "absolute",
@@ -138,29 +121,14 @@ export function Building3D() {
             height: 380,
             transform: "translate(-50%, 0) rotateX(-90deg)",
             background:
-              "radial-gradient(ellipse at center, rgba(212,175,110,0.18), rgba(20,20,22,0) 70%), linear-gradient(135deg, #1a1a1c, #0c0c0e)",
-            border: "1px solid rgba(212,175,110,0.25)",
-            boxShadow: "0 60px 120px -20px rgba(0,0,0,0.55)",
-          }}
-        />
-        {/* Plaza accent */}
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            width: 90,
-            height: 90,
-            transform: "translate(-50%, -1px) rotateX(-90deg)",
-            background: "radial-gradient(circle, rgba(212,175,110,0.55), rgba(212,175,110,0) 70%)",
+              "radial-gradient(ellipse at center, rgba(120,140,125,0.25), rgba(0,0,0,0) 70%)",
+            borderTop: "1px solid rgba(40,60,45,0.15)",
           }}
         />
         {VOLUMES.map((v, i) => (
           <Box key={i} vol={v} />
         ))}
       </div>
-      {/* Soft vignette */}
-      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(10,10,12,0.55) 100%)" }} />
     </div>
   );
 }

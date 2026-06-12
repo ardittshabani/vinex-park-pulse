@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
 import logo from "@/assets/vinex-logo.png";
 
-
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
@@ -14,61 +13,54 @@ const nav = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-function LangSwitch({ solid }: { solid: boolean }) {
+function LangSwitch() {
   const { lang, setLang } = useT();
-  const base = solid ? "text-foreground/60" : "text-cream/70";
-  const active = "text-gold";
   const btn = (l: Lang) =>
-    `text-[11px] uppercase tracking-[0.22em] transition-colors hover:text-gold ${lang === l ? active : base}`;
+    `text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-foreground ${
+      lang === l ? "text-foreground" : "text-foreground/45"
+    }`;
   return (
     <div className="flex items-center gap-2" aria-label="Language switcher">
       <button onClick={() => setLang("en")} className={btn("en")} aria-pressed={lang === "en"}>EN</button>
-      <span className={solid ? "text-foreground/25" : "text-cream/30"}>/</span>
+      <span className="text-foreground/20">/</span>
       <button onClick={() => setLang("sq")} className={btn("sq")} aria-pressed={lang === "sq"}>SQ</button>
     </div>
   );
 }
 
-export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: boolean }) {
+export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { t } = useT();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = !transparentOnTop || scrolled;
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        solid
-          ? "bg-background/85 backdrop-blur-md border-b border-border"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-background/90 backdrop-blur-md border-b border-foreground/10" : "bg-background/60 backdrop-blur-sm"
       }`}
     >
-      <div className="container-luxe flex h-20 items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-3 group">
-          <img src={logo} alt="Vinex Park" className="size-10 object-contain" />
-          <span className={`font-display text-2xl tracking-tight ${solid ? "text-foreground" : "text-cream"}`}>
-            Vinex<span className="text-gold">.</span>Park
+      <div className="container-luxe flex h-16 items-center justify-between gap-6">
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <img src={logo} alt="Vinex Park" className="size-7 object-contain" />
+          <span className="font-display text-lg font-semibold tracking-tight text-foreground">
+            Vinex<span className="text-stone-warm">.</span>Park
           </span>
         </Link>
 
-
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-8">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className={`text-sm tracking-wide transition-colors hover:text-gold ${
-                solid ? "text-foreground/80" : "text-cream/90"
-              }`}
-              activeProps={{ className: "text-gold" }}
+              className="text-sm text-foreground/70 transition-colors hover:text-foreground"
+              activeProps={{ className: "text-foreground" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {t(item.label)}
@@ -77,37 +69,36 @@ export function SiteHeader({ transparentOnTop = false }: { transparentOnTop?: bo
         </nav>
 
         <div className="hidden lg:flex items-center gap-6">
-          <LangSwitch solid={solid} />
+          <LangSwitch />
         </div>
 
         <div className="lg:hidden flex items-center gap-4">
-          <LangSwitch solid={solid} />
-          <button
-            onClick={() => setOpen(true)}
-            className={`p-2 ${solid ? "text-foreground" : "text-cream"}`}
-            aria-label="Open menu"
-          >
-            <Menu className="size-6" />
+          <LangSwitch />
+          <button onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label="Open menu">
+            <Menu className="size-5" />
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-charcoal text-cream animate-fade-in">
-          <div className="container-luxe flex h-20 items-center justify-between">
-            <span className="flex items-center gap-3 font-display text-2xl"><img src={logo} alt="" className="size-9 object-contain" />Vinex<span className="text-gold">.</span>Park</span>
+        <div className="fixed inset-0 z-50 bg-background">
+          <div className="container-luxe flex h-16 items-center justify-between">
+            <span className="flex items-center gap-2.5 font-display text-lg font-semibold">
+              <img src={logo} alt="" className="size-7 object-contain" />
+              Vinex<span className="text-stone-warm">.</span>Park
+            </span>
             <div className="flex items-center gap-6">
-              <LangSwitch solid={false} />
-              <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-6" /></button>
+              <LangSwitch />
+              <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
             </div>
           </div>
-          <nav className="container-luxe flex flex-col gap-6 pt-12">
+          <nav className="container-luxe flex flex-col gap-5 pt-10">
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="font-display text-4xl hover:text-gold transition-colors"
+                className="font-display text-3xl text-foreground hover:text-stone-warm transition-colors"
               >
                 {t(item.label)}
               </Link>
