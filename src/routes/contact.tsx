@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
-import { SectionHero } from "@/components/SectionHero";
-import aboutImg from "@/assets/about-architecture.jpg";
+import { ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -52,41 +51,43 @@ function ContactForm({ kind }: { kind: FormKind }) {
 
   if (sent) {
     return (
-      <div className="bg-card border border-border p-10 text-center">
-        <div className="eyebrow text-gold">{t("Thank you")}</div>
-        <h3 className="mt-4 font-display text-3xl">{t("We'll be in touch shortly.")}</h3>
+      <div className="border border-foreground/15 p-10 text-center">
+        <div className="eyebrow">{t("Thank you")}</div>
+        <h3 className="mt-4 text-3xl">{t("We'll be in touch shortly.")}</h3>
         <p className="mt-3 text-foreground/70">{t("A member of our team will respond within one business day.")}</p>
       </div>
     );
   }
 
+  const inputCls = "w-full bg-transparent border-b border-foreground/20 px-0 py-3 focus:outline-none focus:border-foreground transition-colors";
+
   return (
-    <form onSubmit={onSubmit} className="bg-card border border-border p-8 md:p-10 space-y-5">
+    <form onSubmit={onSubmit} className="space-y-6">
       <div>
-        <label className="block text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">{t("Full name")}</label>
-        <input name="name" maxLength={80} className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-gold transition" />
-        {errors.name && <p className="text-destructive text-xs mt-2">{errors.name}</p>}
+        <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Full name")}</label>
+        <input name="name" maxLength={80} className={inputCls} />
+        {errors.name && <p className="text-destructive text-xs mt-1.5">{errors.name}</p>}
       </div>
-      <div className="grid md:grid-cols-2 gap-5">
+      <div className="grid md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">{t("Email")}</label>
-          <input name="email" type="email" maxLength={120} className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-gold transition" />
-          {errors.email && <p className="text-destructive text-xs mt-2">{errors.email}</p>}
+          <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Email")}</label>
+          <input name="email" type="email" maxLength={120} className={inputCls} />
+          {errors.email && <p className="text-destructive text-xs mt-1.5">{errors.email}</p>}
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">{t("Phone (optional)")}</label>
-          <input name="phone" maxLength={40} className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-gold transition" />
+          <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Phone (optional)")}</label>
+          <input name="phone" maxLength={40} className={inputCls} />
         </div>
       </div>
       <div>
-        <label className="block text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">
+        <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">
           {kind === "leasing" ? t("Tell us about your brand & space needs") : t("Your message")}
         </label>
-        <textarea name="message" rows={5} maxLength={1000} className="w-full bg-background border border-border px-4 py-3 focus:outline-none focus:border-gold transition resize-none" />
-        {errors.message && <p className="text-destructive text-xs mt-2">{errors.message}</p>}
+        <textarea name="message" rows={4} maxLength={1000} className={`${inputCls} resize-none`} />
+        {errors.message && <p className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
-      <button type="submit" className="inline-flex items-center gap-2 bg-charcoal text-cream px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-gold hover:text-charcoal transition-all">
-        {t("Send inquiry")} <ArrowRight className="size-4" />
+      <button type="submit" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+        {t("Send inquiry")} <ArrowRight className="size-3.5" />
       </button>
     </form>
   );
@@ -97,61 +98,31 @@ function ContactPage() {
   const [tab, setTab] = useState<FormKind>("general");
   return (
     <>
-      <SectionHero
+      <PageHero
         eyebrow={t("Contact")}
         title={t("Let's talk.")}
         subtitle={t("Whether you're looking to lease a space, reserve a residence, or simply learn more — we'd love to hear from you.")}
-        image={aboutImg}
       />
 
-      <section className="container-luxe py-24 grid lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-5 space-y-10">
-          <div>
-            <div className="eyebrow">{t("Visit")}</div>
-            <div className="mt-4 flex gap-4">
-              <MapPin className="size-5 text-gold mt-0.5" />
-              <div>
-                <div className="font-display text-xl">{t("Vinex Park Sales Pavilion")}</div>
-                <p className="text-foreground/70 mt-1">M2 Highway<br />{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className="eyebrow">{t("Call")}</div>
-            <div className="mt-4 flex gap-4">
-              <Phone className="size-5 text-gold mt-0.5" />
-              <div>
-                <div>+383 44 000 000 <span className="text-foreground/60 text-sm">· {t("Sales")}</span></div>
-                <div>+383 44 111 111 <span className="text-foreground/60 text-sm">· {t("Leasing")}</span></div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className="eyebrow">{t("Email")}</div>
-            <div className="mt-4 flex gap-4">
-              <Mail className="size-5 text-gold mt-0.5" />
-              <div>
-                <div>hello@vinexpark.com</div>
-                <div className="text-foreground/70">leasing@vinexpark.com</div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div className="eyebrow">{t("Hours")}</div>
-            <div className="mt-4 flex gap-4">
-              <Clock className="size-5 text-gold mt-0.5" />
-              <div>
-                <div>{t("Mon – Sat · 09:00 – 19:00")}</div>
-                <div className="text-foreground/70">{t("Sunday · by appointment")}</div>
-              </div>
-            </div>
+      <section className="container-luxe section-y grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <div className="eyebrow">{t("Details")}</div>
+          <h2 className="mt-4 text-3xl md:text-4xl text-balance">{t("Vinex Park Sales Pavilion")}</h2>
+          <div className="mt-8 border-t border-foreground/15">
+            <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Sales")}</span><span className="mono-stat">+383 44 000 000</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Leasing")}</span><span className="mono-stat">+383 44 111 111</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>hello@vinexpark.com</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Leasing email")}</span><span>leasing@vinexpark.com</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Hours")}</span><span className="text-right">{t("Mon – Sat · 09:00 – 19:00")}</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Sunday")}</span><span className="text-right">{t("Sunday · by appointment")}</span></div>
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="flex gap-2 mb-6">
-            <button onClick={() => setTab("general")} className={`px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-all ${tab === "general" ? "bg-charcoal text-cream border-charcoal" : "border-border hover:border-gold hover:text-gold"}`}>{t("General inquiry")}</button>
-            <button onClick={() => setTab("leasing")} className={`px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-all ${tab === "leasing" ? "bg-charcoal text-cream border-charcoal" : "border-border hover:border-gold hover:text-gold"}`}>{t("Leasing & investment")}</button>
+          <div className="flex gap-2 mb-8">
+            <button onClick={() => setTab("general")} className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${tab === "general" ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"}`}>{t("General inquiry")}</button>
+            <button onClick={() => setTab("leasing")} className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${tab === "leasing" ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"}`}>{t("Leasing & investment")}</button>
           </div>
           <ContactForm kind={tab} key={tab} />
         </div>
