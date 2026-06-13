@@ -107,15 +107,13 @@ function ContactPage() {
       <section className="container-luxe section-y grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <div className="eyebrow">{t("Details")}</div>
-          <h2 className="mt-4 text-3xl md:text-4xl text-balance">{t("Vinex Park Sales Pavilion")}</h2>
+          <h2 className="mt-4 text-3xl md:text-4xl text-balance">{t("Vinex Park Sales Office")}</h2>
           <div className="mt-8 border-t border-foreground/15">
-            <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Sales")}</span><span className="mono-stat">+383 44 000 000</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Leasing")}</span><span className="mono-stat">+383 44 111 111</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>hello@vinexpark.com</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Leasing email")}</span><span>leasing@vinexpark.com</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Hours")}</span><span className="text-right">{t("Mon – Sat · 09:00 – 19:00")}</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Sunday")}</span><span className="text-right">{t("Sunday · by appointment")}</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">Rr. Preshevës, 61000 Viti, Kosovë</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Manager")}</span><span className="mono-stat">+383 44 874 177</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Architect")}</span><span className="mono-stat">+383 44 638 508</span></div>
+            <div className="spec-row"><span className="text-foreground/65">Labi</span><span className="mono-stat">+383 45 270 856</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>vinexshpk@gmail.com</span></div>
           </div>
         </div>
 
