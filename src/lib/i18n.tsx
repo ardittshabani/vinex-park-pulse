@@ -112,7 +112,6 @@ const SQ: Record<string, string> = {
     "Gjashtë angazhime që shfaqen në planet e kateve, specifikat teknike dhe hapësirat publike.",
   "Every residence is equipped with its own heat pump for efficient, independent heating and cooling.":
     "Çdo banesë është e pajisur me pompën e vet termike për ngrohje dhe ftohje eficiente, të pavarur.",
-  "Waste lift on every floor": "Lift i mbeturinave në çdo kat",
   "A dedicated waste lift on each floor — a small detail that makes daily life noticeably easier.":
     "Një lift i dedikuar i mbeturinave në çdo kat — një detaj i vogël që e bën jetën e përditshme dukshëm më të lehtë.",
   "Integrated city park": "Park i qytetit i integruar",
@@ -143,7 +142,6 @@ const SQ: Record<string, string> = {
   "Central Viti": "Qendër e Vitis",
   "Parku i Qytetit on-site": "Parku i Qytetit në vend",
   "Find us on the map.": "Na gjeni në hartë.",
-  "On-site": "Në vend",
   "Everything, on one address.": "Çdo gjë, në një adresë.",
   "The Parku i Qytetit is integrated into the masterplan as a public green space at the centre of Viti.":
     "Parku i Qytetit është i integruar në masterplan si një hapësirë publike e gjelbër në qendër të Vitis.",
@@ -191,7 +189,6 @@ const SQ: Record<string, string> = {
   "About": "Rreth Nesh",
   "The Mall": "Qendra Tregtare",
   "Residences": "Banesat",
-  "Location": "Lokacioni",
   "News": "Lajme",
   "Contact": "Kontakti",
   "Lease a Space →": "Merr me Qira →",
@@ -257,7 +254,6 @@ const SQ: Record<string, string> = {
   "Latest": "Më të rejat",
   "News & announcements": "Lajme & njoftime",
   "All news": "Të gjitha lajmet",
-  "Construction": "Ndërtimi",
   "Leasing": "Qiradhënia",
   "Community": "Komuniteti",
   "Read more": "Lexo më shumë",
@@ -274,7 +270,6 @@ const SQ: Record<string, string> = {
   "Contact our team": "Kontakto ekipin tonë",
 
   // ===== About =====
-  "About the project": "Rreth projektit",
   "Built with intention. Designed for life.": "Ndërtuar me qëllim. Projektuar për jetën.",
   "A long-term vision by Vinex — a developer rooted in Kosovo, building for the next generation of urban living.":
     "Një vizion afatgjatë nga Vinex — një zhvillues i rrënjosur në Kosovë, që ndërton për brezin e ardhshëm të jetesës urbane.",
