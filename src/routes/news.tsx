@@ -8,7 +8,7 @@ export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
       { title: "News & Events — Vinex Park" },
-      { name: "description", content: "Construction updates, new tenants, events and announcements from Vinex Park." },
+      { name: "description", content: "Updates and announcements from Vinex Park, Viti." },
       { property: "og:title", content: "Vinex Park — News & Events" },
     ],
     links: [{ rel: "canonical", href: "/news" }],
@@ -16,16 +16,17 @@ export const Route = createFileRoute("/news")({
   component: NewsPage,
 });
 
-const categories = ["All", "Construction", "Mall Events", "New Tenants", "Promotions"] as const;
+const categories = ["All", "Project", "Catalog"] as const;
 type Cat = typeof categories[number];
 
+// TODO: real news. Catalog publication is the only confirmed entry.
 const articles: { date: string; category: Exclude<Cat, "All">; title: string; excerpt: string }[] = [
-  { date: "May 12, 2026", category: "Construction", title: "Phase II structural works completed ahead of schedule", excerpt: "Block B structural shell finished two weeks early, paving the way for façade installation in June." },
-  { date: "Apr 28, 2026", category: "New Tenants", title: "First wave of flagship tenants confirmed for The Village", excerpt: "Twelve flagship brands have signed leases, anchoring our fashion and lifestyle promenade." },
-  { date: "Apr 02, 2026", category: "Construction", title: "Vinex Park breaks ground on central plaza and water feature", excerpt: "The signature plaza, designed as the social heart of the village, has officially entered construction." },
-  { date: "Mar 18, 2026", category: "Mall Events", title: "Spring Market preview weekend announced", excerpt: "A two-day showcase of local makers and food artisans will mark the soft opening of the south promenade." },
-  { date: "Feb 22, 2026", category: "Promotions", title: "Early-reservation pricing extended for residences", excerpt: "Founding residents continue to receive preferred pricing through the end of Q2." },
-  { date: "Feb 04, 2026", category: "Construction", title: "Underground parking levels topped out", excerpt: "Both basement levels are now complete, with mechanical and ventilation systems entering installation." },
+  {
+    date: "2026",
+    category: "Catalog",
+    title: "Vinex Park Catalog 2026 published",
+    excerpt: "The 2026 catalog presents ten apartment types across two residential blocks, with the city park and shopping centre at the heart of the development.",
+  },
 ];
 
 function NewsPage() {
@@ -38,7 +39,7 @@ function NewsPage() {
       <PageHero
         eyebrow={t("News & events")}
         title={t("What's happening at Vinex Park.")}
-        subtitle={t("Construction milestones, new tenants, community events and announcements — all in one place.")}
+        subtitle={t("Project updates and announcements — all in one place.")}
       />
 
       <section className="container-luxe section-y">
@@ -65,7 +66,7 @@ function NewsPage() {
                 <h3 className="font-display text-xl font-semibold leading-snug">{t(a.title)}</h3>
                 <p className="mt-2 text-foreground/70 text-[15px] leading-relaxed">{t(a.excerpt)}</p>
               </div>
-              <Link to="/news" className="text-[11px] uppercase tracking-[0.18em] hover:text-stone-warm inline-flex items-center gap-1 justify-self-start md:justify-self-end">
+              <Link to="/contact" className="text-[11px] uppercase tracking-[0.18em] hover:text-stone-warm inline-flex items-center gap-1 justify-self-start md:justify-self-end">
                 {t("Read")} <ArrowRight className="size-3" />
               </Link>
             </article>

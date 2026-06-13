@@ -7,22 +7,28 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vinex Park — A New Way to Live, Shop & Thrive" },
-      { name: "description", content: "An open-air mall, modern residences and a vibrant community — all in one destination." },
+      { title: "Vinex Park — Where innovation meets nature" },
+      { name: "description", content: "Vinex Park 2026 — modern residences, city park and shopping centre in Viti, Kosovo. Where innovation meets nature." },
       { property: "og:title", content: "Vinex Park" },
-      { property: "og:description", content: "Live, shop and thrive at Vinex Park." },
+      { property: "og:description", content: "Where innovation meets nature — Vinex Park, Viti, Kosovo." },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
   component: Index,
 });
 
+// Source: Vinex Park Katalogu 2026
 const unitMix = [
-  { type: "Studio", size: "42 m²", from: "€78,000", avail: "Limited" },
-  { type: "1 BR",   size: "58 – 64 m²", from: "€112,000", avail: "Available" },
-  { type: "2 BR",   size: "92 – 98 m²", from: "€186,000", avail: "Available" },
-  { type: "3 BR",   size: "138 m²", from: "€278,000", avail: "Available" },
-  { type: "Penthouse", size: "210 – 245 m²", from: "€520,000", avail: "Few left" },
+  { block: "Block 1", type: "Tipi 1", rooms: "3-bedroom", size: "120.18 m²" },
+  { block: "Block 1", type: "Tipi 2", rooms: "3-bedroom", size: "137.10 m²" },
+  { block: "Block 1", type: "Tipi 3", rooms: "2-bedroom", size: "87.77 m²" },
+  { block: "Block 1", type: "Tipi 4", rooms: "2-bedroom", size: "86.68 m²" },
+  { block: "Block 1", type: "Tipi 5", rooms: "1-bedroom", size: "61.51 m²" },
+  { block: "Block 1", type: "Tipi 6", rooms: "3-bedroom", size: "123.00 m²" },
+  { block: "Block 1", type: "Tipi 7", rooms: "3-bedroom", size: "121.28 m²" },
+  { block: "Block 2", type: "Tipi 1", rooms: "2-bedroom", size: "103.69 m²" },
+  { block: "Block 2", type: "Tipi 2", rooms: "3-bedroom", size: "131.27 m²" },
+  { block: "Block 2", type: "Tipi 3", rooms: "2-bedroom", size: "99.08 m²" },
 ];
 
 function Index() {
@@ -30,22 +36,22 @@ function Index() {
   return (
     <>
       <PageHero
-        eyebrow={t("Vinex Park · Shtime, Kosovo")}
-        title={t("A new way to live, shop & thrive.")}
-        subtitle={t("A mixed-use urban village uniting 640 residences, an open-air mall and the warmth of community life — at the heart of Kosovo.")}
+        eyebrow={t("Vinex Park · Viti, Kosovo")}
+        title={t("Where innovation meets nature.")}
+        subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
-          { value: "640", label: t("Residences") },
-          { value: "6.5 ha", label: t("Plot area") },
-          { value: "180+", label: t("Stores & Venues") },
-          { value: "Q4 2026", label: t("Delivery") },
+          { value: "2", label: t("Residential blocks") },
+          { value: "9", label: t("Floors") },
+          { value: "10", label: t("Unit types") },
+          { value: "2026", label: t("Catalog") },
         ]}
       >
         <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
-          <Link to="/about" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
-            {t("Explore the project")} <ArrowRight className="size-3.5" />
+          <Link to="/residences" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+            {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
-          <Link to="/residences" className="inline-flex items-center gap-2 border border-foreground/30 px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors">
-            {t("Browse residences")}
+          <Link to="/about" className="inline-flex items-center gap-2 border border-foreground/30 px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors">
+            {t("About the project")}
           </Link>
         </div>
       </PageHero>
@@ -54,18 +60,18 @@ function Index() {
         eyebrow={t("The project")}
         title={t("One destination, designed end-to-end.")}
         body={<>
-          <p>{t("Vinex Park is a single integrated neighbourhood — residences, retail, services and public space planned together rather than stacked on top of each other.")}</p>
-          <p>{t("The masterplan organises six volumes around a central plaza, with retail at street level, residences above and parking below.")}</p>
+          <p>{t("Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.")}</p>
+          <p>{t("Two residential blocks rise nine floors above a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.")}</p>
         </>}
         rows={[
-          { label: t("Location"), value: "Shtime, Kosovo" },
-          { label: t("Plot area"), value: "6.5", unit: "ha" },
-          { label: t("Gross floor area"), value: "120,000", unit: "m²" },
-          { label: t("Residences"), value: "640" },
-          { label: t("Retail GLA"), value: "42,000", unit: "m²" },
-          { label: t("Parking"), value: "1,100", unit: t("spaces") },
-          { label: t("Green & public space"), value: "38", unit: "%" },
-          { label: t("Floors"), value: "12" },
+          { label: t("Location"), value: "Viti, Kosovo" },
+          { label: t("Address"), value: "Rr. Preshevës" },
+          { label: t("Residential blocks"), value: "2" },
+          { label: t("Floors"), value: "9" },
+          { label: t("Unit types"), value: "10" },
+          { label: t("Unit size range"), value: "61 – 137", unit: "m²" },
+          { label: t("Shopping centre"), value: t("Integrated on-site") },
+          { label: t("City park"), value: t("Parku i Qytetit") },
         ]}
       />
 
@@ -73,24 +79,24 @@ function Index() {
         <div className="container-luxe section-y">
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
-              <div className="eyebrow">{t("Unit mix & pricing")}</div>
-              <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Find the right home.")}</h2>
-              <p className="mt-6 text-foreground/70 max-w-sm">{t("Starting prices indicative; orientation, floor and view influence final pricing. All units VAT inclusive.")}</p>
+              <div className="eyebrow">{t("Unit mix")}</div>
+              <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Ten plans across two blocks.")}</h2>
+              <p className="mt-6 text-foreground/70 max-w-sm">{t("From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.")}</p>
               <Link to="/residences" className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground hover:text-stone-warm">
                 {t("Full unit explorer")} <ArrowRight className="size-3.5" />
               </Link>
             </div>
             <div className="lg:col-span-8">
               <div className="border-t border-foreground/20">
-                <div className="grid grid-cols-[1fr_1.2fr_1fr_auto] gap-4 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
-                  <span>{t("Type")}</span><span>{t("Size")}</span><span>{t("From")}</span><span>{t("Status")}</span>
+                <div className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
+                  <span>{t("Block")}</span><span>{t("Type")}</span><span>{t("Rooms")}</span><span>{t("Area")}</span>
                 </div>
-                {unitMix.map((u) => (
-                  <div key={u.type} className="grid grid-cols-[1fr_1.2fr_1fr_auto] gap-4 py-4 border-b border-foreground/10 items-baseline">
-                    <span className="font-display font-medium">{t(u.type)}</span>
-                    <span className="mono-stat text-foreground/80">{u.size}</span>
-                    <span className="mono-stat">{u.from}</span>
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-stone-warm">{t(u.avail)}</span>
+                {unitMix.map((u, i) => (
+                  <div key={i} className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline">
+                    <span className="text-sm text-foreground/70">{t(u.block)}</span>
+                    <span className="font-display font-medium text-sm">{u.type}</span>
+                    <span className="text-sm text-foreground/80">{t(u.rooms)}</span>
+                    <span className="mono-stat text-sm">{u.size}</span>
                   </div>
                 ))}
               </div>
@@ -100,16 +106,14 @@ function Index() {
       </section>
 
       <StatGrid
-        eyebrow={t("Location & connectivity")}
-        title={t("Where the city's main arteries meet.")}
-        body={<p>{t("Direct access to the M2 highway, public transit at the door, and everything you need within a short walk or drive.")}</p>}
+        eyebrow={t("Location")}
+        title={t("In the centre of Viti.")}
+        body={<p>{t("Vinex Park sits on Rr. Preshevës in Viti, with the city park positioned at the heart of the development.")}</p>}
         rows={[
-          { label: t("Prishtina city centre"), value: "10", unit: "min" },
-          { label: t("Prishtina airport"), value: "35", unit: "min" },
-          { label: t("International School"), value: "8", unit: "min" },
-          { label: t("Regional Hospital"), value: "12", unit: "min" },
-          { label: t("Highway M2"), value: t("Direct access") },
-          { label: t("Public transit"), value: t("On-site stop") },
+          { label: t("Address"), value: "Rr. Preshevës, 61000 Viti" },
+          { label: t("Setting"), value: t("Centre of Viti") },
+          { label: t("City park"), value: t("On-site") },
+          { label: t("Shopping centre"), value: t("Integrated") },
         ]}
       />
 
@@ -117,16 +121,13 @@ function Index() {
         <StatGrid
           eyebrow={t("Sustainability & specs")}
           title={t("Engineered for the long term.")}
-          body={<p>{t("Every apartment is built to international thermal and acoustic standards, with materials chosen to age well and operate efficiently.")}</p>}
+          body={<p>{t("Every residence is equipped for efficient, modern living — with individual heat pumps and a waste lift on every floor.")}</p>}
           rows={[
-            { label: t("Energy class"), value: "A" },
-            { label: t("Wall U-value"), value: "0.18", unit: "W/m²K" },
-            { label: t("Window U-value"), value: "1.1", unit: "W/m²K" },
-            { label: t("Acoustic insulation"), value: "≥ 52", unit: "dB" },
-            { label: t("PV-ready roofs"), value: t("Yes") },
-            { label: t("EV charging"), value: t("All parking levels") },
-            { label: t("Materials"), value: t("Oak · stone · brushed metals") },
-            { label: t("Certification"), value: "EDGE / BREEAM target" },
+            { label: t("Heating & cooling"), value: t("Individual heat pump per residence") },
+            { label: t("Waste system"), value: t("Waste lift on every floor") },
+            { label: t("Public space"), value: t("City park integrated on-site") },
+            { label: t("Mixed use"), value: t("Residences + shopping centre") },
+            { label: t("Construction"), value: t("Modern, durable materials") },
           ]}
         />
       </section>
@@ -134,8 +135,8 @@ function Index() {
       <section className="container-luxe section-y">
         <div className="border-t border-foreground/15 pt-16 grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">
-            <div className="eyebrow">{t("Leasing & Investment")}</div>
-            <h2 className="mt-4 text-4xl md:text-5xl text-balance max-w-2xl">{t("Be part of the next chapter of the city.")}</h2>
+            <div className="eyebrow">{t("Reservations")}</div>
+            <h2 className="mt-4 text-4xl md:text-5xl text-balance max-w-2xl">{t("Speak with our team.")}</h2>
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
             <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
