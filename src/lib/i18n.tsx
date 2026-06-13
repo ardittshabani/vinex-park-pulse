@@ -7,6 +7,185 @@ export type Lang = "en" | "sq";
  * If a key is missing, the English fallback is rendered.
  */
 const SQ: Record<string, string> = {
+  // ===== Catalog-grounded copy (Vinex Park Katalogu 2026) =====
+  "Vinex Park · Viti, Kosovo": "Vinex Park · Viti, Kosovë",
+  "Where innovation meets nature.": "Ku inovacioni takohet me natyrën!",
+  "A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.":
+    "Një zhvillim me përdorim të përzier që bashkon banesat moderne, parkun e qytetit dhe qendrën tregtare të integruar — në zemër të Vitis.",
+  "Residential blocks": "Blloqe banimi",
+  "Blocks": "Blloqe",
+  "Floors": "Kate",
+  "Unit types": "Tipe banesash",
+  "Catalog": "Katalogu",
+  "Browse residences": "Shfleto banesat",
+  "About the project": "Rreth projektit",
+  "One destination, designed end-to-end.": "Një destinacion, i projektuar nga fillimi në fund.",
+  "Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.":
+    "Vinex Park është një lagje e integruar nga Vinex sh.p.k. — banesa, një park publik dhe një qendër tregtare të planifikuara së bashku si një vend i vetëm.",
+  "Two residential blocks rise nine floors above a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.":
+    "Dy blloqe banimi ngrihen nëntë kate mbi një plan të përbashkët, me parkun e qytetit dhe Qendrën Tregtare të ndërthurura në masterplan.",
+  "Location": "Lokacioni",
+  "Address": "Adresa",
+  "Unit size range": "Diapazoni i sipërfaqes",
+  "Shopping centre": "Qendra tregtare",
+  "Integrated on-site": "E integruar në vend",
+  "City park": "Parku i qytetit",
+  "Parku i Qytetit": "Parku i Qytetit",
+  "Unit mix": "Tipet e banesave",
+  "Ten plans across two blocks.": "Dhjetë plane në dy blloqe.",
+  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.":
+    "Nga banesa 1-dhomëshe prej 61 m² te banesa 3-dhomëshe prej 137 m² — çdo tip shtrihet nga kati 1 te kati 9.",
+  "Full unit explorer": "Eksploruesi i plotë i njësive",
+  "Block": "Blloku",
+  "Type": "Tipi",
+  "Rooms": "Dhomat",
+  "Area": "Sipërfaqja",
+  "Block 1": "Blloku 1",
+  "Block 2": "Blloku 2",
+  "1-bedroom": "1 dhomësh",
+  "2-bedroom": "2 dhomësh",
+  "3-bedroom": "3 dhomësh",
+  "In the centre of Viti.": "Në qendër të Vitis.",
+  "Vinex Park sits on Rr. Preshevës in Viti, with the city park positioned at the heart of the development.":
+    "Vinex Park ndodhet në Rr. Preshevës në Viti, me parkun e qytetit të vendosur në zemër të zhvillimit.",
+  "Centre of Viti": "Qendra e Vitis",
+  "On-site": "Në vend",
+  "Integrated": "E integruar",
+  "Setting": "Konteksti",
+  "Sustainability & specs": "Qëndrueshmëria & specifikat",
+  "Engineered for the long term.": "I projektuar për afatgjatë.",
+  "Every residence is equipped for efficient, modern living — with individual heat pumps and a waste lift on every floor.":
+    "Çdo banesë është e pajisur për një jetesë eficiente dhe moderne — me pompa termike individuale dhe lift të mbeturinave në çdo kat.",
+  "Heating & cooling": "Ngrohja & ftohja",
+  "Individual heat pump per residence": "Pompë termike individuale për çdo banesë",
+  "Waste system": "Sistemi i mbeturinave",
+  "Waste lift on every floor": "Lift i mbeturinave në çdo kat",
+  "Public space": "Hapësirë publike",
+  "City park integrated on-site": "Park i qytetit i integruar në vend",
+  "Mixed use": "Përdorim i përzier",
+  "Residences + shopping centre": "Banesa + qendër tregtare",
+  "Construction": "Ndërtimi",
+  "Modern, durable materials": "Materiale moderne dhe të qëndrueshme",
+  "Reservations": "Rezervimet",
+  "Speak with our team.": "Bisedoni me ekipin tonë.",
+
+  // Residences page
+  "A quieter life, in the heart of Viti.": "Një jetë më e qetë, në zemër të Vitis.",
+  "Ten apartment types across two residential blocks — each plan available on every floor from 1 to 9.":
+    "Dhjetë tipe banesash në dy blloqe banimi — çdo plan i disponueshëm në çdo kat nga 1 në 9.",
+  "Size (m²)": "Sipërfaqja (m²)",
+  "Every plan runs across all nine floors, so every type is available with the orientation and view that suit you.":
+    "Çdo plan shtrihet në të nëntë katet, kështu që çdo tip është i disponueshëm me orientimin dhe pamjen që ju përshtatet.",
+  "Each residence comes with its own heat pump, and every floor has a dedicated waste lift — small details that make daily life simpler.":
+    "Çdo banesë vjen me pompën e vet termike, dhe çdo kat ka një lift të mbeturinave të dedikuar — detaje të vogla që e bëjnë jetën e përditshme më të thjeshtë.",
+  "1-bedroom from": "1-dhomësh nga",
+  "2-bedroom range": "Diapazoni 2-dhomësh",
+  "3-bedroom range": "Diapazoni 3-dhomësh",
+  "Heating": "Ngrohja",
+  "Individual heat pump": "Pompë termike individuale",
+  "Individual heat pumps": "Pompa termike individuale",
+  "One per residence": "Një për çdo banesë",
+  "Waste lift": "Lift i mbeturinave",
+  "Every floor": "Çdo kat",
+  "Within the complex": "Brenda kompleksit",
+  "The conveniences built into the project from day one.":
+    "Komoditetet e ndërtuara në projekt që nga dita e parë.",
+  "Speak with our team to arrange a viewing or request the full catalog.":
+    "Bisedoni me ekipin tonë për të organizuar një vizitë ose për të kërkuar katalogun e plotë.",
+  "units shown": "njësi të shfaqura",
+
+  // About
+  "A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.":
+    "Një vizion afatgjatë nga Vinex sh.p.k. — një zhvillues kosovar që ndërton hapësira moderne dhe të qëndrueshme në harmoni me natyrën.",
+  "About Vinex": "Rreth Vinex",
+  "Sustainable construction, modern design.": "Ndërtim i qëndrueshëm, dizajn modern.",
+  "At Vinex Park we take pride in delivering exceptional, sustainable construction. With many years of experience in the industry, we specialise in high-quality, innovative buildings that meet our clients' needs and the demands of modern design.":
+    "Në Vinex Park, ne krenohemi për ofrimin e zgjidhjeve të jashtëzakonshme dhe të qëndrueshme të ndërtimit. Me shumë vite përvojë në industrinë e ndërtimit, ne jemi të specializuar në krijimin e ndërtesave me cilësi të lartë, inovative që plotësojnë nevojat e klientëve tanë dhe kërkesat e dizajnit modern.",
+  "Our team of architects, engineers and skilled construction professionals works closely with every client to make sure each project is delivered on time, on budget and to the highest standards of quality — whether commercial, residential or industrial.":
+    "Ekipi ynë i arkitektëve, inxhinierëve dhe profesionistëve të aftë të ndërtimit punon ngushtë me çdo klient për të siguruar që çdo projekt të përfundojë në kohë, brenda buxhetit dhe me standardet më të larta të cilësisë — qoftë ndërtim komercial, rezidencial apo industrial.",
+  "From the initial design phase through to final construction, we focus on personalised service, advanced technologies and sustainable building practices, so our projects stand the test of time. At Vinex, we don't just build buildings — we create spaces that inspire and support communities and businesses in harmony with nature.":
+    "Nga faza fillestare e projektimit deri në ndërtimin përfundimtar, ne fokusohemi në ofrimin e shërbimeve të personalizuara, teknologjive më të avancuara dhe praktikave të qëndrueshme të ndërtimit, që projektet tona t'i qëndrojnë testit të kohës. Në Vinex, ne nuk ndërtojmë vetëm ndërtesa — ne krijojmë hapësira që frymëzojnë dhe mbështesin komunitetet dhe bizneset në harmoni me natyrën.",
+  "Developer": "Zhvilluesi",
+  "Project": "Projekti",
+  "What sets the project apart.": "Çfarë e dallon projektin.",
+  "Six commitments that show up in the floor plans, the technical specs and the public spaces.":
+    "Gjashtë angazhime që shfaqen në planet e kateve, specifikat teknike dhe hapësirat publike.",
+  "Every residence is equipped with its own heat pump for efficient, independent heating and cooling.":
+    "Çdo banesë është e pajisur me pompën e vet termike për ngrohje dhe ftohje eficiente, të pavarur.",
+  "Waste lift on every floor": "Lift i mbeturinave në çdo kat",
+  "A dedicated waste lift on each floor — a small detail that makes daily life noticeably easier.":
+    "Një lift i dedikuar i mbeturinave në çdo kat — një detaj i vogël që e bën jetën e përditshme dukshëm më të lehtë.",
+  "Integrated city park": "Park i qytetit i integruar",
+  "The Parku i Qytetit sits at the centre of the development, not at its edge — a public green heart for Viti.":
+    "Parku i Qytetit ndodhet në qendër të zhvillimit, jo në buzë — një zemër e gjelbër publike për Vitin.",
+  "Shopping centre on-site": "Qendër tregtare në vend",
+  "A shopping centre is built into the complex, so daily needs are minutes from your door.":
+    "Një qendër tregtare është e ndërtuar në kompleks, kështu që nevojat e përditshme janë minuta nga dera juaj.",
+  "Two-block masterplan": "Masterplan me dy blloqe",
+  "Two residential blocks, nine floors each, with ten apartment types ranging from 61 to 137 m².":
+    "Dy blloqe banimi, nëntë kate secili, me dhjetë tipe banesash nga 61 deri në 137 m².",
+  "Built by Vinex sh.p.k.": "Ndërtuar nga Vinex sh.p.k.",
+  "Delivered by an experienced Kosovar construction group with a long-standing focus on quality and durability.":
+    "I realizuar nga një grup ndërtimor kosovar me përvojë, me një fokus të gjatë në cilësi dhe qëndrueshmëri.",
+  "Request the 2026 catalog or arrange a visit.": "Kërko katalogun 2026 ose cakto një vizitë.",
+  "Speak with the team": "Bisedo me ekipin",
+
+  // Location
+  "In the heart of Viti.": "Në zemër të Vitis.",
+  "Vinex Park sits on Rr. Preshevës in the centre of Viti, with the city park designed into the development itself.":
+    "Vinex Park ndodhet në Rr. Preshevës, në qendër të Vitis, me parkun e qytetit të projektuar brenda vetë zhvillimit.",
+  "City": "Qyteti",
+  "Country": "Shteti",
+  "Postal code": "Kodi postar",
+  "A park at the centre of the city.": "Një park në qendër të qytetit.",
+  "Vinex Park brings together residences, public green space and a shopping centre on a single site in central Viti — a walkable everyday environment.":
+    "Vinex Park bashkon banesat, hapësirën publike të gjelbër dhe një qendër tregtare në një vend të vetëm në qendër të Vitis — një ambient të përditshëm këmbësor.",
+  "Central Viti": "Qendër e Vitis",
+  "Parku i Qytetit on-site": "Parku i Qytetit në vend",
+  "Find us on the map.": "Na gjeni në hartë.",
+  "On-site": "Në vend",
+  "Everything, on one address.": "Çdo gjë, në një adresë.",
+  "The Parku i Qytetit is integrated into the masterplan as a public green space at the centre of Viti.":
+    "Parku i Qytetit është i integruar në masterplan si një hapësirë publike e gjelbër në qendër të Vitis.",
+  "Qendra Tregtare sits within the complex, putting everyday retail steps from the residences.":
+    "Qendra Tregtare ndodhet brenda kompleksit, duke vendosur tregtinë e përditshme disa hapa larg banesave.",
+  "Two residential blocks of nine floors rise over the park and shopping centre, with ten apartment types to choose from.":
+    "Dy blloqe banimi me nëntë kate ngrihen mbi parkun dhe qendrën tregtare, me dhjetë tipe banesash për të zgjedhur.",
+
+  // Mall / Qendra Tregtare
+  "Qendra Tregtare": "Qendra Tregtare",
+  "Everyday life, downstairs.": "Jeta e përditshme, poshtë.",
+  "A shopping centre built into the Vinex Park masterplan — daily needs and casual visits without leaving the complex.":
+    "Një qendër tregtare e ndërtuar në masterplanin e Vinex Park — nevojat e përditshme dhe vizitat e rastit pa dalë nga kompleksi.",
+  "With residences": "Me banesat",
+  "About Qendra Tregtare": "Rreth Qendrës Tregtare",
+  "A village-scale shopping centre.": "Një qendër tregtare në shkallë fshati.",
+  "Qendra Tregtare is woven into the Vinex Park masterplan rather than placed beside it — so the residential blocks, the city park and the retail spaces share a single ground plane.":
+    "Qendra Tregtare është e ndërthurur në masterplanin e Vinex Park, jo e vendosur pranë tij — kështu që blloqet e banimit, parku i qytetit dhe hapësirat tregtare ndajnë një plan të vetëm.",
+  "Tenant mix, opening dates and leasing details are being finalised. Get in touch with our team for the latest information.":
+    "Përbërja e qiramarrësve, datat e hapjes dhe detajet e qiradhënies po finalizohen. Kontaktoni ekipin tonë për informacionet më të reja.",
+  "Within Vinex Park complex": "Brenda kompleksit Vinex Park",
+  "Residential blocks & city park": "Blloqet e banimit & parku i qytetit",
+  "Tenant mix": "Përbërja e qiramarrësve",
+  "In planning": "Në planifikim",
+  "Adjacent to": "Pranë",
+  "Bring your brand to Qendra Tregtare.": "Sill markën tënde në Qendrën Tregtare.",
+  "Talk to our team about availability, unit sizes and opening timelines.":
+    "Bisedo me ekipin tonë për disponueshmërinë, madhësitë e njësive dhe afatet e hapjes.",
+
+  // News
+  "Project updates and announcements — all in one place.":
+    "Përditësime të projektit dhe njoftime — të gjitha në një vend.",
+  "Vinex Park Catalog 2026 published": "Katalogu i Vinex Park 2026 është publikuar",
+  "The 2026 catalog presents ten apartment types across two residential blocks, with the city park and shopping centre at the heart of the development.":
+    "Katalogu 2026 paraqet dhjetë tipe banesash në dy blloqe banimi, me parkun e qytetit dhe qendrën tregtare në zemër të zhvillimit.",
+
+  // Contact
+  "Vinex Park Sales Office": "Zyra e Shitjes Vinex Park",
+  "Manager": "Menaxheri",
+  "Architect": "Arkitekti",
+  "Details": "Detajet",
+
   // ===== Nav / Header =====
   "Home": "Ballina",
   "About": "Rreth Nesh",
