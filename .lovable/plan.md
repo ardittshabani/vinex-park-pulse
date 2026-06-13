@@ -1,81 +1,96 @@
 ## Goal
 
-Rework the entire Vinex Park site into a calmer, more minimal visual system while making it noticeably more informative. Current pages lean ornamental (uppercase Archivo Black headlines, decorative blocks, 3D hero, gradient overlays). The new direction is editorial real-estate: lots of whitespace, restrained typography, asymmetric 60/40 layouts, and structured data blocks (project stats, unit mix, location facts, sustainability specs).
+Swap the placeholder stats and copy across the site with the real project information from the uploaded Vinex Park 2026 catalog. Keep the existing minimalist Forest & Moss design system, layouts, and 3D hero — only the content changes.
 
-## Design system (src/styles.css)
+## Source of truth (from the catalog)
 
-- **Palette — Forest & Moss**
-  - `--charcoal` (primary): `oklch(0.30 0.045 150)` ≈ `#1a3c2a`
-  - `--stone-warm` (mid green): `oklch(0.45 0.055 150)` ≈ `#2d5a3d`
-  - `--gold` token repurposed → kept name for compatibility, but value becomes deep moss accent `oklch(0.62 0.07 150)` ≈ `#5a8a5c`
-  - `--gold-soft` → pale sage `oklch(0.84 0.06 150)` ≈ `#a0c49d`
-  - `--cream` → near-white `oklch(0.985 0.005 120)`
-  - `--background` → `oklch(0.985 0.005 120)` (almost white)
-  - `--foreground` → `--charcoal`
-  - `--border` → very low-contrast warm grey, ~`oklch(0.90 0.008 150)`
-- **Typography (loaded via `<link>` in `__root.tsx`)**
-  - `--font-display: "Urbanist", system-ui, sans-serif`
-  - `--font-body: "Epilogue", system-ui, sans-serif`
-  - Headings: `font-weight: 600` (not 900), `text-transform: none` (remove forced uppercase), `letter-spacing: -0.025em`, `line-height: 1.05`
-  - Body: 16/1.6, weight 400
-  - New `eyebrow` style: 11px, weight 500, tracking `0.18em`, color `--stone-warm` (not gold)
-  - New utility `.mono-stat` for numeric stats (tabular-nums, slightly tighter tracking)
-- **Spacing & ornament**
-  - Remove `--shadow-elegant` heaviness; soften to barely-there
-  - Replace `gold-rule` with a 24px hairline in `--charcoal/30`
-  - `container-luxe` keeps max-w-7xl but adds vertical rhythm helpers `.section-y` (`py-24 md:py-32`)
-  - Add `.spec-row` utility: flex row, label left in muted color, value right in `mono-stat`, hairline border-bottom
+**Tagline:** "Ku inovacioni takohet me natyrën!" / "Where innovation meets nature."
 
-## Components
+**About (rewritten from catalog page 2):** Vinex Park is a mixed-use development by Vinex sh.p.k., combining residences, a park, and a shopping center in Viti, Kosovo. Emphasis on sustainable construction, modern architecture, and harmony with nature.
 
-- **New `src/components/SpecRow.tsx`** — `{ label, value, unit? }` row used in stat blocks across pages.
-- **New `src/components/StatGrid.tsx`** — Asymmetric 60/40 grid: left = section title + short paragraph, right = list of `SpecRow`s. Reused on About, Residences, Location, Mall.
-- **New `src/components/PageHero.tsx`** — Minimal hero: eyebrow + serifless oversized headline + one-line subtitle + a thin row of 3–4 inline stats (e.g., "640 residences · 6.5 ha · 2026 delivery"). Replaces `SectionHero` everywhere except home.
-- **Edit `src/components/SectionHero.tsx`** — Strip background image treatments to a flat charcoal band with the new hero composition; keep the export so existing imports still work, but route most pages to `PageHero` instead.
-- **Edit `src/components/SiteHeader.tsx`** — Slimmer header: smaller wordmark, lighter weight, remove uppercase nav, switch to sentence-case `text-sm` links with `--stone-warm` hover.
-- **Edit `src/components/SiteFooter.tsx`** — Single hairline divider, three-column info-dense footer (project facts, contact, legal); drop decorative gold rule.
-- **Edit `src/components/Building3D.tsx`** — Strip ornament: monochrome volumes in `--charcoal` / `--stone-warm` / `--cream`, remove faux window grids, remove gold edges, keep only the massing + ground plane. Auto-rotation slowed and lighter.
-- **Edit `src/components/ResidencesHero3D.tsx`** — Replace gradient overlays with a flat cream background, charcoal type, 3D massing on the right rendered in monochrome. Add inline stat row under the subtitle.
+**Unit mix — Blloku Banesorë 1 (Residential Block 1), floors 1–9:**
 
-## Pages (placeholder data clearly marked with `{/* TODO: real data */}`)
+| Type | Rooms | Area |
+|---|---|---|
+| Tipi 1 | 3-bedroom | 120.18 m² |
+| Tipi 2 | 3-bedroom | 137.10 m² |
+| Tipi 3 | 2-bedroom | 87.77 m² |
+| Tipi 4 | 2-bedroom | 86.68 m² |
+| Tipi 5 | 1-bedroom | 61.51 m² |
+| Tipi 6 | 3-bedroom | 123.00 m² |
+| Tipi 7 | 3-bedroom | 121.28 m² |
 
-All pages adopt asymmetric 60/40 sections via `StatGrid`. Every page gets a `PageHero` with an inline stat row.
+**Unit mix — Blloku Banesorë 2 (new types):**
 
-- **`src/routes/index.tsx` (Home)** — New structure:
-  1. Minimal hero: project name, one-line positioning, inline stats (`640 residences · 6.5 ha · 12 floors · 2026`).
-  2. "The project" — asymmetric block with paragraph + spec rows (location, plot size, GFA, units, parking, green area).
-  3. "Unit mix & pricing" — table-like grid: type / size range / starting price / availability.
-  4. "Location & connectivity" — asymmetric: short paragraph + spec rows (airport, centre, university, mall, schools — minutes by car).
-  5. "Sustainability & specs" — energy class, U-values, materials, certifications.
-  6. Quiet CTA strip (no gradient).
-- **`src/routes/residences.tsx`** — Keep `ResidencesHero3D` (now monochrome). Add a new "Project stats" `StatGrid` directly under the hero. Simplify unit explorer cards (remove ornamental SVG plan, replace with hairline-bordered card showing type, size, orientation, price-from). Amenities become a two-column `SpecRow` list, not icon grid.
-- **`src/routes/about.tsx`** — Convert ornamental sections to asymmetric editorial blocks; keep "Why Vinex Park" comparison but rerender as a clean data table (hairline borders, no shadows).
-- **`src/routes/location.tsx`** — Replace decorative hero with `PageHero` + asymmetric block of distance/time spec rows; map placeholder stays but in a hairline-bordered frame.
-- **`src/routes/mall.tsx`** — Same treatment: hero + stat grid (GLA, anchor tenants count, parking, opening date) + simple tenant-category list.
-- **`src/routes/contact.tsx`** — Two-column: form left, contact spec rows right (address, phone, email, hours, sales office).
-- **`src/routes/news.tsx`** — Strip cards to hairline list rows with date, category, title, one-line excerpt.
-- **`src/routes/viewer.tsx`** — Untouched (it's the standalone 3D viewer tool).
+| Type | Rooms | Area |
+|---|---|---|
+| Tipi 1 | 2-bedroom | 103.69 m² |
+| Tipi 2 | 3-bedroom | 131.27 m² |
+| Tipi 3 | 2-bedroom | 99.08 m² |
 
-## Fonts loading
+**Building specs:** 9 floors, two residential blocks, shopping center (Qendra Tregtare), city park ("Parku i Qytetit në qendër të Vitis").
 
-Add Google Fonts `<link>` tags for Urbanist (400, 500, 600, 700) and Epilogue (400, 500, 600) in `src/routes/__root.tsx` `head().links`. Remove Archivo Black/Anton references. Do **not** `@import` URLs in `src/styles.css`.
+**Amenities / sustainability:**
+- Waste lift on every floor ("Lifti i mbeturinave në çdo kat")
+- Individual heat pumps per residence ("Pompat termike për çdo banorë")
+- City park and recreation areas
 
-## i18n
+**Location:** Rr. Preshevës, 61000 Viti, Kosovë
 
-All new copy goes through existing `useT()` so Albanian translations continue to work via the existing dictionary. Add new keys (stat labels, section titles) to `src/lib/i18n.tsx`. Numeric values stay as raw strings.
+**Contact:**
+- Manager: +383 (0)44 874 177
+- Architect: +383 (0)44 638 508
+- Labi: +383 (0)45 270 856
+- Email: vinexshpk@gmail.com
 
-## Out of scope
+## Changes
 
-- No new dependencies.
-- No backend / Lovable Cloud changes.
-- No changes to `/viewer` or to routing.
-- No new images — replace photo-driven heroes with type-driven ones.
-- 3D building stays CSS-only; only its palette/ornament changes.
+### `src/lib/i18n.tsx`
+Add/update keys for: tagline, about paragraphs (3 blocks from catalog), unit type labels, amenity labels (waste lift, heat pumps, city park), contact roles, address. Keep Albanian + English in sync.
 
-## Technical notes
+### `src/routes/index.tsx` (Home)
+- Hero subtitle → catalog tagline.
+- Inline hero stats → `2 blocks · 9 floors · 10 unit types · Viti, Kosovo` (replace fictional `640 residences · 6.5 ha`).
+- "The project" block → rewritten about copy.
+- "Unit mix" StatGrid → real 10-row table (type, rooms, area) grouped by block.
+- "Sustainability & specs" → waste-lift-per-floor, individual heat pumps, city park, modern construction.
+- Remove invented numbers (parking spaces, GFA, energy class) that the catalog does not state.
 
-- Update `@theme inline` block in `src/styles.css` for the new color tokens and font variables.
-- Replace forced `text-transform: uppercase` on headings; switch to per-component uppercase only for eyebrows.
-- Add `.spec-row`, `.section-y`, `.hairline`, `.mono-stat` utilities via `@utility`.
-- Keep all existing semantic tokens (`--primary`, `--secondary`, etc.) wired to the new palette so shadcn components stay consistent.
-- Verify build after edits.
+### `src/routes/residences.tsx`
+- ResidencesHero3D stats → `10 unit types · 9 floors · 2 blocks · 61–137 m²`.
+- "Project stats" StatGrid → real unit ranges and block info.
+- Unit explorer cards → render all 10 real types as hairline cards (Type, Rooms, Area, Block, Floors 1–9). Remove fictional pricing (catalog has none).
+- Amenities SpecRow list → waste lift, heat pumps, park, shopping center, parking (generic, no count).
+
+### `src/routes/about.tsx`
+- Replace placeholder editorial blocks with the 3-paragraph catalog about copy (translated).
+- "Why Vinex Park" data table → real differentiators: heat pumps per unit, waste lift per floor, integrated park, on-site shopping center.
+
+### `src/routes/location.tsx`
+- Hero + StatGrid → real address (Rr. Preshevës, Viti) and the city-park positioning. Remove invented distances/minutes; replace with neutral descriptors ("City center of Viti", "Adjacent to Parku i Qytetit") until the user provides distances.
+
+### `src/routes/mall.tsx`
+- Reframe as "Qendra Tregtare" with catalog-grounded copy. Remove invented GLA / anchor counts; keep simple description.
+
+### `src/routes/contact.tsx`
+- Right column SpecRows → real address, 3 real phone contacts with roles (Menaxheri, Arkitekti, Labi), real email.
+
+### `src/routes/news.tsx`
+- Keep structure, swap placeholder items for "Catalog 2026 published" entry; mark others as `TODO: real news`.
+
+### `src/components/SiteFooter.tsx`
+- Address, phone, email → real values from catalog.
+
+### Header / metadata
+- `src/routes/__root.tsx` meta description → catalog tagline.
+- Per-route `head()` titles unchanged in structure; descriptions tightened to catalog facts.
+
+## Out of scope (ask before doing)
+
+- Importing floor-plan / render images from the PDF into the site as real assets.
+- Inventing prices, delivery dates, energy class, GFA, or distances not in the catalog.
+- Layout / palette changes — design system stays as-is.
+
+## Verification
+
+Build + typecheck after edits. Spot-check Home, Residences, About, Contact in both EN and SQ.
