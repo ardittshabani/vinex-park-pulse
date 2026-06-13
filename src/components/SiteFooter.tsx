@@ -42,18 +42,18 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <div className="eyebrow">{t("Project")}</div>
           <dl className="mt-5 text-sm divide-y divide-foreground/10">
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Residences")}</dt><dd className="mono-stat">640</dd></div>
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Retail GLA")}</dt><dd className="mono-stat">42,000 m²</dd></div>
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Delivery")}</dt><dd className="mono-stat">Q4 2026</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Blocks")}</dt><dd className="mono-stat">2</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Floors")}</dt><dd className="mono-stat">9</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Unit types")}</dt><dd className="mono-stat">10</dd></div>
           </dl>
         </div>
 
         <div className="md:col-span-3">
           <div className="eyebrow">{t("Contact")}</div>
           <ul className="mt-5 space-y-2 text-sm text-foreground/75">
-            <li>{t("Vinex Park, M2 Highway, Shtime, Kosovo")}</li>
-            <li>+383 44 000 000</li>
-            <li>hello@vinexpark.com</li>
+            <li>Rr. Preshevës, 61000 Viti, Kosovë</li>
+            <li>+383 44 874 177</li>
+            <li>vinexshpk@gmail.com</li>
           </ul>
         </div>
       </div>

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/residences")({
   head: () => ({
     meta: [
       { title: "Residences — Vinex Park" },
-      { name: "description", content: "640 modern apartments from studios to penthouses inside the Vinex Park complex." },
+      { name: "description", content: "Ten apartment types across two residential blocks at Vinex Park, Viti — from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
       { property: "og:title", content: "Residences at Vinex Park" },
     ],
     links: [{ rel: "canonical", href: "/residences" }],
@@ -17,37 +17,36 @@ export const Route = createFileRoute("/residences")({
   component: ResidencesPage,
 });
 
-type UnitType = "all" | "studio" | "1br" | "2br" | "3br" | "penthouse";
+type UnitType = "all" | "1br" | "2br" | "3br";
 
-const units: { type: Exclude<UnitType, "all">; name: string; size: string; bedrooms: string; view: string; from: string }[] = [
-  { type: "studio",    name: "Studio · Plaza View",      size: "42 m²",  bedrooms: "Studio", view: "Plaza",     from: "€78,000"  },
-  { type: "1br",       name: "One Bedroom · Courtyard",  size: "58 m²",  bedrooms: "1 BR",   view: "Courtyard", from: "€112,000" },
-  { type: "1br",       name: "One Bedroom · Skyline",    size: "64 m²",  bedrooms: "1 BR",   view: "Skyline",   from: "€124,000" },
-  { type: "2br",       name: "Two Bedroom · Park",       size: "92 m²",  bedrooms: "2 BR",   view: "Park",      from: "€186,000" },
-  { type: "2br",       name: "Two Bedroom · Plaza",      size: "98 m²",  bedrooms: "2 BR",   view: "Plaza",     from: "€198,000" },
-  { type: "3br",       name: "Three Bedroom · Garden",   size: "138 m²", bedrooms: "3 BR",   view: "Garden",    from: "€278,000" },
-  { type: "penthouse", name: "Penthouse · Sky Terrace",  size: "210 m²", bedrooms: "3+ BR",  view: "Panoramic", from: "€520,000" },
-  { type: "penthouse", name: "Penthouse · North Wing",   size: "245 m²", bedrooms: "4 BR",   view: "Panoramic", from: "€595,000" },
+// Source: Vinex Park Katalogu 2026 — floors 1–9 for every type
+const units: { type: Exclude<UnitType, "all">; block: string; name: string; size: string; bedrooms: string; floors: string }[] = [
+  { type: "3br", block: "Block 1", name: "Tipi 1", size: "120.18 m²", bedrooms: "3 BR", floors: "1 – 9" },
+  { type: "3br", block: "Block 1", name: "Tipi 2", size: "137.10 m²", bedrooms: "3 BR", floors: "1 – 9" },
+  { type: "2br", block: "Block 1", name: "Tipi 3", size: "87.77 m²",  bedrooms: "2 BR", floors: "1 – 9" },
+  { type: "2br", block: "Block 1", name: "Tipi 4", size: "86.68 m²",  bedrooms: "2 BR", floors: "1 – 9" },
+  { type: "1br", block: "Block 1", name: "Tipi 5", size: "61.51 m²",  bedrooms: "1 BR", floors: "1 – 9" },
+  { type: "3br", block: "Block 1", name: "Tipi 6", size: "123.00 m²", bedrooms: "3 BR", floors: "1 – 9" },
+  { type: "3br", block: "Block 1", name: "Tipi 7", size: "121.28 m²", bedrooms: "3 BR", floors: "1 – 9" },
+  { type: "2br", block: "Block 2", name: "Tipi 1", size: "103.69 m²", bedrooms: "2 BR", floors: "1 – 9" },
+  { type: "3br", block: "Block 2", name: "Tipi 2", size: "131.27 m²", bedrooms: "3 BR", floors: "1 – 9" },
+  { type: "2br", block: "Block 2", name: "Tipi 3", size: "99.08 m²",  bedrooms: "2 BR", floors: "1 – 9" },
 ];
 
 const filters: { id: UnitType; label: string }[] = [
   { id: "all", label: "All units" },
-  { id: "studio", label: "Studio" },
   { id: "1br", label: "1 BR" },
   { id: "2br", label: "2 BR" },
   { id: "3br", label: "3 BR" },
-  { id: "penthouse", label: "Penthouse" },
 ];
 
 const amenities: { label: string; value: string }[] = [
-  { label: "Underground parking", value: "2 levels · 1,100 spaces" },
-  { label: "Green courtyards",    value: "Landscaped, every block" },
-  { label: "Fitness & spa",       value: "On-site gym, pool, sauna" },
-  { label: "Security",            value: "24/7 concierge" },
-  { label: "Smart-home",          value: "Fibre + prewiring" },
-  { label: "Sky terraces",        value: "Shared rooftops" },
-  { label: "EV charging",         value: "All parking levels" },
-  { label: "Storage units",       value: "Optional, per apartment" },
+  { label: "Individual heat pumps", value: "One per residence" },
+  { label: "Waste lift",            value: "Every floor" },
+  { label: "City park",             value: "Integrated on-site" },
+  { label: "Shopping centre",       value: "Within the complex" },
+  { label: "Residential blocks",    value: "2" },
+  { label: "Floors",                value: "9" },
 ];
 
 function ResidencesPage() {
@@ -59,13 +58,13 @@ function ResidencesPage() {
     <>
       <ResidencesHero3D
         eyebrow={t("Residences")}
-        title={t("A quieter life, in the heart of it all.")}
-        subtitle={t("640 considered residences — from compact studios to sky-terraced penthouses — designed for how people actually live.")}
+        title={t("A quieter life, in the heart of Viti.")}
+        subtitle={t("Ten apartment types across two residential blocks — each plan available on every floor from 1 to 9.")}
         stats={[
-          { value: "640", label: t("Residences") },
-          { value: "42–245", label: t("Size (m²)") },
-          { value: "12", label: t("Floors") },
-          { value: "€78k+", label: t("From") },
+          { value: "10", label: t("Unit types") },
+          { value: "2", label: t("Blocks") },
+          { value: "9", label: t("Floors") },
+          { value: "61–137", label: t("Size (m²)") },
         ]}
       />
 
@@ -73,16 +72,16 @@ function ResidencesPage() {
         eyebrow={t("Living at Vinex Park")}
         title={t("Designed around light, air and ease.")}
         body={<>
-          <p>{t("Every apartment is oriented for daylight, with deep balconies and full-height windows framing either the central plaza, a private courtyard or the wider city skyline.")}</p>
-          <p>{t("Interiors are finished in a warm, restrained palette — oak, stone, brushed metals — and engineered with high-performance acoustic and thermal insulation.")}</p>
+          <p>{t("Every plan runs across all nine floors, so every type is available with the orientation and view that suit you.")}</p>
+          <p>{t("Each residence comes with its own heat pump, and every floor has a dedicated waste lift — small details that make daily life simpler.")}</p>
         </>}
         rows={[
-          { label: t("Ceiling height"), value: "2.85", unit: "m" },
-          { label: t("Balcony depth"), value: "1.8 – 2.4", unit: "m" },
-          { label: t("Window-to-wall"), value: "40", unit: "%" },
-          { label: t("Energy class"), value: "A" },
-          { label: t("Acoustic rating"), value: "≥ 52", unit: "dB" },
-          { label: t("Handover"), value: t("Turn-key") },
+          { label: t("Floors"), value: "1 – 9" },
+          { label: t("Residential blocks"), value: "2" },
+          { label: t("1-bedroom from"), value: "61.51", unit: "m²" },
+          { label: t("2-bedroom range"), value: "86.68 – 103.69", unit: "m²" },
+          { label: t("3-bedroom range"), value: "120.18 – 137.10", unit: "m²" },
+          { label: t("Heating"), value: t("Individual heat pump") },
         ]}
       />
 
@@ -111,21 +110,21 @@ function ResidencesPage() {
           </div>
 
           <div className="mt-10 border-t border-foreground/20">
-            <div className="hidden md:grid grid-cols-[1.2fr_0.7fr_0.8fr_0.8fr_0.8fr_auto] gap-6 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
-              <span>{t("Apartment")}</span>
+            <div className="hidden md:grid grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-6 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
+              <span>{t("Block")}</span>
               <span>{t("Type")}</span>
-              <span>{t("Size")}</span>
-              <span>{t("Orientation")}</span>
-              <span>{t("From")}</span>
+              <span>{t("Rooms")}</span>
+              <span>{t("Area")}</span>
+              <span>{t("Floors")}</span>
               <span />
             </div>
-            {list.map((u) => (
-              <div key={u.name} className="grid grid-cols-2 md:grid-cols-[1.2fr_0.7fr_0.8fr_0.8fr_0.8fr_auto] gap-4 md:gap-6 py-5 border-b border-foreground/10 items-baseline">
-                <div className="col-span-2 md:col-span-1 font-display font-medium">{u.name}</div>
+            {list.map((u, i) => (
+              <div key={i} className="grid grid-cols-2 md:grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-4 md:gap-6 py-5 border-b border-foreground/10 items-baseline">
+                <div className="col-span-2 md:col-span-1 text-sm text-foreground/70">{t(u.block)}</div>
+                <div className="font-display font-medium">{u.name}</div>
                 <div className="text-sm text-foreground/70">{u.bedrooms}</div>
                 <div className="mono-stat text-sm">{u.size}</div>
-                <div className="text-sm text-foreground/70">{u.view}</div>
-                <div className="mono-stat">{u.from}</div>
+                <div className="mono-stat text-sm text-foreground/70">{u.floors}</div>
                 <Link to="/contact" className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1 justify-self-end">
                   {t("Inquire")} <ArrowRight className="size-3" />
                 </Link>
@@ -140,7 +139,7 @@ function ResidencesPage() {
           <div className="lg:col-span-5">
             <div className="eyebrow">{t("Amenities")}</div>
             <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Every day, considered.")}</h2>
-            <p className="mt-6 text-foreground/70 max-w-sm">{t("A complete amenity stack on-site — nothing assumed, nothing missing.")}</p>
+            <p className="mt-6 text-foreground/70 max-w-sm">{t("The conveniences built into the project from day one.")}</p>
           </div>
           <div className="lg:col-span-7">
             <div className="border-t border-foreground/15">
@@ -159,7 +158,7 @@ function ResidencesPage() {
         <div className="container-luxe section-y text-center">
           <div className="eyebrow">{t("Reserve")}</div>
           <h2 className="mt-4 text-4xl md:text-5xl max-w-2xl mx-auto text-balance">{t("Reserve your place at Vinex Park.")}</h2>
-          <p className="mt-5 text-foreground/70 max-w-xl mx-auto">{t("Early reservations have access to the best floors, orientations and pricing.")}</p>
+          <p className="mt-5 text-foreground/70 max-w-xl mx-auto">{t("Speak with our team to arrange a viewing or request the full catalog.")}</p>
           <Link to="/contact" className="mt-10 inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
             {t("Book a private viewing")} <ArrowRight className="size-3.5" />
           </Link>
