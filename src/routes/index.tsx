@@ -61,6 +61,19 @@ function Index() {
         </div>
       </PageHero>
 
+      </PageHero>
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={masterplan.url}
+          alt={t("Aerial render of the Vinex Park masterplan in Viti")}
+          eyebrow={t("Masterplan render")}
+          caption={t("Two residential blocks, the city park and the shopping centre planned as one place.")}
+          aspect="aspect-[21/9]"
+          priority
+        />
+      </section>
+
       <StatGrid
         eyebrow={t("The project")}
         title={t("One destination, designed end-to-end.")}
