@@ -43,6 +43,17 @@ function AboutPage() {
         ]}
       />
 
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={facade.url}
+          alt={t("The Vinex Park façade rising in the centre of Viti")}
+          eyebrow={t("Në zemër të Vitisë")}
+          caption={t("Green planted balconies frame each residence on every floor.")}
+          aspect="aspect-[4/5] md:aspect-[16/9]"
+        />
+      </section>
+
+
       <StatGrid
         eyebrow={t("About Vinex")}
         title={t("Sustainable construction, modern design.")}
@@ -82,6 +93,25 @@ function AboutPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="container-luxe section-y">
+        <div className="border-t border-foreground/15 pt-16 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="text-3xl md:text-4xl max-w-xl text-balance">{t("Request the 2026 catalog or arrange a visit.")}</h2>
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+            {t("Speak with the team")} <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="container-luxe pb-4">
+        <Figure
+          src={sports.url}
+          alt={t("Sports court and playground at Vinex Park")}
+          eyebrow={t("Sports & play")}
+          caption={t("Fusha e sportit dhe këndet e argëtimit — built into the courtyard between blocks.")}
+          aspect="aspect-[16/9]"
+        />
       </section>
 
       <section className="container-luxe section-y">
