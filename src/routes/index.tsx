@@ -61,7 +61,6 @@ function Index() {
         </div>
       </PageHero>
 
-      </PageHero>
 
       <section className="container-luxe pt-12 md:pt-16">
         <Figure
