@@ -3,6 +3,10 @@ import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { ResidencesHero3D } from "@/components/ResidencesHero3D";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
+import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
+import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/residences")({
@@ -67,6 +71,25 @@ function ResidencesPage() {
           { value: "61–137", label: t("Size (m²)") },
         ]}
       />
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          <Figure
+            src={facade.url}
+            alt={t("Façade of the residential blocks at Vinex Park")}
+            eyebrow={t("Façade")}
+            aspect="aspect-[4/5]"
+          />
+          <Figure
+            src={rooftop.url}
+            alt={t("Shared rooftop terrace at Vinex Park")}
+            eyebrow={t("Rooftop terrace")}
+            caption={t("A jeni gati për një stil të ri banimi?")}
+            aspect="aspect-[4/5]"
+          />
+        </div>
+      </section>
+
 
       <StatGrid
         eyebrow={t("Living at Vinex Park")}
@@ -153,6 +176,17 @@ function ResidencesPage() {
           </div>
         </div>
       </section>
+
+      <section className="container-luxe pb-4">
+        <Figure
+          src={aerial.url}
+          alt={t("Street-level aerial of the Vinex Park residential blocks")}
+          eyebrow={t("Block render")}
+          caption={t("Green balconies wrap each residence, with the courtyard set inside the complex.")}
+          aspect="aspect-[16/9]"
+        />
+      </section>
+
 
       <section className="border-t border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y text-center">

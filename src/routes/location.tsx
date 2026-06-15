@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import park from "@/assets/catalog/city-park.jpg.asset.json";
+import parking from "@/assets/catalog/parking.jpg.asset.json";
+import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/location")({
@@ -29,6 +33,17 @@ function LocationPage() {
           { value: "61000", label: t("Postal code") },
         ]}
       />
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={masterplan.url}
+          alt={t("Masterplan render showing Vinex Park's residences, park and shopping centre on a single site")}
+          eyebrow={t("Site overview")}
+          caption={t("Two residential blocks, a central park and Qendra Tregtare on one address.")}
+          aspect="aspect-[21/9]"
+        />
+      </section>
+
 
       <StatGrid
         eyebrow={t("The neighbourhood")}
@@ -83,8 +98,25 @@ function LocationPage() {
               <p className="mt-3 text-[15px] leading-relaxed">{t("Two residential blocks of nine floors rise over the park and shopping centre, with ten apartment types to choose from.")}</p>
             </div>
           </div>
+
+          <div className="mt-16 grid md:grid-cols-2 gap-8">
+            <Figure
+              src={park.url}
+              alt={t("Aerial view of the city park inside Vinex Park")}
+              eyebrow={t("Parku në Vinex")}
+              aspect="aspect-[4/5]"
+            />
+            <Figure
+              src={parking.url}
+              alt={t("Underground parking for residents and visitors at Vinex Park")}
+              eyebrow={t("Underground parking")}
+              caption={t("Parkingje nëntokësore për çdo banorë dhe vizitorët në Qendrën Tregtare.")}
+              aspect="aspect-[4/5]"
+            />
+          </div>
         </div>
       </section>
+
     </>
   );
 }

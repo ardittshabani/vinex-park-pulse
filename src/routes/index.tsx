@@ -2,6 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
+import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
+import park from "@/assets/catalog/city-park.jpg.asset.json";
+import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -56,6 +61,18 @@ function Index() {
         </div>
       </PageHero>
 
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={masterplan.url}
+          alt={t("Aerial render of the Vinex Park masterplan in Viti")}
+          eyebrow={t("Masterplan render")}
+          caption={t("Two residential blocks, the city park and the shopping centre planned as one place.")}
+          aspect="aspect-[21/9]"
+          priority
+        />
+      </section>
+
       <StatGrid
         eyebrow={t("The project")}
         title={t("One destination, designed end-to-end.")}
@@ -85,6 +102,14 @@ function Index() {
               <Link to="/residences" className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground hover:text-stone-warm">
                 {t("Full unit explorer")} <ArrowRight className="size-3.5" />
               </Link>
+              <div className="mt-10">
+                <Figure
+                  src={aerial.url}
+                  alt={t("Street-level render of the Vinex Park residential blocks")}
+                  eyebrow={t("Block render")}
+                  aspect="aspect-square"
+                />
+              </div>
             </div>
             <div className="lg:col-span-8">
               <div className="border-t border-foreground/20">
@@ -105,32 +130,71 @@ function Index() {
         </div>
       </section>
 
-      <StatGrid
-        eyebrow={t("Location")}
-        title={t("In the centre of Viti.")}
-        body={<p>{t("Vinex Park sits on Rr. Preshevës in Viti, with the city park positioned at the heart of the development.")}</p>}
-        rows={[
-          { label: t("Address"), value: "Rr. Preshevës, 61000 Viti" },
-          { label: t("Setting"), value: t("Centre of Viti") },
-          { label: t("City park"), value: t("On-site") },
-          { label: t("Shopping centre"), value: t("Integrated") },
-        ]}
-      />
+      <section className="container-luxe section-y">
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <Figure
+              src={park.url}
+              alt={t("The city park at the centre of Vinex Park, Viti")}
+              eyebrow={t("Parku i Qytetit")}
+              caption={t("A public green heart designed into the masterplan.")}
+              aspect="aspect-[4/5]"
+            />
+          </div>
+          <div className="lg:col-span-5 order-1 lg:order-2">
+            <div className="eyebrow">{t("Location")}</div>
+            <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("In the centre of Viti.")}</h2>
+            <p className="mt-6 text-foreground/70 max-w-sm">{t("Vinex Park sits on Rr. Preshevës in Viti, with the city park positioned at the heart of the development.")}</p>
+            <dl className="mt-8 border-t border-foreground/15">
+              {[
+                { label: t("Address"), value: "Rr. Preshevës, 61000 Viti" },
+                { label: t("Setting"), value: t("Centre of Viti") },
+                { label: t("City park"), value: t("On-site") },
+                { label: t("Shopping centre"), value: t("Integrated") },
+              ].map((r) => (
+                <div key={r.label} className="spec-row">
+                  <dt className="text-foreground/80">{r.label}</dt>
+                  <dd className="mono-stat text-foreground/70 text-sm">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
 
       <section className="border-y border-foreground/10 bg-secondary/50">
-        <StatGrid
-          eyebrow={t("Sustainability & specs")}
-          title={t("Engineered for the long term.")}
-          body={<p>{t("Every residence is equipped for efficient, modern living — with individual heat pumps and a waste lift on every floor.")}</p>}
-          rows={[
-            { label: t("Heating & cooling"), value: t("Individual heat pump per residence") },
-            { label: t("Waste system"), value: t("Waste lift on every floor") },
-            { label: t("Public space"), value: t("City park integrated on-site") },
-            { label: t("Mixed use"), value: t("Residences + shopping centre") },
-            { label: t("Construction"), value: t("Modern, durable materials") },
-          ]}
-        />
+        <div className="container-luxe section-y grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5">
+            <Figure
+              src={sustainability.url}
+              alt={t("Rooftop terrace render at Vinex Park")}
+              eyebrow={t("Rooftop terrace")}
+              aspect="aspect-[4/5]"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <div className="eyebrow">{t("Sustainability & specs")}</div>
+            <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Engineered for the long term.")}</h2>
+            <p className="mt-6 text-foreground/70 max-w-xl">{t("Every residence is equipped for efficient, modern living — with individual heat pumps and a waste lift on every floor.")}</p>
+            <dl className="mt-8 border-t border-foreground/15">
+              {[
+                { label: t("Heating & cooling"), value: t("Individual heat pump per residence") },
+                { label: t("Waste system"), value: t("Waste lift on every floor") },
+                { label: t("Public space"), value: t("City park integrated on-site") },
+                { label: t("Mixed use"), value: t("Residences + shopping centre") },
+                { label: t("Construction"), value: t("Modern, durable materials") },
+              ].map((r) => (
+                <div key={r.label} className="spec-row">
+                  <dt className="text-foreground/80">{r.label}</dt>
+                  <dd className="mono-stat text-foreground/70 text-sm">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </section>
+
 
       <section className="container-luxe section-y">
         <div className="border-t border-foreground/15 pt-16 grid lg:grid-cols-12 gap-10 items-end">

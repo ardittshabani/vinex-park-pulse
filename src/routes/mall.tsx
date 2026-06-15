@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import mall from "@/assets/catalog/qendra-tregtare.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/mall")({
@@ -31,6 +33,17 @@ function MallPage() {
           { value: t("Integrated"), label: t("With residences") },
         ]}
       />
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={mall.url}
+          alt={t("Aerial render of Qendra Tregtare at Vinex Park")}
+          eyebrow={t("Qendra Tregtare")}
+          caption={t("Single-storey retail laid out next to the residential blocks and city park.")}
+          aspect="aspect-[4/5] md:aspect-[16/9]"
+        />
+      </section>
+
 
       <StatGrid
         eyebrow={t("About Qendra Tregtare")}

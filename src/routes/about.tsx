@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
+import sports from "@/assets/catalog/sports-playground.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -39,6 +42,17 @@ function AboutPage() {
           { value: "10", label: t("Unit types") },
         ]}
       />
+
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={facade.url}
+          alt={t("The Vinex Park façade rising in the centre of Viti")}
+          eyebrow={t("Në zemër të Vitisë")}
+          caption={t("Green planted balconies frame each residence on every floor.")}
+          aspect="aspect-[4/5] md:aspect-[16/9]"
+        />
+      </section>
+
 
       <StatGrid
         eyebrow={t("About Vinex")}
@@ -79,6 +93,16 @@ function AboutPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="container-luxe pb-4">
+        <Figure
+          src={sports.url}
+          alt={t("Sports court and playground at Vinex Park")}
+          eyebrow={t("Sports & play")}
+          caption={t("Fusha e sportit dhe këndet e argëtimit — built into the courtyard between blocks.")}
+          aspect="aspect-[16/9]"
+        />
       </section>
 
       <section className="container-luxe section-y">
