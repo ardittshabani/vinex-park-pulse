@@ -72,6 +72,25 @@ function ResidencesPage() {
         ]}
       />
 
+      <section className="container-luxe pt-12 md:pt-16">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          <Figure
+            src={facade.url}
+            alt={t("Façade of the residential blocks at Vinex Park")}
+            eyebrow={t("Façade")}
+            aspect="aspect-[4/5]"
+          />
+          <Figure
+            src={rooftop.url}
+            alt={t("Shared rooftop terrace at Vinex Park")}
+            eyebrow={t("Rooftop terrace")}
+            caption={t("A jeni gati për një stil të ri banimi?")}
+            aspect="aspect-[4/5]"
+          />
+        </div>
+      </section>
+
+
       <StatGrid
         eyebrow={t("Living at Vinex Park")}
         title={t("Designed around light, air and ease.")}
