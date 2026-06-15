@@ -34,6 +34,17 @@ function MallPage() {
         ]}
       />
 
+      <section className="container-luxe pt-12 md:pt-16">
+        <Figure
+          src={mall.url}
+          alt={t("Aerial render of Qendra Tregtare at Vinex Park")}
+          eyebrow={t("Qendra Tregtare")}
+          caption={t("Single-storey retail laid out next to the residential blocks and city park.")}
+          aspect="aspect-[4/5] md:aspect-[16/9]"
+        />
+      </section>
+
+
       <StatGrid
         eyebrow={t("About Qendra Tregtare")}
         title={t("A village-scale shopping centre.")}
