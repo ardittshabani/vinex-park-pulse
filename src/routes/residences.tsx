@@ -3,6 +3,10 @@ import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { ResidencesHero3D } from "@/components/ResidencesHero3D";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
+import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
+import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/residences")({
