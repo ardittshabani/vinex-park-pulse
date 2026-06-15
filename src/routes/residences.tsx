@@ -177,6 +177,17 @@ function ResidencesPage() {
         </div>
       </section>
 
+      <section className="container-luxe pb-4">
+        <Figure
+          src={aerial.url}
+          alt={t("Street-level aerial of the Vinex Park residential blocks")}
+          eyebrow={t("Block render")}
+          caption={t("Green balconies wrap each residence, with the courtyard set inside the complex.")}
+          aspect="aspect-[16/9]"
+        />
+      </section>
+
+
       <section className="border-t border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y text-center">
           <div className="eyebrow">{t("Reserve")}</div>
