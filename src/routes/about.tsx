@@ -95,15 +95,6 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="container-luxe section-y">
-        <div className="border-t border-foreground/15 pt-16 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-3xl md:text-4xl max-w-xl text-balance">{t("Request the 2026 catalog or arrange a visit.")}</h2>
-          <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
-            {t("Speak with the team")} <ArrowRight className="size-3.5" />
-          </Link>
-        </div>
-      </section>
-
       <section className="container-luxe pb-4">
         <Figure
           src={sports.url}
