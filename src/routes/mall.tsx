@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import mall from "@/assets/catalog/qendra-tregtare.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/mall")({

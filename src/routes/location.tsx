@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import park from "@/assets/catalog/city-park.jpg.asset.json";
+import parking from "@/assets/catalog/parking.jpg.asset.json";
+import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/location")({
