@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
-import logo from "@/assets/vinex-logo.png";
+import logoAsset from "@/assets/catalog/logo.jpg.asset.json";
+const logo = logoAsset.url;
 
 const nav = [
   { to: "/", label: "Home" },

@@ -2,6 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { Figure } from "@/components/Figure";
+import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
+import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
+import park from "@/assets/catalog/city-park.jpg.asset.json";
+import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
