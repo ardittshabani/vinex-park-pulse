@@ -1,96 +1,46 @@
 ## Goal
 
-Swap the placeholder stats and copy across the site with the real project information from the uploaded Vinex Park 2026 catalog. Keep the existing minimalist Forest & Moss design system, layouts, and 3D hero — only the content changes.
+Refresh the whole site with a warmer, more premium feel, a polished homepage, a better phone experience and subtle motion. All content, catalog photos and page structure stay as they are.
 
-## Source of truth (from the catalog)
+## Visual direction: warm premium
 
-**Tagline:** "Ku inovacioni takohet me natyrën!" / "Where innovation meets nature."
+- Palette: keep the forest green as the main colour. Add warm tones: an ivory/sand background, a soft brass accent for hairlines, eyebrows and highlights, and a deep espresso-green for dark sections.
+- Typography: Urbanist stays for body text. Headings switch to an elegant serif display font (Cormorant or Fraunces), with larger sizes and tighter line spacing.
+- Texture: a faint paper-grain overlay, softer rounded corners on images, and gentle warm shadows on cards.
+- Dark band sections: one or two full-width deep-green sections with ivory text (on the homepage and the Mall page) to give the pages more rhythm.
 
-**About (rewritten from catalog page 2):** Vinex Park is a mixed-use development by Vinex sh.p.k., combining residences, a park, and a shopping center in Viti, Kosovo. Emphasis on sustainable construction, modern architecture, and harmony with nature.
+## Homepage polish
 
-**Unit mix — Blloku Banesorë 1 (Residential Block 1), floors 1–9:**
+- Hero: full-bleed masterplan photo behind the headline with a warm gradient so the text stays readable. Stats sit in a glass-style strip.
+- Scrolling brand marquee: "Banesa · Parku · Qendra Tregtare".
+- Unit mix shown as elegant cards on phones and as a table on desktop.
+- Large photo-led blocks for the park and sustainability sections, plus a dark contact band at the end.
 
-| Type | Rooms | Area |
-|---|---|---|
-| Tipi 1 | 3-bedroom | 120.18 m² |
-| Tipi 2 | 3-bedroom | 137.10 m² |
-| Tipi 3 | 2-bedroom | 87.77 m² |
-| Tipi 4 | 2-bedroom | 86.68 m² |
-| Tipi 5 | 1-bedroom | 61.51 m² |
-| Tipi 6 | 3-bedroom | 123.00 m² |
-| Tipi 7 | 3-bedroom | 121.28 m² |
+## Mobile experience
 
-**Unit mix — Blloku Banesorë 2 (new types):**
+- Header: smaller logo, a clear menu button, and a full-screen menu with large links and the language switch.
+- Smaller heading sizes, tighter vertical spacing, full-width buttons.
+- Tables (unit mix, specs) stack into readable rows with no sideways scrolling.
+- Footer collapses into tidy sections.
 
-| Type | Rooms | Area |
-|---|---|---|
-| Tipi 1 | 2-bedroom | 103.69 m² |
-| Tipi 2 | 3-bedroom | 131.27 m² |
-| Tipi 3 | 2-bedroom | 99.08 m² |
+## Motion and interactions
 
-**Building specs:** 9 floors, two residential blocks, shopping center (Qendra Tregtare), city park ("Parku i Qytetit në qendër të Vitis").
+- Sections and images fade up as you scroll into them (done with IntersectionObserver).
+- Images zoom in slowly on hover, buttons get an arrow slide and links an underline sweep.
+- The header turns into a blurred background once you scroll.
+- All motion is turned off for people who have "reduce motion" switched on.
 
-**Amenities / sustainability:**
-- Waste lift on every floor ("Lifti i mbeturinave në çdo kat")
-- Individual heat pumps per residence ("Pompat termike për çdo banorë")
-- City park and recreation areas
+## Whole-site consistency
 
-**Location:** Rr. Preshevës, 61000 Viti, Kosovë
+The same hero, eyebrow, card and button treatments are applied to About, Residences, Location, Mall, Contact and News, so every page matches the new homepage.
 
-**Contact:**
-- Manager: +383 (0)44 874 177
-- Architect: +383 (0)44 638 508
-- Labi: +383 (0)45 270 856
-- Email: vinexshpk@gmail.com
+## Technical details
 
-## Changes
-
-### `src/lib/i18n.tsx`
-Add/update keys for: tagline, about paragraphs (3 blocks from catalog), unit type labels, amenity labels (waste lift, heat pumps, city park), contact roles, address. Keep Albanian + English in sync.
-
-### `src/routes/index.tsx` (Home)
-- Hero subtitle → catalog tagline.
-- Inline hero stats → `2 blocks · 9 floors · 10 unit types · Viti, Kosovo` (replace fictional `640 residences · 6.5 ha`).
-- "The project" block → rewritten about copy.
-- "Unit mix" StatGrid → real 10-row table (type, rooms, area) grouped by block.
-- "Sustainability & specs" → waste-lift-per-floor, individual heat pumps, city park, modern construction.
-- Remove invented numbers (parking spaces, GFA, energy class) that the catalog does not state.
-
-### `src/routes/residences.tsx`
-- ResidencesHero3D stats → `10 unit types · 9 floors · 2 blocks · 61–137 m²`.
-- "Project stats" StatGrid → real unit ranges and block info.
-- Unit explorer cards → render all 10 real types as hairline cards (Type, Rooms, Area, Block, Floors 1–9). Remove fictional pricing (catalog has none).
-- Amenities SpecRow list → waste lift, heat pumps, park, shopping center, parking (generic, no count).
-
-### `src/routes/about.tsx`
-- Replace placeholder editorial blocks with the 3-paragraph catalog about copy (translated).
-- "Why Vinex Park" data table → real differentiators: heat pumps per unit, waste lift per floor, integrated park, on-site shopping center.
-
-### `src/routes/location.tsx`
-- Hero + StatGrid → real address (Rr. Preshevës, Viti) and the city-park positioning. Remove invented distances/minutes; replace with neutral descriptors ("City center of Viti", "Adjacent to Parku i Qytetit") until the user provides distances.
-
-### `src/routes/mall.tsx`
-- Reframe as "Qendra Tregtare" with catalog-grounded copy. Remove invented GLA / anchor counts; keep simple description.
-
-### `src/routes/contact.tsx`
-- Right column SpecRows → real address, 3 real phone contacts with roles (Menaxheri, Arkitekti, Labi), real email.
-
-### `src/routes/news.tsx`
-- Keep structure, swap placeholder items for "Catalog 2026 published" entry; mark others as `TODO: real news`.
-
-### `src/components/SiteFooter.tsx`
-- Address, phone, email → real values from catalog.
-
-### Header / metadata
-- `src/routes/__root.tsx` meta description → catalog tagline.
-- Per-route `head()` titles unchanged in structure; descriptions tightened to catalog facts.
-
-## Out of scope (ask before doing)
-
-- Importing floor-plan / render images from the PDF into the site as real assets.
-- Inventing prices, delivery dates, energy class, GFA, or distances not in the catalog.
-- Layout / palette changes — design system stays as-is.
+- `src/styles.css`: new oklch tokens (sand, brass, espresso), plus `grain`, `reveal-on-scroll`, `img-zoom`, `link-sweep` and `marquee` utilities.
+- `src/routes/__root.tsx`: load the serif font with a link tag.
+- New `useReveal` hook and a `Reveal` wrapper. Update `PageHero`, `Figure`, `StatGrid`, `SiteHeader` (scroll state, mobile sheet) and `SiteFooter`.
+- Update the route files to use the new components. No changes to content or i18n keys beyond any new marquee strings.
 
 ## Verification
 
-Build + typecheck after edits. Spot-check Home, Residences, About, Contact in both EN and SQ.
+Build check, plus Playwright screenshots at 393px and 1280px wide of the Home, Residences and Contact pages.
