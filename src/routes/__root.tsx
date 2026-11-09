@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageProvider, useT } from "@/lib/i18n";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 function NotFoundComponent() {
   const { t } = useT();
@@ -68,7 +69,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&family=Epilogue:wght@300;400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Urbanist:wght@300;400;500;600;700&family=Epilogue:wght@300;400;500;600&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -90,6 +91,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const isHome = location.pathname === "/";
+  useScrollReveal(location.pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
