@@ -43,6 +43,7 @@ function Index() {
       <PageHero
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
+        image={masterplan.url}
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
           { value: "2", label: t("Residential blocks") },
@@ -52,26 +53,24 @@ function Index() {
         ]}
       >
         <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
-          <Link to="/residences" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+          <Link to="/residences" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-gold text-charcoal rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-cream">
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
-          <Link to="/about" className="inline-flex items-center gap-2 border border-foreground/30 px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors">
+          <Link to="/about" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
             {t("About the project")}
           </Link>
         </div>
       </PageHero>
 
-
-      <section className="container-luxe pt-12 md:pt-16">
-        <Figure
-          src={masterplan.url}
-          alt={t("Aerial render of the Vinex Park masterplan in Viti")}
-          eyebrow={t("Masterplan render")}
-          caption={t("Two residential blocks, the city park and the shopping centre planned as one place.")}
-          aspect="aspect-[21/9]"
-          priority
-        />
-      </section>
+      <div data-no-reveal className="overflow-hidden border-b border-foreground/10 bg-secondary py-5" aria-hidden>
+        <div className="marquee-track gap-12 font-display text-2xl md:text-3xl italic text-foreground/70 whitespace-nowrap">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <span key={i} className="flex items-center gap-12">
+              Banesa <span className="text-stone-warm not-italic">✦</span> Parku <span className="text-stone-warm not-italic">✦</span> Qendra Tregtare <span className="text-stone-warm not-italic">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       <StatGrid
         eyebrow={t("The project")}
@@ -196,14 +195,14 @@ function Index() {
       </section>
 
 
-      <section className="container-luxe section-y">
-        <div className="border-t border-foreground/15 pt-16 grid lg:grid-cols-12 gap-10 items-end">
+      <section className="dark-band">
+        <div className="container-luxe section-y grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">
-            <div className="eyebrow">{t("Reservations")}</div>
-            <h2 className="mt-4 text-4xl md:text-5xl text-balance max-w-2xl">{t("Speak with our team.")}</h2>
+            <div className="eyebrow !text-gold">{t("Reservations")}</div>
+            <h2 className="mt-4 text-4xl md:text-6xl text-balance max-w-2xl">{t("Speak with our team.")}</h2>
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+            <Link to="/contact" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-gold text-charcoal rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
               {t("Contact our team")} <ArrowRight className="size-3.5" />
             </Link>
           </div>
