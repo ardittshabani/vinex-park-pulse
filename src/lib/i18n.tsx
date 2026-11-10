@@ -435,6 +435,8 @@ const SQ: Record<string, string> = {
   "Your message": "Mesazhi juaj",
   "Tell us about your brand & space needs": "Na tregoni për markën dhe nevojat tuaja për hapësirë",
   "Send inquiry": "Dërgo pyetjen",
+  "Chat on WhatsApp": "Na shkruani në WhatsApp",
+  "Hello, I'm interested in Vinex Park.": "Përshëndetje, jam i interesuar për Vinex Park.",
   "Thank you": "Faleminderit",
   "We'll be in touch shortly.": "Do t'ju kontaktojmë së shpejti.",
   "A member of our team will respond within one business day.":

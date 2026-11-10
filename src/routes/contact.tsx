@@ -110,7 +110,7 @@ function ContactPage() {
           <h2 className="mt-4 text-3xl md:text-4xl text-balance">{t("Vinex Park Sales Office")}</h2>
           <div className="mt-8 border-t border-foreground/15">
             <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">Rr. Preshevës, 61000 Viti, Kosovë</span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Manager")}</span><span className="mono-stat">+383 44 874 177</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Manager")}</span><span className="mono-stat">+383 44 874 177 · <a href="https://wa.me/38344874177" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">WhatsApp</a></span></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Architect")}</span><span className="mono-stat">+383 44 638 508</span></div>
             <div className="spec-row"><span className="text-foreground/65">Labi</span><span className="mono-stat">+383 45 270 856</span></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>vinexshpk@gmail.com</span></div>
