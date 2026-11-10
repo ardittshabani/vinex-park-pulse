@@ -3,6 +3,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -125,6 +126,7 @@ function ContactPage() {
           <ContactForm kind={tab} key={tab} />
         </div>
       </section>
+      <AskVinex />
     </>
   );
 }
