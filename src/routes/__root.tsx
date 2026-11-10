@@ -13,6 +13,7 @@ import {
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
@@ -102,6 +103,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <WhatsAppButton />
       </LanguageProvider>
     </QueryClientProvider>
   );
