@@ -11,6 +11,7 @@ import { useT } from "@/lib/i18n";
 export function VideoTourModal({ poster, videoSrc }: { poster: string; videoSrc?: string }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   return (
     <>
       <button
@@ -21,13 +22,23 @@ export function VideoTourModal({ poster, videoSrc }: { poster: string; videoSrc?
         <span className="grid place-items-center size-9 rounded-full border border-cream/50"><Play className="size-3.5 fill-current" /></span>
         {t("Watch video tour")}
       </button>
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setPlaying(false); }}>
         <DialogContent className="max-w-5xl w-[95vw] p-0 overflow-hidden border-0 bg-espresso">
           <DialogTitle className="sr-only">{t("Watch video tour")}</DialogTitle>
           <DialogDescription className="sr-only">{t("Aerial tour of the Vinex Park masterplan")}</DialogDescription>
           <div className="relative aspect-video overflow-hidden">
             {videoSrc ? (
-              <video src={videoSrc} poster={poster} autoPlay controls playsInline className="size-full object-cover" />
+              <>
+                {playing && <video src={videoSrc} poster={poster} autoPlay controls playsInline className="absolute inset-0 size-full object-cover animate-in fade-in duration-700" />}
+                <div className={`absolute inset-0 transition-opacity duration-700 ${playing ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+                  <img src={poster} alt="" className="absolute inset-0 size-full object-cover tour-flyover" />
+                  <div className="absolute inset-0 bg-espresso/60" />
+                  <button type="button" onClick={() => setPlaying(true)} aria-label={t("Watch video tour")}
+                    className="absolute inset-0 m-auto grid place-items-center size-20 md:size-24 rounded-full bg-gold text-charcoal shadow-2xl transition-transform duration-500 hover:scale-110">
+                    <Play className="size-7 fill-current ml-1" />
+                  </button>
+                </div>
+              </>
             ) : (
               open && (
                 <>
