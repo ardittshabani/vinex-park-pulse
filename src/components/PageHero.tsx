@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function PageHero({
   eyebrow,
@@ -7,7 +7,9 @@ export function PageHero({
   stats,
   image,
   children,
+  animated,
 }: {
+  animated?: boolean;
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -16,6 +18,19 @@ export function PageHero({
   image?: string;
   children?: ReactNode;
 }) {
+  const imgRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (imgRef.current) imgRef.current.style.transform = `translate3d(0, ${window.scrollY * 0.3}px, 0)`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [animated]);
   return (
     <section
       data-no-reveal
@@ -23,7 +38,9 @@ export function PageHero({
     >
       {image && (
         <>
-          <img src={image} alt="" className="absolute inset-0 size-full object-cover scale-105" loading="eager" />
+          <div ref={imgRef} className="absolute inset-0 will-change-transform">
+            <img src={image} alt="" className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`} loading="eager" />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/20" />
         </>
       )}
@@ -51,6 +68,12 @@ export function PageHero({
           )}
         </div>
       </div>
+      {image && animated && (
+        <div aria-hidden className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-cream/70 text-[10px] uppercase tracking-[0.3em]">
+          Scroll
+          <span className="scroll-cue block h-10 w-px bg-cream/60" />
+        </div>
+      )}
     </section>
   );
 }
