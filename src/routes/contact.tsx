@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { z } from "zod";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { contactSchema } from "@/lib/contact-schema";
+import { submitContactInquiry } from "@/lib/contact.functions";
 import { PageHero } from "@/components/PageHero";
 import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
@@ -12,6 +15,9 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact & Leasing — Vinex Park" },
       { name: "description", content: "Reach our sales, leasing and general inquiries teams at Vinex Park." },
       { property: "og:title", content: "Contact Vinex Park" },
+      { property: "og:description", content: "Contact Vinex Park in Viti for residential, leasing and investment inquiries." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
@@ -21,20 +27,24 @@ export const Route = createFileRoute("/contact")({
 type FormKind = "general" | "leasing";
 
 function ContactForm({ kind }: { kind: FormKind }) {
-  const { t } = useT();
-  const schema = z.object({
-    name: z.string().trim().min(1, t("Name is required")).max(80),
-    email: z.string().trim().email(t("Enter a valid email")).max(120),
-    phone: z.string().trim().max(40).optional().or(z.literal("")),
-    message: z.string().trim().min(10, t("Tell us a little more")).max(1000),
-  });
+  const { t, lang } = useT();
+  const submitInquiry = useServerFn(submitContactInquiry);
+  const submissionId = useRef<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState("");
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     const form = new FormData(e.currentTarget);
-    const result = schema.safeParse({
+    submissionId.current ??= crypto.randomUUID();
+    const result = contactSchema.safeParse({
+      id: submissionId.current,
+      kind,
+      language: lang,
+      website: form.get("website") ?? "",
       name: form.get("name"),
       email: form.get("email"),
       phone: form.get("phone") ?? "",
@@ -42,20 +52,32 @@ function ContactForm({ kind }: { kind: FormKind }) {
     });
     if (!result.success) {
       const errs: Record<string, string> = {};
-      for (const issue of result.error.issues) errs[String(issue.path[0])] = issue.message;
+      for (const issue of result.error.issues) errs[String(issue.path[0])] = t(issue.message);
       setErrors(errs);
       return;
     }
     setErrors({});
-    setSent(true);
+    setFailure("");
+    setSending(true);
+    try {
+      const response = await submitInquiry({ data: result.data });
+      if (response.success) setSent(true);
+      else setFailure(t(response.reason === "rate_limited" ? "Too many inquiries. Please try again later or call our team." : "Your inquiry could not be sent. Please try again or call +383 44 874 177."));
+    } catch {
+      setFailure(t("Your inquiry could not be sent. Please try again or call +383 44 874 177."));
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent) {
     return (
-      <div className="border border-foreground/15 p-10 text-center">
+      <div role="status" className="border border-foreground/15 p-6 sm:p-10 text-center">
+        <CheckCircle2 className="mx-auto mb-5 size-8 text-primary" />
         <div className="eyebrow">{t("Thank you")}</div>
-        <h3 className="mt-4 text-3xl">{t("We'll be in touch shortly.")}</h3>
-        <p className="mt-3 text-foreground/70">{t("A member of our team will respond within one business day.")}</p>
+        <h3 className="mt-4 text-3xl">{t("Your inquiry has been received.")}</h3>
+        <p className="mt-3 text-foreground/70">{t("Our team has your details and message.")}</p>
+        <Button variant="outline" className="mt-6" onClick={() => { submissionId.current = null; setSent(false); }}>{t("Send another inquiry")}</Button>
       </div>
     );
   }
@@ -63,33 +85,40 @@ function ContactForm({ kind }: { kind: FormKind }) {
   const inputCls = "w-full bg-transparent border-b border-foreground/20 px-0 py-3 focus:outline-none focus:border-foreground transition-colors";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form onSubmit={onSubmit} className="space-y-6" noValidate aria-busy={sending}>
+      <fieldset disabled={sending} className="space-y-6">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${kind}-website`}>Website</label>
+        <input id={`${kind}-website`} name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
-        <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Full name")}</label>
-        <input name="name" maxLength={80} className={inputCls} />
+        <label htmlFor={`${kind}-name`} className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Full name")}</label>
+        <input id={`${kind}-name`} name="name" autoComplete="name" required maxLength={80} aria-invalid={!!errors.name} className={inputCls} />
         {errors.name && <p className="text-destructive text-xs mt-1.5">{errors.name}</p>}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Email")}</label>
-          <input name="email" type="email" maxLength={120} className={inputCls} />
+          <label htmlFor={`${kind}-email`} className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Email")}</label>
+          <input id={`${kind}-email`} name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={!!errors.email} className={inputCls} />
           {errors.email && <p className="text-destructive text-xs mt-1.5">{errors.email}</p>}
         </div>
         <div>
-          <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Phone (optional)")}</label>
-          <input name="phone" maxLength={40} className={inputCls} />
+          <label htmlFor={`${kind}-phone`} className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">{t("Phone (optional)")}</label>
+          <input id={`${kind}-phone`} name="phone" type="tel" autoComplete="tel" maxLength={40} className={inputCls} />
         </div>
       </div>
       <div>
-        <label className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">
+        <label htmlFor={`${kind}-message`} className="block text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">
           {kind === "leasing" ? t("Tell us about your brand & space needs") : t("Your message")}
         </label>
-        <textarea name="message" rows={4} maxLength={1000} className={`${inputCls} resize-none`} />
+        <textarea id={`${kind}-message`} name="message" required rows={4} maxLength={1000} aria-invalid={!!errors.message} className={`${inputCls} resize-none`} />
         {errors.message && <p className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
-      <button type="submit" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
-        {t("Send inquiry")} <ArrowRight className="size-3.5" />
-      </button>
+      </fieldset>
+      {failure && <p role="alert" className="text-destructive text-sm">{failure}</p>}
+      <Button type="submit" disabled={sending} className="h-12 w-full sm:w-auto px-6 text-xs uppercase tracking-[0.2em]">
+        {t(sending ? "Sending…" : "Send inquiry")} {sending ? <Loader2 className="size-3.5 animate-spin" /> : <ArrowRight className="size-3.5" />}
+      </Button>
     </form>
   );
 }
@@ -119,9 +148,9 @@ function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="flex gap-2 mb-8">
-            <button onClick={() => setTab("general")} className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${tab === "general" ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"}`}>{t("General inquiry")}</button>
-            <button onClick={() => setTab("leasing")} className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${tab === "leasing" ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"}`}>{t("Leasing & investment")}</button>
+          <div className="flex flex-wrap gap-2 mb-8">
+            <Button aria-pressed={tab === "general"} variant={tab === "general" ? "default" : "outline"} onClick={() => setTab("general")} className="h-11 text-[11px] uppercase tracking-[0.08em]">{t("General inquiry")}</Button>
+            <Button aria-pressed={tab === "leasing"} variant={tab === "leasing" ? "default" : "outline"} onClick={() => setTab("leasing")} className="h-11 text-[11px] uppercase tracking-[0.08em]">{t("Leasing & investment")}</Button>
           </div>
           <ContactForm kind={tab} key={tab} />
         </div>
