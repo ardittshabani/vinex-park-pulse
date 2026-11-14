@@ -16,34 +16,52 @@ export type Database = {
     Tables: {
       contact_submissions: {
         Row: {
+          business_type: string | null
+          consent: boolean | null
           created_at: string
           email: string
           id: string
+          interest: string | null
           kind: string
           language: string
           message: string
           name: string
           phone: string
+          preferred_contact: string | null
+          space_size: string | null
+          unit_id: string | null
         }
         Insert: {
+          business_type?: string | null
+          consent?: boolean | null
           created_at?: string
-          email: string
+          email?: string
           id: string
+          interest?: string | null
           kind: string
           language?: string
           message: string
           name: string
           phone?: string
+          preferred_contact?: string | null
+          space_size?: string | null
+          unit_id?: string | null
         }
         Update: {
+          business_type?: string | null
+          consent?: boolean | null
           created_at?: string
           email?: string
           id?: string
+          interest?: string | null
           kind?: string
           language?: string
           message?: string
           name?: string
           phone?: string
+          preferred_contact?: string | null
+          space_size?: string | null
+          unit_id?: string | null
         }
         Relationships: []
       }
