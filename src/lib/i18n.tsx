@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "@tanstack/react-router";
+import { siteCopy } from "./site-copy";
 
 export type Lang = "en" | "sq";
 
@@ -501,7 +503,11 @@ const LangContext = createContext<{
 }>({ lang: "en", setLang: () => {}, t: (s) => s });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const queryLang = new URLSearchParams(location.searchStr).get("lang");
+  const [savedLang, setLangState] = useState<Lang>("en");
+  const lang: Lang = queryLang === "sq" || queryLang === "en" ? queryLang : savedLang;
 
   useEffect(() => {
     try {
@@ -512,11 +518,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLang = (l: Lang) => {
     setLangState(l);
+    void navigate({ to: ".", search: (previous) => ({ ...previous, lang: l }) });
     try { window.localStorage.setItem("vinex-lang", l); } catch {}
     if (typeof document !== "undefined") document.documentElement.lang = l === "sq" ? "sq" : "en";
   };
 
-  const t = (s: string) => (lang === "sq" ? (SQ[s] ?? s) : s);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const t = (s: string) => (lang === "sq" ? (siteCopy[s] ?? SQ[s] ?? s) : s);
 
   return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
 }
