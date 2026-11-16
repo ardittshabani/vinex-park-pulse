@@ -8,6 +8,7 @@ import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
 import { useT } from "@/lib/i18n";
+import { units as catalogUnits } from "@/lib/units";
 
 export const Route = createFileRoute("/residences")({
   head: () => ({
@@ -26,19 +27,7 @@ export const Route = createFileRoute("/residences")({
 
 type UnitType = "all" | "1br" | "2br" | "3br";
 
-// Source: Vinex Park Katalogu 2026 — floors 1–9 for every type
-const units: { type: Exclude<UnitType, "all">; block: string; name: string; size: string; bedrooms: string; floors: string }[] = [
-  { type: "3br", block: "Block 1", name: "Tipi 1", size: "120.18 m²", bedrooms: "3 BR", floors: "1 – 9" },
-  { type: "3br", block: "Block 1", name: "Tipi 2", size: "137.10 m²", bedrooms: "3 BR", floors: "1 – 9" },
-  { type: "2br", block: "Block 1", name: "Tipi 3", size: "87.77 m²",  bedrooms: "2 BR", floors: "1 – 9" },
-  { type: "2br", block: "Block 1", name: "Tipi 4", size: "86.68 m²",  bedrooms: "2 BR", floors: "1 – 9" },
-  { type: "1br", block: "Block 1", name: "Tipi 5", size: "61.51 m²",  bedrooms: "1 BR", floors: "1 – 9" },
-  { type: "3br", block: "Block 1", name: "Tipi 6", size: "123.00 m²", bedrooms: "3 BR", floors: "1 – 9" },
-  { type: "3br", block: "Block 1", name: "Tipi 7", size: "121.28 m²", bedrooms: "3 BR", floors: "1 – 9" },
-  { type: "2br", block: "Block 2", name: "Tipi 1", size: "103.69 m²", bedrooms: "2 BR", floors: "1 – 9" },
-  { type: "3br", block: "Block 2", name: "Tipi 2", size: "131.27 m²", bedrooms: "3 BR", floors: "1 – 9" },
-  { type: "2br", block: "Block 2", name: "Tipi 3", size: "99.08 m²",  bedrooms: "2 BR", floors: "1 – 9" },
-];
+const units = catalogUnits.map((u) => ({ ...u, type: `${u.bedrooms}br` as Exclude<UnitType, "all">, size: `${u.area} m²`, bedrooms: `${u.bedrooms} BR`, floors: u.floors ?? "—" }));
 
 const filters: { id: UnitType; label: string }[] = [
   { id: "all", label: "All units" },
@@ -145,14 +134,14 @@ function ResidencesPage() {
               <span />
             </div>
             {list.map((u, i) => (
-              <div key={i} className="grid grid-cols-2 md:grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-4 md:gap-6 py-5 border-b border-foreground/10 items-baseline">
+              <div key={u.slug} className="grid grid-cols-2 md:grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-4 md:gap-6 py-5 border-b border-foreground/10 items-baseline">
                 <div className="col-span-2 md:col-span-1 text-sm text-foreground/70">{t(u.block)}</div>
-                <div className="font-display font-medium">{u.name}</div>
+                <Link to="/residences/$slug" params={{ slug: u.slug }} className="font-display font-medium hover:text-stone-warm underline-offset-4 hover:underline">{u.name}</Link>
                 <div className="text-sm text-foreground/70">{u.bedrooms}</div>
                 <div className="mono-stat text-sm">{u.size}</div>
                 <div className="mono-stat text-sm text-foreground/70">{u.floors}</div>
-                <Link to="/contact" className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1 justify-self-end">
-                  {t("Inquire")} <ArrowRight className="size-3" />
+                <Link to="/residences/$slug" params={{ slug: u.slug }} className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1 justify-self-end">
+                  {t("View details")} <ArrowRight className="size-3" />
                 </Link>
               </div>
             ))}

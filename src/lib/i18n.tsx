@@ -7,6 +7,15 @@ export type Lang = "en" | "sq";
  * If a key is missing, the English fallback is rendered.
  */
 const SQ: Record<string, string> = {
+  "All residences": "Të gjitha banesat",
+  "Price": "Çmimi",
+  "On request": "Me kërkesë",
+  "Features": "Karakteristikat",
+  "Request price": "Kërko çmimin",
+  "Next type": "Tipi tjetër",
+  "View details": "Shiko detajet",
+  "Shopping centre within the complex": "Qendra Tregtare brenda kompleksit",
+  "Prices are shared on request. Contact our team for current pricing and floor plans.": "Çmimet jepen me kërkesë. Kontaktoni ekipin tonë për çmimet aktuale dhe planimetritë.",
   // ===== Catalog-grounded copy (Vinex Park Katalogu 2026) =====
   "Vinex Park · Viti, Kosovo": "Vinex Park · Viti, Kosovë",
   "Where innovation meets nature.": "Ku inovacioni takohet me natyrën!",
