@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as MallRouteImport } from './routes/mall'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as ParkRouteImport } from './routes/park'
 import { Route as ResidencesRouteImport } from './routes/residences'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ViewerRouteImport } from './routes/viewer'
@@ -35,6 +37,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InfrastructureRoute = InfrastructureRouteImport.update({
+  id: '/infrastructure',
+  path: '/infrastructure',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationRoute = LocationRouteImport.update({
   id: '/location',
   path: '/location',
@@ -48,6 +55,11 @@ const MallRoute = MallRouteImport.update({
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParkRoute = ParkRouteImport.update({
+  id: '/park',
+  path: '/park',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResidencesRoute = ResidencesRouteImport.update({
@@ -75,9 +87,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
+  '/park': typeof ParkRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -87,9 +101,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
+  '/park': typeof ParkRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -100,9 +116,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
+  '/park': typeof ParkRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -114,9 +132,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
+    | '/park'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -126,9 +146,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
+    | '/park'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -138,9 +160,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
+    | '/park'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -151,9 +175,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  InfrastructureRoute: typeof InfrastructureRoute
   LocationRoute: typeof LocationRoute
   MallRoute: typeof MallRoute
   NewsRoute: typeof NewsRoute
+  ParkRoute: typeof ParkRoute
   ResidencesRoute: typeof ResidencesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ViewerRoute: typeof ViewerRoute
@@ -183,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/infrastructure': {
+      id: '/infrastructure'
+      path: '/infrastructure'
+      fullPath: '/infrastructure'
+      preLoaderRoute: typeof InfrastructureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/location': {
       id: '/location'
       path: '/location'
@@ -202,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/park': {
+      id: '/park'
+      path: '/park'
+      fullPath: '/park'
+      preLoaderRoute: typeof ParkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/residences': {
@@ -239,9 +279,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  InfrastructureRoute: InfrastructureRoute,
   LocationRoute: LocationRoute,
   MallRoute: MallRoute,
   NewsRoute: NewsRoute,
+  ParkRoute: ParkRoute,
   ResidencesRoute: ResidencesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ViewerRoute: ViewerRoute,

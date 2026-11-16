@@ -42,7 +42,7 @@ function MallPage() {
           src={mall.url}
           alt={t("Aerial render of Qendra Tregtare at Vinex Park")}
           eyebrow={t("Qendra Tregtare")}
-          caption={t("Single-storey retail laid out next to the residential blocks and city park.")}
+          caption={t("Retail laid out next to the residential blocks and city park.")}
           aspect="aspect-[4/5] md:aspect-[16/9]"
         />
       </section>
