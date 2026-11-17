@@ -34,6 +34,8 @@ export function SiteFooter() {
             <li><Link to="/about" className="text-foreground/75 hover:text-foreground">{t("About")}</Link></li>
             <li><Link to="/mall" className="text-foreground/75 hover:text-foreground">{t("The Mall")}</Link></li>
             <li><Link to="/residences" className="text-foreground/75 hover:text-foreground">{t("Residences")}</Link></li>
+            <li><Link to="/park" className="text-foreground/75 hover:text-foreground">{t("Park")}</Link></li>
+            <li><Link to="/infrastructure" className="text-foreground/75 hover:text-foreground">{t("Infrastructure")}</Link></li>
             <li><Link to="/location" className="text-foreground/75 hover:text-foreground">{t("Location")}</Link></li>
             <li><Link to="/news" className="text-foreground/75 hover:text-foreground">{t("News")}</Link></li>
           </ul>

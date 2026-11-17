@@ -94,7 +94,6 @@ const SQ: Record<string, string> = {
   "In the centre of Viti.": "Në qendër të Vitis.",
   "Vinex Park sits on Rr. Preshevës in Viti, with the city park positioned at the heart of the development.":
     "Vinex Park ndodhet në Rr. Preshevës në Viti, me parkun e qytetit të vendosur në zemër të zhvillimit.",
-  "Centre of Viti": "Qendra e Vitis",
   "On-site": "Në vend",
   "Integrated": "E integruar",
   "Setting": "Konteksti",
