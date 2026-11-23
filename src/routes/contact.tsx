@@ -7,8 +7,6 @@ import { contactSchema } from "@/lib/contact-schema";
 import { submitContactInquiry } from "@/lib/contact.functions";
 import { PageHero } from "@/components/PageHero";
 import { AskVinex } from "@/components/AskVinex";
-import { Faq } from "@/components/Faq";
-import { FAQ } from "@/lib/faq";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -22,20 +20,6 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: FAQ.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }),
-      },
-    ],
   }),
   component: ContactPage,
 });
@@ -171,7 +155,6 @@ function ContactPage() {
           <ContactForm kind={tab} key={tab} />
         </div>
       </section>
-      <Faq />
       <AskVinex />
     </>
   );
