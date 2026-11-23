@@ -106,14 +106,14 @@ function LocationPage() {
             <Figure
               src={park.url}
               alt={t("Aerial view of the city park inside Vinex Park")}
-              eyebrow={t("Parku në Vinex")}
+              eyebrow={t("The park at Vinex")}
               aspect="aspect-[4/5]"
             />
             <Figure
               src={parking.url}
               alt={t("Underground parking for residents and visitors at Vinex Park")}
               eyebrow={t("Underground parking")}
-              caption={t("Parkingje nëntokësore për çdo banorë dhe vizitorët në Qendrën Tregtare.")}
+              caption={t("Underground parking for every resident and for visitors to the shopping centre.")}
               aspect="aspect-[4/5]"
             />
           </div>

@@ -49,6 +49,7 @@ export function SiteFooter() {
             <li><Link to="/park" className="text-foreground/75 hover:text-foreground">{t("Park")}</Link></li>
             <li><Link to="/infrastructure" className="text-foreground/75 hover:text-foreground">{t("Infrastructure")}</Link></li>
             <li><Link to="/location" className="text-foreground/75 hover:text-foreground">{t("Location")}</Link></li>
+            <li><Link to="/gallery" className="text-foreground/75 hover:text-foreground">{t("Gallery")}</Link></li>
             <li><Link to="/news" className="text-foreground/75 hover:text-foreground">{t("News")}</Link></li>
           </ul>
         </div>
@@ -79,6 +80,7 @@ export function SiteFooter() {
             {t("Designed & developed by")}{" "}
             <span className="font-display italic text-foreground/70">Ardit Shabani</span>
           </div>
+          <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
         </div>
       </div>
     </footer>

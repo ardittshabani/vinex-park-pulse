@@ -50,7 +50,7 @@ function AboutPage() {
         <Figure
           src={facade.url}
           alt={t("The Vinex Park façade rising in the centre of Viti")}
-          eyebrow={t("Në zemër të Vitisë")}
+          eyebrow={t("In the heart of Viti")}
           caption={t("Green planted balconies frame each residence on every floor.")}
           aspect="aspect-[4/5] md:aspect-[16/9]"
         />
@@ -103,7 +103,7 @@ function AboutPage() {
           src={sports.url}
           alt={t("Sports court and playground at Vinex Park")}
           eyebrow={t("Sports & play")}
-          caption={t("Fusha e sportit dhe këndet e argëtimit — built into the courtyard between blocks.")}
+          caption={t("Sports court and play areas — built into the courtyard between blocks.")}
           aspect="aspect-[16/9]"
         />
       </section>

@@ -64,6 +64,9 @@ function UnitPage() {
               { label: t("Rooms"), value: t(rooms) },
               { label: t("Area"), value: `${u.area} m²` },
               { label: t("Floors"), value: u.floors ?? t("On request") },
+              ...(u.status
+                ? [{ label: t("Status"), value: t(u.status === "available" ? "Available" : u.status === "reserved" ? "Reserved" : "Sold") }]
+                : []),
               { label: t("Price"), value: t("On request") },
             ].map((r) => (
               <div key={r.label} className="spec-row">

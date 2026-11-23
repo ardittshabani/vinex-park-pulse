@@ -25,6 +25,29 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: heroAerial.url },
     ],
     links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Vinex Park",
+          url: "https://vinex-park.lovable.app",
+          logo: "https://vinex-park.lovable.app/vinex-logo.png",
+          description:
+            "Mixed-use development with residences, a city park and an integrated shopping centre in Viti, Kosovo.",
+          telephone: "+383 44 874 177",
+          email: "vinexshpk@gmail.com",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Rr. Preshevës",
+            postalCode: "61000",
+            addressLocality: "Viti",
+            addressCountry: "XK",
+          },
+        }),
+      },
+    ],
   }),
   component: Index,
 });

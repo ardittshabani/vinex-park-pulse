@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as MallRouteImport } from './routes/mall'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ParkRouteImport } from './routes/park'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResidencesRouteImport } from './routes/residences'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ViewerRouteImport } from './routes/viewer'
@@ -35,6 +37,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InfrastructureRoute = InfrastructureRouteImport.update({
@@ -62,6 +69,11 @@ const ParkRoute = ParkRouteImport.update({
   path: '/park',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResidencesRoute = ResidencesRouteImport.update({
   id: '/residences',
   path: '/residences',
@@ -87,11 +99,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
   '/park': typeof ParkRoute
+  '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -101,11 +115,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
   '/park': typeof ParkRoute
+  '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -116,11 +132,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
   '/mall': typeof MallRoute
   '/news': typeof NewsRoute
   '/park': typeof ParkRoute
+  '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/viewer': typeof ViewerRoute
@@ -132,11 +150,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
     | '/park'
+    | '/privacy'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -146,11 +166,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
     | '/park'
+    | '/privacy'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -160,11 +182,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/infrastructure'
     | '/location'
     | '/mall'
     | '/news'
     | '/park'
+    | '/privacy'
     | '/residences'
     | '/sitemap.xml'
     | '/viewer'
@@ -175,11 +199,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  GalleryRoute: typeof GalleryRoute
   InfrastructureRoute: typeof InfrastructureRoute
   LocationRoute: typeof LocationRoute
   MallRoute: typeof MallRoute
   NewsRoute: typeof NewsRoute
   ParkRoute: typeof ParkRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResidencesRoute: typeof ResidencesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ViewerRoute: typeof ViewerRoute
@@ -207,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/infrastructure': {
@@ -244,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/residences': {
       id: '/residences'
       path: '/residences'
@@ -279,11 +319,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  GalleryRoute: GalleryRoute,
   InfrastructureRoute: InfrastructureRoute,
   LocationRoute: LocationRoute,
   MallRoute: MallRoute,
   NewsRoute: NewsRoute,
   ParkRoute: ParkRoute,
+  PrivacyRoute: PrivacyRoute,
   ResidencesRoute: ResidencesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ViewerRoute: ViewerRoute,

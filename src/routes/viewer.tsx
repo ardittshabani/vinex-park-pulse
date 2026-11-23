@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 
 // Lazy-load the viewer so Three.js never ends up in the SSR bundle.
 const Viewer3D = lazy(() =>
@@ -12,6 +10,8 @@ export const Route = createFileRoute("/viewer")({
   head: () => ({
     meta: [
       { title: "3D Viewer — Vinex Park" },
+      // Not part of the public site navigation yet, so keep it out of search results.
+      { name: "robots", content: "noindex" },
       {
         name: "description",
         content:
@@ -40,9 +40,9 @@ function ViewerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
-      <main className="container-luxe pt-32 pb-24">
+    <div className="bg-background">
+      {/* Header and footer come from the root layout. */}
+      <div className="container-luxe pt-32 pb-24">
         <div className="max-w-3xl">
           <div className="eyebrow text-gold">Interactive</div>
           <h1 className="mt-3 font-display text-5xl md:text-6xl">3D Model Viewer</h1>
@@ -91,7 +91,7 @@ function ViewerPage() {
           </Suspense>
         </div>
 
-        <div className="mt-10 grid md:grid-cols-3 gap-6 text-sm text-foreground/70">
+        <div className="mt-10 grid md:grid-cols-2 gap-6 text-sm text-foreground/70">
           <div>
             <div className="text-gold text-[10px] uppercase tracking-[0.22em] mb-2">Formats</div>
             <p>Drop in any <code>.glb</code>, <code>.gltf</code> or <code>.obj</code>. Binary GLB is recommended for fastest load.</p>
@@ -100,13 +100,8 @@ function ViewerPage() {
             <div className="text-gold text-[10px] uppercase tracking-[0.22em] mb-2">Controls</div>
             <p>Mouse drag rotates, wheel zooms, right-drag pans. On touch: one finger rotates, two fingers pinch &amp; pan.</p>
           </div>
-          <div>
-            <div className="text-gold text-[10px] uppercase tracking-[0.22em] mb-2">Replace the demo</div>
-            <p>Upload a file above, paste any public URL, or set a default in <code>src/components/Viewer3D.tsx</code>.</p>
-          </div>
         </div>
-      </main>
-      <SiteFooter />
+      </div>
     </div>
   );
 }

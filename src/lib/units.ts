@@ -6,6 +6,8 @@ export type Unit = {
   bedrooms: 1 | 2 | 3;
   area: string;
   floors: string | null; // null = not stated in catalog
+  /** Optional. Leave unset until real availability is known; the site shows nothing when it is missing. */
+  status?: "available" | "reserved" | "sold";
 };
 
 export const units: Unit[] = [

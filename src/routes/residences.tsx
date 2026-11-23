@@ -76,7 +76,7 @@ function ResidencesPage() {
             src={rooftop.url}
             alt={t("Shared rooftop terrace at Vinex Park")}
             eyebrow={t("Rooftop terrace")}
-            caption={t("A jeni gati për një stil të ri banimi?")}
+            caption={t("Ready for a new way of living?")}
             aspect="aspect-[4/5]"
           />
         </div>
