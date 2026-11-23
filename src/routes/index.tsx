@@ -123,7 +123,7 @@ function Index() {
                   <span>{t("Block")}</span><span>{t("Type")}</span><span>{t("Rooms")}</span><span>{t("Area")}</span>
                 </div>
                 {unitMix.map((u, i) => (
-                  <div key={i} className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline">
+                  <div key={i} className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline transition-colors duration-200 hover:bg-gold/10">
                     <span className="text-sm text-foreground/70">{t(u.block)}</span>
                     <span className="font-display font-medium text-sm">{u.type}</span>
                     <span className="text-sm text-foreground/80">{t(u.rooms)}</span>
