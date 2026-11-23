@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { ResidencesHero3D } from "@/components/ResidencesHero3D";
 import { StatGrid } from "@/components/StatGrid";
@@ -8,7 +7,7 @@ import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
 import { useT } from "@/lib/i18n";
-import { units as catalogUnits } from "@/lib/units";
+import { UnitExplorer } from "@/components/UnitExplorer";
 
 export const Route = createFileRoute("/residences")({
   head: () => ({
@@ -25,17 +24,6 @@ export const Route = createFileRoute("/residences")({
   component: ResidencesPage,
 });
 
-type UnitType = "all" | "1br" | "2br" | "3br";
-
-const units = catalogUnits.map((u) => ({ ...u, type: `${u.bedrooms}br` as Exclude<UnitType, "all">, size: `${u.area} m²`, bedrooms: `${u.bedrooms} BR`, floors: u.floors ?? "—" }));
-
-const filters: { id: UnitType; label: string }[] = [
-  { id: "all", label: "All units" },
-  { id: "1br", label: "1 BR" },
-  { id: "2br", label: "2 BR" },
-  { id: "3br", label: "3 BR" },
-];
-
 const amenities: { label: string; value: string }[] = [
   { label: "Individual heat pumps", value: "One per residence" },
   { label: "Waste lift",            value: "Every floor" },
@@ -47,8 +35,6 @@ const amenities: { label: string; value: string }[] = [
 
 function ResidencesPage() {
   const { t } = useT();
-  const [filter, setFilter] = useState<UnitType>("all");
-  const list = useMemo(() => units.filter(u => filter === "all" || u.type === filter), [filter]);
 
   return (
     <>
@@ -100,54 +86,7 @@ function ResidencesPage() {
         ]}
       />
 
-      <section className="border-y border-foreground/10 bg-secondary/50">
-        <div className="container-luxe section-y">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <div className="eyebrow">{t("Unit explorer")}</div>
-              <h2 className="mt-4 text-4xl md:text-5xl">{t("Find the right home.")}</h2>
-            </div>
-            <div className="text-xs text-foreground/55 mono-stat">{list.length} {t("units shown")}</div>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-2">
-            {filters.map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFilter(f.id)}
-                className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${
-                  filter === f.id ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"
-                }`}
-              >
-                {t(f.label)}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-10 border-t border-foreground/20">
-            <div className="hidden md:grid grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-6 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
-              <span>{t("Block")}</span>
-              <span>{t("Type")}</span>
-              <span>{t("Rooms")}</span>
-              <span>{t("Area")}</span>
-              <span>{t("Floors")}</span>
-              <span />
-            </div>
-            {list.map((u, i) => (
-              <div key={u.slug} className="grid grid-cols-2 md:grid-cols-[0.9fr_0.8fr_0.7fr_0.9fr_0.8fr_auto] gap-4 md:gap-6 py-5 border-b border-foreground/10 items-baseline">
-                <div className="col-span-2 md:col-span-1 text-sm text-foreground/70">{t(u.block)}</div>
-                <Link to="/residences/$slug" params={{ slug: u.slug }} className="font-display font-medium hover:text-stone-warm underline-offset-4 hover:underline">{u.name}</Link>
-                <div className="text-sm text-foreground/70">{u.bedrooms}</div>
-                <div className="mono-stat text-sm">{u.size}</div>
-                <div className="mono-stat text-sm text-foreground/70">{u.floors}</div>
-                <Link to="/residences/$slug" params={{ slug: u.slug }} className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1 justify-self-end">
-                  {t("View details")} <ArrowRight className="size-3" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <UnitExplorer />
 
       <section className="container-luxe section-y">
         <div className="grid lg:grid-cols-12 gap-10">

@@ -268,3 +268,9 @@
   100% { transform: scale(1.4) translate(-5%, 1.5%) rotate(0.4deg); }
 }
 @media (prefers-reduced-motion: reduce) { .tour-flyover { animation: none; } }
+
+
+/* Route change: soft fade-in. Opacity only. */
+.page-fade { animation: page-fade 0.45s ease-out; }
+@keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .page-fade { animation: none; } }

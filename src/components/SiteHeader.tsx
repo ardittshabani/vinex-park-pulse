@@ -13,6 +13,7 @@ const nav = [
   { to: "/park", label: "Park" },
   { to: "/infrastructure", label: "Infrastructure" },
   { to: "/location", label: "Location" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -72,7 +73,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label={t("Main navigation")}>
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label={t("Main navigation")}>
           {nav.map((item) => (
             <Link
               key={item.to}

@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
@@ -99,11 +100,14 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <SiteHeader transparentOnTop={isHome} />
-        <main className="min-h-screen">
+        <main key={location.pathname} className="min-h-screen page-fade">
           <Outlet />
         </main>
         <SiteFooter />
+        {/* Room for the phone action bar so it never covers the footer. */}
+        <div aria-hidden className="h-16 md:hidden" />
         <WhatsAppButton />
+        <MobileActionBar />
       </LanguageProvider>
     </QueryClientProvider>
   );

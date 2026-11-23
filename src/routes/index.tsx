@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
@@ -11,6 +11,8 @@ import park from "@/assets/catalog/city-park.jpg.asset.json";
 import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
+import { units as catalogUnits } from "@/lib/units";
+import { whatsappLink } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,19 +55,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Source: Vinex Park Katalogu 2026
-const unitMix = [
-  { block: "Block 1", type: "Tipi 1", rooms: "3-bedroom", size: "120.18 m²" },
-  { block: "Block 1", type: "Tipi 2", rooms: "3-bedroom", size: "137.10 m²" },
-  { block: "Block 1", type: "Tipi 3", rooms: "2-bedroom", size: "87.77 m²" },
-  { block: "Block 1", type: "Tipi 4", rooms: "2-bedroom", size: "86.68 m²" },
-  { block: "Block 1", type: "Tipi 5", rooms: "1-bedroom", size: "61.51 m²" },
-  { block: "Block 1", type: "Tipi 6", rooms: "3-bedroom", size: "123.00 m²" },
-  { block: "Block 1", type: "Tipi 7", rooms: "3-bedroom", size: "121.28 m²" },
-  { block: "Block 2", type: "Tipi 1", rooms: "2-bedroom", size: "103.69 m²" },
-  { block: "Block 2", type: "Tipi 2", rooms: "3-bedroom", size: "131.27 m²" },
-  { block: "Block 2", type: "Tipi 3", rooms: "2-bedroom", size: "99.08 m²" },
-];
+// Source: Vinex Park Katalogu 2026 (see src/lib/units.ts)
+const unitMix = catalogUnits.map((u) => ({
+  slug: u.slug,
+  block: u.block,
+  type: u.name,
+  rooms: `${u.bedrooms}-bedroom`,
+  size: `${u.area} m²`,
+}));
 
 function Index() {
   const { t } = useT();
@@ -139,7 +136,7 @@ function Index() {
                   src={aerial.url}
                   alt={t("Street-level render of the Vinex Park residential blocks")}
                   eyebrow={t("Block render")}
-                  aspect="aspect-square"
+                  aspect="aspect-[4/3]"
                 />
               </div>
             </div>
@@ -148,13 +145,18 @@ function Index() {
                 <div className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
                   <span>{t("Block")}</span><span>{t("Type")}</span><span>{t("Rooms")}</span><span>{t("Area")}</span>
                 </div>
-                {unitMix.map((u, i) => (
-                  <div key={i} className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline transition-colors duration-200 hover:bg-gold/10">
+                {unitMix.map((u) => (
+                  <Link
+                    key={u.slug}
+                    to="/residences/$slug"
+                    params={{ slug: u.slug }}
+                    className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline transition-colors duration-200 hover:bg-gold/10"
+                  >
                     <span className="text-sm text-foreground/70">{t(u.block)}</span>
-                    <span className="font-display font-medium text-sm">{u.type}</span>
+                    <span className="text-sm font-medium">{u.type}</span>
                     <span className="text-sm text-foreground/80">{t(u.rooms)}</span>
                     <span className="mono-stat text-sm">{u.size}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -238,6 +240,12 @@ function Index() {
             <Link to="/contact" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-gold text-charcoal rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
               {t("Contact our team")} <ArrowRight className="size-3.5" />
             </Link>
+            <a href="tel:+38344874177" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
+              <Phone className="size-3.5" /> {t("Call us")}
+            </a>
+            <a href={whatsappLink(t("Hello, I'm interested in Vinex Park."))} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
+              <MessageCircle className="size-3.5" /> WhatsApp
+            </a>
           </div>
         </div>
       </section>

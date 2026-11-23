@@ -16,7 +16,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="group fixed z-40 right-5 bottom-5 flex items-center gap-3"
+      className="group fixed z-40 right-5 bottom-5 hidden md:flex items-center gap-3"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <span className="hidden md:block pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all bg-foreground text-background text-xs tracking-wide px-3 py-2 shadow-lg">
