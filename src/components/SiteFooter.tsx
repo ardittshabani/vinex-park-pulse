@@ -51,7 +51,6 @@ export function SiteFooter() {
             <li><Link to="/infrastructure" className="text-foreground/75 hover:text-foreground">{t("Infrastructure")}</Link></li>
             <li><Link to="/location" className="text-foreground/75 hover:text-foreground">{t("Location")}</Link></li>
             <li><Link to="/gallery" className="text-foreground/75 hover:text-foreground">{t("Gallery")}</Link></li>
-            <li><Link to="/news" className="text-foreground/75 hover:text-foreground">{t("News")}</Link></li>
           </ul>
         </div>
 
@@ -75,11 +74,11 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-foreground/10">
-        <div className="container-luxe py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/50">
+        <div className="container-luxe py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/60">
           <div>© {new Date().getFullYear()} Vinex Park. {t("All rights reserved.")}</div>
           <div>
             {t("Designed & developed by")}{" "}
-            <span className="font-display italic text-foreground/70">Ardit Shabani</span>
+            <span className="font-display italic text-sm text-foreground/85">Ardit Shabani</span>
           </div>
           <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
         </div>

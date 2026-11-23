@@ -78,7 +78,7 @@ function Index() {
           { value: "2", label: t("Residential blocks") },
           { value: "9", label: t("Floors") },
           { value: "10", label: t("Unit types") },
-          { value: "2026", label: t("Catalog") },
+          { value: "61–137", label: t("Size (m²)") },
         ]}
       >
         <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
@@ -96,7 +96,7 @@ function Index() {
         <div className="marquee-track gap-12 font-display text-2xl md:text-3xl italic text-foreground/70 whitespace-nowrap">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="flex items-center gap-12">
-              Banesa <span className="text-stone-warm not-italic">✦</span> Parku <span className="text-stone-warm not-italic">✦</span> Qendra Tregtare <span className="text-stone-warm not-italic">✦</span>
+              {t("Residences")} <span className="text-stone-warm not-italic">✦</span> {t("Park")} <span className="text-stone-warm not-italic">✦</span> {t("Shopping centre")} <span className="text-stone-warm not-italic">✦</span>
             </span>
           ))}
         </div>

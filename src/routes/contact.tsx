@@ -10,6 +10,7 @@ import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (s: Record<string, unknown>): { tab?: "leasing" } => (s.tab === "leasing" ? { tab: "leasing" } : {}),
   head: () => ({
     meta: [
       { title: "Contact & Leasing — Vinex Park" },
@@ -82,7 +83,7 @@ function ContactForm({ kind }: { kind: FormKind }) {
     );
   }
 
-  const inputCls = "w-full bg-transparent border-b border-foreground/20 px-0 py-3 focus:outline-none focus:border-foreground transition-colors";
+  const inputCls = "w-full bg-card/70 border border-foreground/20 rounded-sm px-3.5 py-3 focus:outline-none focus:border-foreground focus:ring-2 focus:ring-foreground/10 transition-colors aria-[invalid=true]:border-destructive";
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate aria-busy={sending}>
@@ -125,7 +126,8 @@ function ContactForm({ kind }: { kind: FormKind }) {
 
 function ContactPage() {
   const { t } = useT();
-  const [tab, setTab] = useState<FormKind>("general");
+  const search = Route.useSearch();
+  const [tab, setTab] = useState<FormKind>(search.tab === "leasing" ? "leasing" : "general");
   return (
     <>
       <PageHero
@@ -141,8 +143,8 @@ function ContactPage() {
           <div className="mt-8 border-t border-foreground/15">
             <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">Rr. Preshevës, 61000 Viti, Kosovë</span></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Manager")}</span><span className="mono-stat">+383 44 874 177 · <a href="https://wa.me/38344874177" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">WhatsApp</a></span></div>
-            <div className="spec-row"><span className="text-foreground/65">{t("Architect")}</span><span className="mono-stat">+383 44 638 508</span></div>
-            <div className="spec-row"><span className="text-foreground/65">Labi</span><span className="mono-stat">+383 45 270 856</span></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Architect")}</span><a href="tel:+38344638508" className="mono-stat hover:text-stone-warm">+383 44 638 508</a></div>
+            <div className="spec-row"><span className="text-foreground/65">Labi</span><a href="tel:+38345270856" className="mono-stat hover:text-stone-warm">+383 45 270 856</a></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>vinexshpk@gmail.com</span></div>
           </div>
         </div>

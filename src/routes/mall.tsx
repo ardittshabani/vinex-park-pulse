@@ -1,3 +1,5 @@
+import { whatsappLink } from "@/components/WhatsAppButton";
+import { MessageCircle } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -71,9 +73,14 @@ function MallPage() {
             <p className="mt-5 text-foreground/70 max-w-xl">{t("Talk to our team about availability, unit sizes and opening timelines.")}</p>
           </div>
           <div className="lg:col-span-5 lg:text-right">
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
-              {t("Request a leasing pack")} <ArrowRight className="size-3.5" />
-            </Link>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <Link to="/contact" search={{ tab: "leasing" }} className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+                {t("Request a leasing pack")} <ArrowRight className="size-3.5" />
+              </Link>
+              <a href={whatsappLink(t("Hello, I'm interested in leasing a space at Qendra Tregtare."))} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors">
+                <MessageCircle className="size-3.5" /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

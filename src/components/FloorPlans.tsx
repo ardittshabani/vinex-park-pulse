@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useT } from "@/lib/i18n";
 import { getPlan } from "@/lib/floorplans";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Maximize2 } from "lucide-react";
 
 /** Furnished / technical floor plan switcher plus the unit's position in its block. */
 export function FloorPlans({ slug, name }: { slug: string; name: string }) {
@@ -9,6 +11,7 @@ export function FloorPlans({ slug, name }: { slug: string; name: string }) {
   const technical = getPlan(slug, "technical");
   const position = getPlan(slug, "position");
   const [view, setView] = useState<"furnished" | "technical">("furnished");
+  const [zoom, setZoom] = useState<{ src: string; label: string } | null>(null);
 
   if (!furnished && !technical) return null;
   const current = (view === "furnished" ? furnished : technical) ?? furnished ?? technical;
@@ -41,37 +44,49 @@ export function FloorPlans({ slug, name }: { slug: string; name: string }) {
               ))}
             </div>
           )}
-          <a
-            href={current}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block border border-foreground/10 bg-white p-3 md:p-6"
-            aria-label={`${t("Floor plan")} ${name}`}
+          <button
+            type="button"
+            onClick={() => current && setZoom({ src: current, label: `${t("Floor plan")} — ${name}` })}
+            className="group relative block w-full border border-foreground/10 bg-white p-3 md:p-6 cursor-zoom-in"
+            aria-label={`${t("Open full size")}: ${t("Floor plan")} ${name}`}
           >
+            <Maximize2 aria-hidden className="absolute right-3 top-3 size-4 text-foreground/40 group-hover:text-foreground" />
             <img
               src={current}
               alt={`${t("Floor plan")} — ${name}`}
               className="mx-auto max-h-[70vh] w-auto object-contain"
               loading="lazy"
             />
-          </a>
+          </button>
         </div>
         {position && (
           <div className="lg:col-span-4">
             <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">
               {t("Position in the block")}
             </div>
-            <div className="border border-foreground/10 bg-white p-3">
+            <button
+              type="button"
+              onClick={() => setZoom({ src: position, label: `${t("Position in the block")} — ${name}` })}
+              className="group relative block w-full border border-foreground/10 bg-white p-3 cursor-zoom-in"
+              aria-label={`${t("Open full size")}: ${t("Position in the block")}`}
+            >
+              <Maximize2 aria-hidden className="absolute right-2 top-2 size-4 text-foreground/40 group-hover:text-foreground" />
               <img
                 src={position}
                 alt={`${t("Position in the block")} — ${name}`}
                 className="w-full object-contain"
                 loading="lazy"
               />
-            </div>
+            </button>
           </div>
         )}
       </div>
+      <Dialog open={zoom !== null} onOpenChange={(o) => !o && setZoom(null)}>
+        <DialogContent className="max-w-6xl w-[95vw] bg-white p-4 md:p-8">
+          <DialogTitle className="text-sm font-normal text-foreground/70">{zoom?.label}</DialogTitle>
+          {zoom && <img src={zoom.src} alt={zoom.label} className="mx-auto max-h-[80vh] w-auto object-contain" />}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

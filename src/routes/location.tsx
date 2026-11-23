@@ -1,3 +1,4 @@
+import { Navigation } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
@@ -68,6 +69,14 @@ function LocationPage() {
             <div className="eyebrow">{t("Map")}</div>
             <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Find us on the map.")}</h2>
             <p className="mt-6 text-foreground/70 max-w-sm">{t("Rr. Preshevës, 61000 Viti, Kosovo")}</p>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=42.327298,21.365924"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors"
+            >
+              <Navigation className="size-3.5" /> {t("Get directions")}
+            </a>
           </div>
           <div className="lg:col-span-7">
             <div className="aspect-[4/3] w-full overflow-hidden border border-foreground/15">

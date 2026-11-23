@@ -55,7 +55,7 @@ export function PageHero({
             {children}
           </div>
           {stats && stats.length > 0 && (
-            <div className="lg:col-span-4 reveal reveal-delay-3">
+            <div className={`lg:col-span-4 reveal reveal-delay-3 ${image ? "hidden md:block" : ""}`}>
               <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 p-6 rounded-md border ${image ? "border-cream/15 bg-cream/5 backdrop-blur-md" : "border-foreground/10 bg-card/60"}`}>
                 {stats.map((s) => (
                   <div key={s.label} className="flex flex-col justify-between">
