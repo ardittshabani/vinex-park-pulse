@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ResidencesHero3D } from "@/components/ResidencesHero3D";
+import { ResidencesHero } from "@/components/ResidencesHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
@@ -38,7 +38,7 @@ function ResidencesPage() {
 
   return (
     <>
-      <ResidencesHero3D
+      <ResidencesHero
         eyebrow={t("Residences")}
         title={t("A quieter life, in the heart of Viti.")}
         subtitle={t("Ten apartment types across two residential blocks — each plan available on every floor from 1 to 9.")}
