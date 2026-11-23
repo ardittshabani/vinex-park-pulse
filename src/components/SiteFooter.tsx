@@ -63,6 +63,10 @@ export function SiteFooter() {
       <div className="border-t border-foreground/10">
         <div className="container-luxe py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/50">
           <div>© {new Date().getFullYear()} Vinex Park. {t("All rights reserved.")}</div>
+          <div>
+            {t("Designed & developed by")}{" "}
+            <span className="font-display italic text-foreground/70">Ardit Shabani</span>
+          </div>
           <div className="flex gap-6">
             <a href="#" className="hover:text-foreground">{t("Privacy")}</a>
             <a href="#" className="hover:text-foreground">{t("Terms")}</a>

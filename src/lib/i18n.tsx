@@ -249,6 +249,7 @@ const SQ: Record<string, string> = {
   
   "Vinex Park, M2 Highway, Shtime, Kosovo": "Vinex Park, Autostrada M2, Shtime, Kosovë",
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
+  "Designed & developed by": "Dizajnuar dhe zhvilluar nga",
   "Privacy": "Privatësia",
   "Terms": "Kushtet",
 
