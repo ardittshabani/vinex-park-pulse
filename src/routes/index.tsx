@@ -7,7 +7,7 @@ import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
 import heroPark from "@/assets/hero-park.jpg";
 import tourVideo from "@/assets/vinex-tour.mp4";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import park from "@/assets/catalog/city-park.jpg.asset.json";
+import park from "@/assets/catalog-photos/city-park.webp";
 import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
@@ -168,11 +168,11 @@ function Index() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <Figure
-              src={park.url}
+              src={park}
               alt={t("The city park at the centre of Vinex Park, Viti")}
               eyebrow={t("Parku i Qytetit")}
               caption={t("A public green heart designed into the masterplan.")}
-              aspect="aspect-[4/5]"
+              aspect="aspect-[4/3]"
             />
           </div>
           <div className="lg:col-span-5 order-1 lg:order-2">

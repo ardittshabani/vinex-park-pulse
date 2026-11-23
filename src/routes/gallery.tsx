@@ -6,12 +6,12 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useT } from "@/lib/i18n";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
+import facade from "@/assets/catalog-photos/facade.webp";
 import mall from "@/assets/catalog/qendra-tregtare.jpg.asset.json";
-import cityPark from "@/assets/catalog/city-park.jpg.asset.json";
-import playground from "@/assets/catalog/sports-playground.jpg.asset.json";
+import cityPark from "@/assets/catalog-photos/city-park.webp";
+import playground from "@/assets/catalog-photos/courtyard.webp";
 import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
-import parking from "@/assets/catalog/parking.jpg.asset.json";
+import parking from "@/assets/catalog-photos/parking.webp";
 import park1 from "@/assets/catalog-photos/park-1.webp";
 import park2 from "@/assets/catalog-photos/park-2.webp";
 import park3 from "@/assets/catalog-photos/park-3.webp";
@@ -40,15 +40,15 @@ type Cat = (typeof categories)[number];
 const photos: { src: string; alt: string; cat: Exclude<Cat, "All"> }[] = [
   { src: masterplan.url, alt: "Masterplan render showing Vinex Park's residences, park and shopping centre on a single site", cat: "Project" },
   { src: aerial.url, alt: "Street-level render of the Vinex Park residential blocks", cat: "Project" },
-  { src: facade.url, alt: "The Vinex Park façade rising in the centre of Viti", cat: "Project" },
-  { src: cityPark.url, alt: "Aerial view of the city park inside Vinex Park", cat: "Park" },
-  { src: playground.url, alt: "Basketball court and playgrounds in the Vinex Park courtyard", cat: "Park" },
+  { src: facade, alt: "The Vinex Park façade rising in the centre of Viti", cat: "Project" },
+  { src: cityPark, alt: "Aerial view of the city park inside Vinex Park", cat: "Park" },
+  { src: playground, alt: "Basketball court and playgrounds in the Vinex Park courtyard", cat: "Park" },
   { src: park1, alt: "City park at Vinex Park", cat: "Park" },
   { src: park2, alt: "Aerial view of the city park at Vinex Park", cat: "Park" },
   { src: park3, alt: "Seating area in the city park at Vinex Park", cat: "Park" },
   { src: rooftop.url, alt: "Rooftop terrace render at Vinex Park", cat: "Park" },
   { src: mall.url, alt: "Aerial render of Qendra Tregtare at Vinex Park", cat: "Shopping centre" },
-  { src: parking.url, alt: "Car parking area with storage units at Vinex Park", cat: "Comforts" },
+  { src: parking, alt: "Car parking area with storage units at Vinex Park", cat: "Comforts" },
   { src: wasteLift, alt: "A waste lift on every floor", cat: "Comforts" },
   { src: heatPump, alt: "An individual heat pump for every residence", cat: "Comforts" },
 ];

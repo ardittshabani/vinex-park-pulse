@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import park from "@/assets/catalog/city-park.jpg.asset.json";
-import playground from "@/assets/catalog/sports-playground.jpg.asset.json";
+import park from "@/assets/catalog-photos/city-park.webp";
+import playground from "@/assets/catalog-photos/courtyard.webp";
 import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 
@@ -31,7 +31,7 @@ function ParkPage() {
       <PageHero
         eyebrow={t("Parku i Qytetit")}
         title={t("A city park in the centre of Viti.")}
-        image={park.url}
+        image={park}
         subtitle={t("Green space, play and recreation designed into Vinex Park from the start.")}
         stats={[
           { value: t("On-site"), label: t("City park") },
@@ -55,7 +55,7 @@ function ParkPage() {
         ]}
       />
       <section className="container-luxe section-y grid md:grid-cols-2 gap-6 md:gap-8">
-        <Figure src={playground.url} alt={t("Basketball court and playgrounds in the Vinex Park courtyard")} eyebrow={t("Recreation courtyard")} aspect="aspect-[4/5]" />
+        <Figure src={playground} alt={t("Basketball court and playgrounds in the Vinex Park courtyard")} eyebrow={t("Recreation courtyard")} aspect="aspect-[4/5]" />
         <Figure src={rooftop.url} alt={t("Rooftop terrace render at Vinex Park")} eyebrow={t("Rooftop terrace")} aspect="aspect-[4/5]" />
       </section>
       <section className="dark-band">

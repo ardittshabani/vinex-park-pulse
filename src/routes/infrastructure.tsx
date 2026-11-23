@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
-import parking from "@/assets/catalog/parking.jpg.asset.json";
+import facade from "@/assets/catalog-photos/facade.webp";
+import parking from "@/assets/catalog-photos/parking.webp";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/infrastructure")({
@@ -30,7 +30,7 @@ function InfraPage() {
       <PageHero
         eyebrow={t("Infrastructure")}
         title={t("Built for easier everyday living.")}
-        image={facade.url}
+        image={facade}
         subtitle={t("Heat pumps, a waste lift on every floor and parking with storage — designed into every block.")}
         stats={[
           { value: "1", label: t("Heat pump per residence") },
@@ -52,7 +52,7 @@ function InfraPage() {
       <section className="border-y border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <Figure src={parking.url} alt={t("Car parking area with storage units at Vinex Park")} eyebrow={t("Parking")} aspect="aspect-[4/3]" />
+            <Figure src={parking} alt={t("Car parking area with storage units at Vinex Park")} eyebrow={t("Parking")} aspect="aspect-[4/3]" />
           </div>
           <div className="lg:col-span-5">
             <div className="eyebrow">{t("Parking")}</div>

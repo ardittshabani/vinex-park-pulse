@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
-import sports from "@/assets/catalog/sports-playground.jpg.asset.json";
+import facade from "@/assets/catalog-photos/facade.webp";
+import sports from "@/assets/catalog-photos/courtyard.webp";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -48,11 +48,12 @@ function AboutPage() {
 
       <section className="container-luxe pt-12 md:pt-16">
         <Figure
-          src={facade.url}
+          src={facade}
           alt={t("The Vinex Park façade rising in the centre of Viti")}
           eyebrow={t("In the heart of Viti")}
           caption={t("Green planted balconies frame each residence on every floor.")}
           aspect="aspect-[4/5] md:aspect-[16/9]"
+          position="object-[center_30%]"
         />
       </section>
 
@@ -100,7 +101,7 @@ function AboutPage() {
 
       <section className="container-luxe pb-4">
         <Figure
-          src={sports.url}
+          src={sports}
           alt={t("Sports court and playground at Vinex Park")}
           eyebrow={t("Sports & play")}
           caption={t("Sports court and play areas — built into the courtyard between blocks.")}

@@ -5,9 +5,11 @@ type Props = {
   aspect?: string; // tailwind aspect ratio class, e.g. "aspect-[16/9]"
   eyebrow?: string;
   priority?: boolean;
+  /** Tailwind object-position class, e.g. "object-top" */
+  position?: string;
 };
 
-export function Figure({ src, alt, caption, aspect = "aspect-[16/9]", eyebrow, priority }: Props) {
+export function Figure({ src, alt, caption, aspect = "aspect-[16/9]", eyebrow, priority, position = "object-center" }: Props) {
   return (
     <figure className="w-full">
       <div className={`relative w-full overflow-hidden border border-foreground/10 bg-secondary/40 ${aspect}`}>
@@ -16,7 +18,7 @@ export function Figure({ src, alt, caption, aspect = "aspect-[16/9]", eyebrow, p
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="absolute inset-0 size-full object-cover"
+          className={`absolute inset-0 size-full object-cover ${position}`}
         />
       </div>
       {(eyebrow || caption) && (
