@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
+import heroPark from "@/assets/hero-park.jpg";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import park from "@/assets/catalog/city-park.jpg.asset.json";
 import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
@@ -48,7 +49,7 @@ function Index() {
       <PageHero
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
-        image={heroAerial.url}
+        image={heroPark}
         animated
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
