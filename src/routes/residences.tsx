@@ -3,9 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { ResidencesHero } from "@/components/ResidencesHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import facade from "@/assets/catalog/facade-vitia.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { UnitExplorer } from "@/components/UnitExplorer";
 
@@ -49,25 +47,6 @@ function ResidencesPage() {
           { value: "61–137", label: t("Size (m²)") },
         ]}
       />
-
-      <section className="container-luxe pt-12 md:pt-16">
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-          <Figure
-            src={facade.url}
-            alt={t("Façade of the residential blocks at Vinex Park")}
-            eyebrow={t("Façade")}
-            aspect="aspect-[4/5]"
-          />
-          <Figure
-            src={rooftop.url}
-            alt={t("Shared rooftop terrace at Vinex Park")}
-            eyebrow={t("Rooftop terrace")}
-            caption={t("Ready for a new way of living?")}
-            aspect="aspect-[4/5]"
-          />
-        </div>
-      </section>
-
 
       <StatGrid
         eyebrow={t("Living at Vinex Park")}
