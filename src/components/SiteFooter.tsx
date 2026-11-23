@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Linkedin } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import logo from "@/assets/vinex-logo.png";
+
+// Add real profile links here (e.g. { label: "Instagram", href: "https://…", Icon: Instagram })
+// and the icons appear in the footer automatically. Empty on purpose: no dead "#" links.
+const SOCIALS: { label: string; href: string; Icon: LucideIcon }[] = [];
 
 export function SiteFooter() {
   const { t } = useT();
@@ -18,14 +22,22 @@ export function SiteFooter() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-foreground/65">
             {t("A new urban village — where refined residences, an open-air mall, and community life come together under one architectural vision.")}
           </p>
-          <div className="mt-6 flex gap-2">
-            {[Instagram, Facebook, Linkedin].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social"
-                className="size-9 grid place-items-center border border-foreground/15 hover:border-foreground/40 transition-colors">
-                <Icon className="size-3.5" />
-              </a>
-            ))}
-          </div>
+          {SOCIALS.length > 0 && (
+            <div className="mt-6 flex gap-2">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="size-9 grid place-items-center border border-foreground/15 hover:border-foreground/40 transition-colors"
+                >
+                  <Icon className="size-3.5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="md:col-span-2">
@@ -54,8 +66,8 @@ export function SiteFooter() {
           <div className="eyebrow">{t("Contact")}</div>
           <ul className="mt-5 space-y-2 text-sm text-foreground/75">
             <li>Rr. Preshevës, 61000 Viti, Kosovë</li>
-            <li>+383 44 874 177</li>
-            <li>vinexshpk@gmail.com</li>
+            <li><a href="tel:+38344874177" className="hover:text-foreground">+383 44 874 177</a></li>
+            <li><a href="mailto:vinexshpk@gmail.com" className="hover:text-foreground">vinexshpk@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -66,10 +78,6 @@ export function SiteFooter() {
           <div>
             {t("Designed & developed by")}{" "}
             <span className="font-display italic text-foreground/70">Ardit Shabani</span>
-          </div>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground">{t("Privacy")}</a>
-            <a href="#" className="hover:text-foreground">{t("Terms")}</a>
           </div>
         </div>
       </div>

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-
-const BASE_URL = "";
+import { units } from "@/lib/units";
 
 interface SitemapEntry { path: string; changefreq?: string; priority?: string; }
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        // Sitemap URLs must be absolute; use whichever domain is serving the request.
+        const BASE_URL = new URL(request.url).origin;
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
@@ -19,6 +20,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/location", changefreq: "monthly", priority: "0.7" },
           { path: "/news", changefreq: "weekly", priority: "0.8" },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
+          ...units.map((u) => ({
+            path: `/residences/${u.slug}`,
+            changefreq: "monthly",
+            priority: "0.6",
+          })),
         ];
         const urls = entries.map(e =>
           `  <url>\n    <loc>${BASE_URL}${e.path}</loc>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`

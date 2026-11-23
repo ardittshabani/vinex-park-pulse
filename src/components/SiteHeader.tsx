@@ -17,13 +17,13 @@ const nav = [
 ] as const;
 
 function LangSwitch() {
-  const { lang, setLang } = useT();
+  const { lang, setLang, t } = useT();
   const btn = (l: Lang) =>
     `text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-foreground ${
       lang === l ? "text-foreground" : "text-foreground/45"
     }`;
   return (
-    <div className="flex items-center gap-2" aria-label="Language switcher">
+    <div className="flex items-center gap-2" role="group" aria-label={t("Language")}>
       <button onClick={() => setLang("en")} className={btn("en")} aria-pressed={lang === "en"}>EN</button>
       <span className="text-foreground/20">/</span>
       <button onClick={() => setLang("sq")} className={btn("sq")} aria-pressed={lang === "sq"}>SQ</button>
@@ -43,6 +43,21 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Mobile menu: close on Escape and stop the page scrolling behind it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -57,7 +72,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8" aria-label={t("Main navigation")}>
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -77,7 +92,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
 
         <div className="lg:hidden flex items-center gap-4">
           <LangSwitch />
-          <button onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label="Open menu">
+          <button onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label={t("Open menu")} aria-expanded={open}>
             <Menu className="size-5" />
           </button>
         </div>
@@ -92,10 +107,10 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
             </span>
             <div className="flex items-center gap-6">
               <LangSwitch />
-              <button onClick={() => setOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
+              <button onClick={() => setOpen(false)} aria-label={t("Close menu")}><X className="size-5" /></button>
             </div>
           </div>
-          <nav className="container-luxe flex flex-col gap-5 pt-10">
+          <nav className="container-luxe flex flex-col gap-5 pt-10" aria-label={t("Main navigation")}>
             {nav.map((item) => (
               <Link
                 key={item.to}

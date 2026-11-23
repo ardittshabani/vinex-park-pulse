@@ -250,6 +250,12 @@ const SQ: Record<string, string> = {
   "Vinex Park, M2 Highway, Shtime, Kosovo": "Vinex Park, Autostrada M2, Shtime, Kosovë",
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
   "Designed & developed by": "Dizajnuar dhe zhvilluar nga",
+  "Open menu": "Hap menynë",
+  "Close menu": "Mbyll menynë",
+  "Language": "Gjuha",
+  "Main navigation": "Navigimi kryesor",
+  "Your question": "Pyetja juaj",
+  "You've asked a lot of questions in a short time. Please try again in a few minutes or call +383 44 874 177.": "Keni bërë shumë pyetje në një kohë të shkurtër. Provoni përsëri pas disa minutash ose telefononi +383 44 874 177.",
   "Privacy": "Privatësia",
   "Terms": "Kushtet",
 
@@ -550,13 +556,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const stored = (typeof window !== "undefined" && window.localStorage.getItem("vinex-lang")) as Lang | null;
-      if (stored === "en" || stored === "sq") setLangState(stored);
-    } catch {}
+      if (stored === "en" || stored === "sq") {
+        setLangState(stored);
+        document.documentElement.lang = stored;
+      }
+    } catch {
+      // Storage can be blocked (private mode); the default language is fine.
+    }
   }, []);
 
   const setLang = (l: Lang) => {
     setLangState(l);
-    try { window.localStorage.setItem("vinex-lang", l); } catch {}
+    try {
+      window.localStorage.setItem("vinex-lang", l);
+    } catch {
+      // Not persisting the choice is harmless.
+    }
     if (typeof document !== "undefined") document.documentElement.lang = l === "sq" ? "sq" : "en";
   };
 

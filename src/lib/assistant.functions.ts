@@ -20,9 +20,36 @@ const Input = z.object({
   lang: z.enum(["en", "sq"]),
 });
 
+// Best-effort abuse guard: each Worker instance keeps its own counters, so this limits
+// bursts from one visitor without needing a database round-trip on every question.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_QUESTIONS_PER_WINDOW = 12;
+const hits = new Map<string, number[]>();
+
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_QUESTIONS_PER_WINDOW) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  if (hits.size > 2000) {
+    for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
+  }
+  return false;
+}
+
 export const askVinex = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => Input.parse(d))
   .handler(async ({ data }) => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const headers = getRequest().headers;
+    const visitor = headers.get("cf-connecting-ip") ?? headers.get("x-forwarded-for") ?? "unknown";
+    if (isRateLimited(visitor)) {
+      return { answer: null, error: "rate_limited" as string | null };
+    }
     const { generateResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
     const language = data.lang === "sq" ? "Albanian" : "English";
     try {

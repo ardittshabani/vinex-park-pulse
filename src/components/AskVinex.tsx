@@ -16,16 +16,17 @@ export function AskVinex() {
   const ask = useServerFn(askVinex);
   const [q, setQ] = useState("");
   const [answer, setAnswer] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"unavailable" | "rate_limited" | null>(null);
   const [loading, setLoading] = useState(false);
 
   const submit = async (question: string) => {
     if (question.trim().length < 3 || loading) return;
-    setLoading(true); setError(false); setAnswer(null);
+    setLoading(true); setError(null); setAnswer(null);
     try {
       const r = await ask({ data: { question, lang } });
-      if (r.answer) setAnswer(r.answer); else setError(true);
-    } catch { setError(true); } finally { setLoading(false); }
+      if (r.answer) setAnswer(r.answer);
+      else setError(r.error === "rate_limited" ? "rate_limited" : "unavailable");
+    } catch { setError("unavailable"); } finally { setLoading(false); }
   };
 
   return (
@@ -38,7 +39,7 @@ export function AskVinex() {
         </div>
         <div className="lg:col-span-7">
           <form onSubmit={(e) => { e.preventDefault(); submit(q); }} className="flex flex-col sm:flex-row gap-3">
-            <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={800}
+            <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={800} aria-label={t("Your question")}
               placeholder={t("Type your question…")}
               className="flex-1 bg-transparent border-b border-foreground/20 py-3 focus:outline-none focus:border-foreground" />
             <button type="submit" disabled={loading}
@@ -52,8 +53,16 @@ export function AskVinex() {
                 className="text-xs border border-foreground/20 px-3 py-1.5 hover:border-foreground/60 transition-colors">{t(s)}</button>
             ))}
           </div>
-          {answer && <div className="mt-6 border-l-2 border-primary pl-5 whitespace-pre-line leading-relaxed">{answer}</div>}
-          {error && <p className="mt-6 text-destructive text-sm">{t("Sorry, the assistant is unavailable right now. Please call +383 44 874 177.")}</p>}
+          <div aria-live="polite">
+            {answer && <div className="mt-6 border-l-2 border-primary pl-5 whitespace-pre-line leading-relaxed">{answer}</div>}
+            {error && (
+              <p className="mt-6 text-destructive text-sm">
+                {error === "rate_limited"
+                  ? t("You've asked a lot of questions in a short time. Please try again in a few minutes or call +383 44 874 177.")
+                  : t("Sorry, the assistant is unavailable right now. Please call +383 44 874 177.")}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
