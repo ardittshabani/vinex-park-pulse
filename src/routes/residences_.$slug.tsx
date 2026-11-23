@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { getUnit, sharedFeatures, units } from "@/lib/units";
 import { useT } from "@/lib/i18n";
+import { FloorPlans } from "@/components/FloorPlans";
 
 export const Route = createFileRoute("/residences_/$slug")({
   loader: ({ params }) => {
@@ -51,6 +52,8 @@ function UnitPage() {
         <h1 className="mt-4 text-5xl md:text-7xl">{u.name}</h1>
         <p className="mt-4 text-lg text-foreground/70">{t(rooms)} · <span className="mono-stat">{u.area} m²</span></p>
       </section>
+
+      <FloorPlans slug={u.slug} name={`${t(u.block)} · ${u.name}`} />
 
       <section className="border-y border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y grid lg:grid-cols-12 gap-10">
