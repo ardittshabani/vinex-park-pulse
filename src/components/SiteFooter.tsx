@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import type { LucideIcon } from "lucide-react";
+import { Facebook, Instagram, type LucideIcon } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import logo from "@/assets/vinex-logo.png";
 
-// Add real profile links here (e.g. { label: "Instagram", href: "https://…", Icon: Instagram })
-// and the icons appear in the footer automatically. Empty on purpose: no dead "#" links.
-const SOCIALS: { label: string; href: string; Icon: LucideIcon }[] = [];
+const SOCIALS: { label: string; href: string; Icon: LucideIcon }[] = [
+  { label: "Instagram", href: "https://www.instagram.com/vinexpark", Icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/share/1ECDwwWyJd/", Icon: Facebook },
+];
 
 export function SiteFooter() {
   const { t } = useT();

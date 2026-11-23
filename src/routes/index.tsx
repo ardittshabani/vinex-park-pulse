@@ -36,6 +36,7 @@ export const Route = createFileRoute("/")({
           logo: "https://vinex-park.lovable.app/vinex-logo.png",
           description:
             "Mixed-use development with residences, a city park and an integrated shopping centre in Viti, Kosovo.",
+          sameAs: ["https://www.instagram.com/vinexpark", "https://www.facebook.com/share/1ECDwwWyJd/"],
           telephone: "+383 44 874 177",
           email: "vinexshpk@gmail.com",
           address: {
