@@ -29,7 +29,7 @@ export function VideoTourModal({ poster, videoSrc }: { poster: string; videoSrc?
           <div className="relative aspect-video overflow-hidden">
             {videoSrc ? (
               <>
-                {playing && <video src={videoSrc} poster={poster} autoPlay controls playsInline className="absolute inset-0 size-full object-cover animate-in fade-in duration-700" />}
+                {playing && <video src={videoSrc} poster={poster} autoPlay loop muted controls playsInline className="absolute inset-0 size-full object-cover animate-in fade-in duration-700" />}
                 <div className={`absolute inset-0 transition-opacity duration-700 ${playing ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
                   <img src={poster} alt="" className="absolute inset-0 size-full object-cover tour-flyover" />
                   <div className="absolute inset-0 bg-espresso/60" />

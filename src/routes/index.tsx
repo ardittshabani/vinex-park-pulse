@@ -5,6 +5,7 @@ import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
 import heroPark from "@/assets/hero-park.jpg";
+import tourVideo from "@/assets/vinex-tour.mp4";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import park from "@/assets/catalog/city-park.jpg.asset.json";
 import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
@@ -66,7 +67,7 @@ function Index() {
           <Link to="/about" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
             {t("About the project")}
           </Link>
-          <VideoTourModal poster={heroAerial.url} />
+          <VideoTourModal poster={heroPark} videoSrc={tourVideo} />
         </div>
       </PageHero>
 
