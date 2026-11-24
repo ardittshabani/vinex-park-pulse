@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
 import logoAsset from "@/assets/catalog/logo.jpg.asset.json";
@@ -62,7 +63,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/90 backdrop-blur-md border-b border-foreground/10" : "bg-background/60 backdrop-blur-sm"
+        scrolled ? "bg-background/90 backdrop-blur-md border-b border-foreground/10" : "bg-background/85 backdrop-blur-md"
       }`}
     >
       <div className="container-luxe flex h-16 items-center justify-between gap-6">
@@ -99,31 +100,36 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-background">
+      {/* Rendered into <body>: the header's backdrop blur would otherwise trap this
+          full-screen panel inside the 64px header and leave it see-through. */}
+      {open && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[60] overflow-y-auto bg-background" role="dialog" aria-modal="true" aria-label={t("Main navigation")}>
           <div className="container-luxe flex h-16 items-center justify-between">
             <span className="flex items-center gap-2.5 font-display text-lg font-semibold">
               <img src={logo} alt="" className="size-7 object-contain" />
-              Vinex<span className="text-stone-warm">.</span>Park
+              <span>Vinex<span className="text-stone-warm">.</span>Park</span>
             </span>
             <div className="flex items-center gap-6">
               <LangSwitch />
               <button onClick={() => setOpen(false)} aria-label={t("Close menu")}><X className="size-5" /></button>
             </div>
           </div>
-          <nav className="container-luxe flex flex-col gap-5 pt-10" aria-label={t("Main navigation")}>
+          <nav className="container-luxe flex flex-col gap-5 pt-10 pb-28" aria-label={t("Main navigation")}>
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="font-display text-3xl text-foreground hover:text-stone-warm transition-colors"
+                className="font-display text-3xl text-foreground/80 hover:text-stone-warm transition-colors"
+                activeProps={{ className: "!text-stone-warm" }}
+                activeOptions={{ exact: item.to === "/" }}
               >
                 {t(item.label)}
               </Link>
             ))}
           </nav>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
   );
