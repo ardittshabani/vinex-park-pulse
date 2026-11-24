@@ -248,7 +248,6 @@ const SQ: Record<string, string> = {
     "Bisedoni me ekipin tonë për qiradhënie, rezervime banesash dhe mundësi investimi.",
   
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
-  "Designed & developed by": "Dizajnuar dhe zhvilluar nga",
   "Call us": "Na telefononi",
   "Quick contact": "Kontakt i shpejtë",
   "Compare": "Krahaso",
