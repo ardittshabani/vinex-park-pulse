@@ -628,10 +628,10 @@ const LangContext = createContext<{
   lang: Lang;
   setLang: (l: Lang) => void;
   t: (s: string) => string;
-}>({ lang: "en", setLang: () => {}, t: (s) => s });
+}>({ lang: "sq", setLang: () => {}, t: (s) => s });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>("sq");
 
   useEffect(() => {
     try {
