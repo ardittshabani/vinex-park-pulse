@@ -59,6 +59,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Vinex Park — Where innovation meets nature" },
       { property: "og:description", content: "Modern residences, city park and shopping centre in Viti, Kosovo." },
       { property: "og:type", content: "website" },
+      { name: "apple-mobile-web-app-title", content: "Vinex Park" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "theme-color", content: "#f8f5ee" },
       { property: "og:site_name", content: "Vinex Park" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vinex Park — Where innovation meets nature" },
@@ -69,6 +74,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/vinex-logo.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
 
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
