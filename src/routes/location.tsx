@@ -7,6 +7,7 @@ import park from "@/assets/catalog-photos/city-park.webp";
 import parking from "@/assets/catalog-photos/parking.webp";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
+import { SiteExplorer } from "@/components/SiteExplorer";
 
 export const Route = createFileRoute("/location")({
   head: () => ({
@@ -46,6 +47,17 @@ function LocationPage() {
           caption={t("Two residential blocks, a central park and Qendra Tregtare on one address.")}
           aspect="aspect-[21/9]"
         />
+      </section>
+
+      <section className="container-luxe section-y">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10">
+          <div className="lg:col-span-7">
+            <div className="eyebrow">{t("Explore the site")}</div>
+            <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Step inside the courtyard.")}</h2>
+          </div>
+          <p className="lg:col-span-5 text-foreground/70">{t("Tap a number to see what is there. Everything is a few steps from home.")}</p>
+        </div>
+        <SiteExplorer />
       </section>
 
 
