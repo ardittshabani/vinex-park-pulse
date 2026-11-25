@@ -1,4 +1,52 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Headline whose words rise out of a clipping mask, one after another. */
+function RiseWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      {words.map((w, i) => (
+        <span key={`${w}-${i}`}>
+          {i > 0 && " "}
+          <span aria-hidden className="inline-block overflow-hidden align-bottom pb-[0.1em] -mb-[0.1em]">
+            <span className="word-rise inline-block" style={{ animationDelay: `${0.2 + i * 0.09}s` }}>
+              {w}
+            </span>
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Counts whole numbers up from zero once the hero is on screen. Other values pass through. */
+function CountUp({ value, animate }: { value: string; animate: boolean }) {
+  const target = /^\d+$/.test(value) ? Number(value) : null;
+  const [n, setN] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (target === null || !animate) return;
+    if (reduceMotion()) { setN(target); return; }
+    setN(0);
+    const start = performance.now();
+    const duration = 1400;
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / duration);
+      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, animate]);
+
+  if (target === null || n === null) return <>{value}</>;
+  return <>{n}</>;
+}
 
 export function PageHero({
   eyebrow,
@@ -19,8 +67,11 @@ export function PageHero({
   children?: ReactNode;
 }) {
   const imgRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+
   useEffect(() => {
-    if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!animated || reduceMotion()) return;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -31,6 +82,7 @@ export function PageHero({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [animated]);
+
   return (
     <section
       data-no-reveal
@@ -38,7 +90,7 @@ export function PageHero({
     >
       {image && (
         <>
-          <div ref={imgRef} className="absolute inset-0 will-change-transform">
+          <div ref={imgRef} className={`absolute inset-0 will-change-transform ${animated ? "hero-fade" : ""}`}>
             <img src={image} alt="" className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`} loading="eager" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/5" />
@@ -48,7 +100,9 @@ export function PageHero({
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <div className={`eyebrow reveal ${image ? "!text-gold-soft [text-shadow:0_1px_10px_rgb(0_0_0/0.65)]" : ""}`}>{eyebrow}</div>
-            <h1 className="mt-5 text-5xl md:text-7xl xl:text-8xl text-balance reveal reveal-delay-1">{title}</h1>
+            <h1 className="mt-5 text-5xl md:text-7xl xl:text-8xl text-balance">
+              {animated ? <RiseWords text={title} /> : <span className="reveal reveal-delay-1">{title}</span>}
+            </h1>
             {subtitle && (
               <p className={`mt-6 max-w-2xl text-base md:text-lg reveal reveal-delay-2 ${image ? "text-cream/80" : "text-foreground/70"}`}>{subtitle}</p>
             )}
@@ -60,7 +114,9 @@ export function PageHero({
                 {stats.map((s) => (
                   <div key={s.label} className="flex flex-col justify-between">
                     <dt className={`text-[10px] uppercase tracking-[0.22em] ${image ? "text-cream/60" : "text-foreground/55"}`}>{s.label}</dt>
-                    <dd className="mt-1 mono-stat text-3xl font-light">{s.value}</dd>
+                    <dd className="mt-1 mono-stat text-3xl font-light">
+                      <CountUp value={s.value} animate={!!animated && mounted} />
+                    </dd>
                   </div>
                 ))}
               </dl>
