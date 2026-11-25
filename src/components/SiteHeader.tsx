@@ -78,8 +78,8 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
             <Link
               key={item.to}
               to={item.to}
-              className="text-sm text-foreground/70 transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="relative py-1 text-sm text-foreground/70 transition-colors hover:text-foreground after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-stone-warm after:transition-transform after:duration-300 hover:after:scale-x-100"
+              activeProps={{ className: "text-foreground after:scale-x-100" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {t(item.label)}

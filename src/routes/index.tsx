@@ -82,10 +82,10 @@ function Index() {
         ]}
       >
         <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
-          <Link to="/residences" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-gold text-charcoal rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-cream">
+          <Link to="/residences" className="btn-solid sm:w-auto">
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
-          <Link to="/about" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
+          <Link to="/about" className="btn-ghost sm:w-auto text-cream">
             {t("About the project")}
           </Link>
           <VideoTourModal poster={heroPark} videoSrc={tourVideo} />
@@ -237,13 +237,13 @@ function Index() {
             <h2 className="mt-4 text-4xl md:text-6xl text-balance max-w-2xl">{t("Speak with our team.")}</h2>
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-            <Link to="/contact" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-gold text-charcoal rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+            <Link to="/contact" className="btn-solid sm:w-auto">
               {t("Contact our team")} <ArrowRight className="size-3.5" />
             </Link>
-            <a href="tel:+38344874177" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
+            <a href="tel:+38344874177" className="btn-ghost sm:w-auto text-cream">
               <Phone className="size-3.5" /> {t("Call us")}
             </a>
-            <a href={whatsappLink(t("Hello, I'm interested in Vinex Park."))} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-cream/40 rounded-full px-7 py-4 text-xs uppercase tracking-[0.2em] hover:border-cream">
+            <a href={whatsappLink(t("Hello, I'm interested in Vinex Park."))} target="_blank" rel="noopener noreferrer" className="btn-ghost sm:w-auto text-cream">
               <MessageCircle className="size-3.5" /> WhatsApp
             </a>
           </div>
