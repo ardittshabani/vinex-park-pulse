@@ -17,6 +17,7 @@ import park2 from "@/assets/catalog-photos/park-2.webp";
 import park3 from "@/assets/catalog-photos/park-3.webp";
 import wasteLift from "@/assets/catalog-photos/waste-lift.webp";
 import heatPump from "@/assets/catalog-photos/heat-pump.webp";
+import { SafeImage } from "@/components/SafeImage";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -98,11 +99,11 @@ function GalleryPage() {
           {list.map((p, i) => (
             <li key={p.src} className="break-inside-avoid">
               <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden bg-secondary text-left">
-                <img
+                <SafeImage
                   src={p.src}
                   alt={t(p.alt)}
-                  loading="lazy"
-                  className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full aspect-[4/3]"
+                  imgClassName="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </button>
             </li>
