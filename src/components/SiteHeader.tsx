@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
-import logoAsset from "@/assets/catalog/logo.jpg.asset.json";
-const logo = logoAsset.url;
+import logo from "@/assets/vinex-logo.png";
 
 const nav = [
   { to: "/", label: "Home" },

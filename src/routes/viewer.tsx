@@ -1,10 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense, useState } from "react";
+import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 
 // Lazy-load the viewer so Three.js never ends up in the SSR bundle.
 const Viewer3D = lazy(() =>
   import("@/components/Viewer3D").then((m) => ({ default: m.Viewer3D }))
 );
+
+// A model that fails to download or parse must not take the whole page down.
+class ViewerErrorBoundary extends Component<
+  { children: ReactNode; resetKey: string },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.failed) {
+      this.setState({ failed: false });
+    }
+  }
+
+  render() {
+    if (this.state.failed) {
+      return (
+        <div
+          role="alert"
+          className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex flex-col items-center justify-center gap-3 px-6 text-center text-cream/70"
+        >
+          <div className="text-xs uppercase tracking-[0.22em] text-gold">Model could not be loaded</div>
+          <p className="text-sm max-w-sm">
+            Check that the link points to a public .glb, .gltf or .obj file, then try again.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export const Route = createFileRoute("/viewer")({
   head: () => ({
@@ -80,15 +115,17 @@ function ViewerPage() {
         </div>
 
         <div className="mt-6">
-          <Suspense
-            fallback={
-              <div className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex items-center justify-center text-cream/60 text-xs uppercase tracking-[0.22em]">
-                Initialising 3D engine…
-              </div>
-            }
-          >
-            <Viewer3D src={url} />
-          </Suspense>
+          <ViewerErrorBoundary resetKey={url ?? ""}>
+            <Suspense
+              fallback={
+                <div className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex items-center justify-center text-cream/60 text-xs uppercase tracking-[0.22em]">
+                  Initialising 3D engine…
+                </div>
+              }
+            >
+              <Viewer3D src={url} />
+            </Suspense>
+          </ViewerErrorBoundary>
         </div>
 
         <div className="mt-10 grid md:grid-cols-2 gap-6 text-sm text-foreground/70">
