@@ -2,11 +2,9 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   OrbitControls,
-  Environment,
   Bounds,
   useGLTF,
   Center,
-  Html,
 } from "@react-three/drei";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -188,13 +186,23 @@ function GLTFJsonModel({
   return <primitive object={data.scene} />;
 }
 
+/**
+ * Shown while the model downloads. Pure 3D on purpose: a DOM overlay (drei Html)
+ * inside Suspense crashes React when the fallback is removed after loading.
+ */
 function Loader() {
+  const ref = useRef<THREE.Mesh>(null);
+  useFrame((_, dt) => {
+    if (ref.current) {
+      ref.current.rotation.x += dt * 0.8;
+      ref.current.rotation.y += dt * 1.1;
+    }
+  });
   return (
-    <Html center>
-      <div className="text-cream/80 text-xs uppercase tracking-[0.22em]">
-        Loading model…
-      </div>
-    </Html>
+    <mesh ref={ref}>
+      <boxGeometry args={[0.6, 0.6, 0.6]} />
+      <meshBasicMaterial color="#c9a86a" wireframe />
+    </mesh>
   );
 }
 
@@ -224,6 +232,8 @@ export function Viewer3D({ src = DEFAULT_MODEL, format, className }: Viewer3DPro
           intensity={directional}
           castShadow
         />
+        {/* Local fill light: no remote HDR download, so nothing external can break the scene. */}
+        <hemisphereLight args={["#ffffff", "#2a2f2a", 0.9]} />
         <Suspense fallback={<Loader />}>
           <Bounds fit clip observe margin={1.2}>
             <Center>
@@ -236,7 +246,6 @@ export function Viewer3D({ src = DEFAULT_MODEL, format, className }: Viewer3DPro
               )}
             </Center>
           </Bounds>
-          <Environment preset="city" />
         </Suspense>
         <OrbitControls
           makeDefault

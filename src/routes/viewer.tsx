@@ -1,5 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Component, lazy, Suspense, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+
+// Same default as Viewer3D; duplicated so this route never imports three.js eagerly.
+const DEFAULT_MODEL =
+  "https://threejs.org/examples/models/gltf/DamagedHelmet/glTF-Binary/DamagedHelmet.glb";
+
+/** True when the first bytes of a download look like the model format its URL implies. */
+function matchesFormat(src: string, head: Uint8Array | undefined): boolean {
+  if (!head || head.length === 0) return false;
+  const path = src.toLowerCase().split("?")[0];
+  if (path.endsWith(".obj")) {
+    // OBJ is plain text; reject binary data.
+    return !head.subarray(0, 512).some((b) => b === 0);
+  }
+  if (path.endsWith(".gltf")) {
+    // glTF JSON starts with an object.
+    return new TextDecoder().decode(head.subarray(0, 64)).trimStart().startsWith("{");
+  }
+  // Binary glTF starts with the ASCII magic "glTF".
+  return head.length >= 4 && head[0] === 0x67 && head[1] === 0x6c && head[2] === 0x54 && head[3] === 0x46;
+}
 
 // Lazy-load the viewer so Three.js never ends up in the SSR bundle.
 const Viewer3D = lazy(() =>
@@ -65,6 +85,31 @@ export const Route = createFileRoute("/viewer")({
 function ViewerPage() {
   const [url, setUrl] = useState<string | undefined>(undefined);
   const [input, setInput] = useState("");
+  const activeSrc = url ?? DEFAULT_MODEL;
+  const [check, setCheck] = useState<"checking" | "ready" | "error">("checking");
+
+  // Confirm the model is reachable before the 3D canvas mounts. A bad link then
+  // shows a message and never starts a render that has to be torn down mid-flight.
+  useEffect(() => {
+    const controller = new AbortController();
+    setCheck("checking");
+    (async () => {
+      try {
+        const res = await fetch(activeSrc, { signal: controller.signal, headers: { Accept: "*/*" } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Read only the first bytes and confirm they match the format the viewer expects.
+        const reader = res.body?.getReader();
+        const first = reader ? (await reader.read()).value : undefined;
+        await reader?.cancel();
+        if (!matchesFormat(activeSrc, first)) throw new Error("Not a model file");
+        setCheck("ready");
+      } catch {
+        if (controller.signal.aborted) return; // superseded by a newer URL or unmounted
+        setCheck("error");
+      }
+    })();
+    return () => controller.abort();
+  }, [activeSrc]);
 
   // Accept local file uploads (creates an object URL the viewer can load).
   const onFile = (file: File | null) => {
@@ -115,17 +160,33 @@ function ViewerPage() {
         </div>
 
         <div className="mt-6">
-          <ViewerErrorBoundary resetKey={url ?? ""}>
-            <Suspense
-              fallback={
-                <div className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex items-center justify-center text-cream/60 text-xs uppercase tracking-[0.22em]">
-                  Initialising 3D engine…
-                </div>
-              }
+          {check === "error" ? (
+            <div
+              role="alert"
+              className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex flex-col items-center justify-center gap-3 px-6 text-center text-cream/70"
             >
-              <Viewer3D src={url} />
-            </Suspense>
-          </ViewerErrorBoundary>
+              <div className="text-xs uppercase tracking-[0.22em] text-gold">Model could not be loaded</div>
+              <p className="text-sm max-w-sm">
+                Check that the link points to a public .glb, .gltf or .obj file, then try again.
+              </p>
+            </div>
+          ) : check === "checking" ? (
+            <div className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex items-center justify-center text-cream/60 text-xs uppercase tracking-[0.22em]">
+              Checking model…
+            </div>
+          ) : (
+            <ViewerErrorBoundary resetKey={activeSrc}>
+              <Suspense
+                fallback={
+                  <div className="w-full h-[70vh] min-h-[420px] rounded-lg bg-charcoal/40 border border-border flex items-center justify-center text-cream/60 text-xs uppercase tracking-[0.22em]">
+                    Initialising 3D engine…
+                  </div>
+                }
+              >
+                <Viewer3D src={activeSrc} />
+              </Suspense>
+            </ViewerErrorBoundary>
+          )}
         </div>
 
         <div className="mt-10 grid md:grid-cols-2 gap-6 text-sm text-foreground/70">
