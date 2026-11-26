@@ -9,6 +9,7 @@ import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
 import { WhyVinex } from "@/components/WhyVinex";
+import { NearbyPlaces } from "@/components/NearbyPlaces";
 
 export const Route = createFileRoute("/location")({
   head: () => ({
@@ -62,6 +63,8 @@ function LocationPage() {
       </section>
 
       <WhyVinex />
+
+      <NearbyPlaces />
 
 
       <StatGrid
