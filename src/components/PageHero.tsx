@@ -54,6 +54,7 @@ export function PageHero({
   subtitle,
   stats,
   image,
+  imageSrcSet,
   children,
   animated,
 }: {
@@ -64,6 +65,8 @@ export function PageHero({
   stats?: { value: string; label: string }[];
   /** Optional full-bleed background photo */
   image?: string;
+  /** Optional responsive sources for `image`, e.g. "small.webp 960w, large.webp 1920w". */
+  imageSrcSet?: string;
   children?: ReactNode;
 }) {
   const imgRef = useRef<HTMLDivElement>(null);
@@ -91,7 +94,16 @@ export function PageHero({
       {image && (
         <>
           <div ref={imgRef} className={`absolute inset-0 will-change-transform ${animated ? "hero-fade" : ""}`}>
-            <img src={image} alt="" className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`} loading="eager" />
+            <img
+              src={image}
+              srcSet={imageSrcSet}
+              sizes="100vw"
+              alt=""
+              className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/5" />
         </>

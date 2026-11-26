@@ -64,6 +64,7 @@ const SQ: Record<string, string> = {
   "Browse residences": "Shfleto banesat",
   "About the project": "Rreth projektit",
   "Watch video tour": "Shiko turin me video",
+  "Masterplan": "Masterplani",
   "Aerial tour of the Vinex Park masterplan": "Tur ajror i masterplanit të Vinex Park",
   "One destination, designed end-to-end.": "Një destinacion, i projektuar nga fillimi në fund.",
   "Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.":
