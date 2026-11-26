@@ -64,12 +64,7 @@ const SQ: Record<string, string> = {
   "Browse residences": "Shfleto banesat",
   "About the project": "Rreth projektit",
   "Watch video tour": "Shiko turin me video",
-  "3D massing": "Masa 3D",
-  "See the masterplan in three dimensions.": "Shihni masterplanin në tre dimensione.",
-  "Drag to orbit and scroll to zoom. Two residential blocks of nine floors, the shopping centre and the park, shown as simple volumes.": "Tërhiqni për të rrotulluar dhe lëvizni me rrotëz për të zmadhuar. Dy blloqe banimi me nëntë kate, qendra tregtare dhe parku, të paraqitura si vëllime të thjeshta.",
   "Masterplan": "Masterplani",
-  "Masterplan of Vinex Park": "Masterplani i Vinex Park",
-  "Static view, shown when 3D is not available on this device.": "Pamje statike, e shfaqur kur 3D nuk është e disponueshme në këtë pajisje.",
   "Aerial tour of the Vinex Park masterplan": "Tur ajror i masterplanit të Vinex Park",
   "One destination, designed end-to-end.": "Një destinacion, i projektuar nga fillimi në fund.",
   "Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.":
