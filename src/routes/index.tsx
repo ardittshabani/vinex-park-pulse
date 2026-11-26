@@ -95,16 +95,6 @@ function Index() {
         </div>
       </PageHero>
 
-      <div data-no-reveal className="overflow-hidden border-b border-foreground/10 bg-secondary py-5" aria-hidden>
-        <div className="marquee-track gap-12 font-display text-2xl md:text-3xl italic text-foreground/70 whitespace-nowrap">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="flex items-center gap-12">
-              {t("Residences")} <span className="text-stone-warm not-italic">✦</span> {t("Park")} <span className="text-stone-warm not-italic">✦</span> {t("Shopping centre")} <span className="text-stone-warm not-italic">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
       <StatGrid
         eyebrow={t("The project")}
         title={t("One destination, designed end-to-end.")}
