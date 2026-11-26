@@ -63,7 +63,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "theme-color", content: "#f6f7ef" },
+      { name: "theme-color", content: "#f0f6e7" },
       { property: "og:site_name", content: "Vinex Park" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vinex Park — Where innovation meets nature" },
