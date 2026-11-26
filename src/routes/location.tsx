@@ -8,6 +8,7 @@ import parking from "@/assets/catalog-photos/parking.webp";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
+import { WhyVinex } from "@/components/WhyVinex";
 
 export const Route = createFileRoute("/location")({
   head: () => ({
@@ -59,6 +60,8 @@ function LocationPage() {
         </div>
         <SiteExplorer />
       </section>
+
+      <WhyVinex />
 
 
       <StatGrid
