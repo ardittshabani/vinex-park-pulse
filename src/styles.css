@@ -298,3 +298,21 @@
   .word-rise { transform: none; animation: none; }
   .hero-fade { animation: none; }
 }
+
+/* Scroll-linked drift for figure photos. Uses the independent `translate` and
+   `scale` properties so the hover zoom (`transform`) keeps working. Browsers
+   without scroll-driven animations simply show the still image. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    figure img.figure-drift {
+      scale: 1.1;
+      animation: figure-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes figure-drift {
+  from { translate: 0 -4%; }
+  to { translate: 0 4%; }
+}

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, type LucideIcon } from "lucide-react";
 import { useT } from "@/lib/i18n";
-import logo from "@/assets/vinex-logo.png";
+import logo from "@/assets/vinex-logo.webp";
 
 const SOCIALS: { label: string; href: string; Icon: LucideIcon }[] = [
   { label: "Instagram", href: "https://www.instagram.com/vinexpark", Icon: Instagram },

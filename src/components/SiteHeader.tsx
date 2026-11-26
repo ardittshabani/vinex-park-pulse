@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
-import logo from "@/assets/vinex-logo.png";
+import logo from "@/assets/vinex-logo.webp";
 
 const nav = [
   { to: "/", label: "Home" },

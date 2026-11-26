@@ -1,4 +1,5 @@
 import { Navigation } from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
@@ -8,6 +9,44 @@ import parking from "@/assets/catalog-photos/parking.webp";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
+
+// Three.js loads only on this page, and only after the browser has confirmed WebGL works.
+const MassingScene = lazy(() => import("@/components/MassingScene"));
+
+function hasWebGL(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function MassingSection() {
+  const [ready, setReady] = useState<"checking" | "3d" | "static">("checking");
+  useEffect(() => setReady(hasWebGL() ? "3d" : "static"), []);
+  const { t } = useT();
+  return (
+    <section className="container-luxe section-y">
+      <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
+        <div className="lg:col-span-7">
+          <div className="eyebrow">{t("3D massing")}</div>
+          <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("See the masterplan in three dimensions.")}</h2>
+        </div>
+        <p className="lg:col-span-5 text-foreground/70 max-w-md">
+          {t("Drag to orbit and scroll to zoom. Two residential blocks of nine floors, the shopping centre and the park, shown as simple volumes.")}
+        </p>
+      </div>
+      {ready === "3d" ? (
+        <Suspense fallback={<div className="h-[60vh] min-h-[380px] rounded-md border border-foreground/10 bg-secondary/40" aria-hidden />}>
+          <MassingScene />
+        </Suspense>
+      ) : (
+        <Figure src={masterplan.url} alt={t("Masterplan of Vinex Park")} eyebrow={t("Masterplan")} caption={t("Static view, shown when 3D is not available on this device.")} aspect="aspect-[16/9]" />
+      )}
+    </section>
+  );
+}
 
 export const Route = createFileRoute("/location")({
   head: () => ({
@@ -59,6 +98,8 @@ function LocationPage() {
         </div>
         <SiteExplorer />
       </section>
+
+      <MassingSection />
 
 
       <StatGrid
