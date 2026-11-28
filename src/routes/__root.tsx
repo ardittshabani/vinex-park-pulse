@@ -26,7 +26,7 @@ function NotFoundComponent() {
         <div className="eyebrow">{t("Error 404")}</div>
         <h1 className="mt-4 font-display text-6xl">{t("Page not found")}</h1>
         <p className="mt-3 text-muted-foreground">{t("The page you're looking for doesn't exist.")}</p>
-        <Link to="/" className="mt-8 inline-flex border border-gold text-gold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all">{t("Return home")}</Link>
+        <Link to="/" className="mt-8 inline-flex border border-stone-warm text-stone-warm px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-gold hover:text-charcoal transition-all">{t("Return home")}</Link>
       </div>
     </div>
   );
@@ -53,7 +53,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Vinex Park — Where innovation meets nature" },
       { name: "description", content: "Vinex Park 2026 — modern residences, city park and integrated shopping centre in Viti, Kosovo. Where innovation meets nature." },
       { property: "og:title", content: "Vinex Park — Where innovation meets nature" },
@@ -112,7 +112,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
         {/* Room for the phone action bar so it never covers the footer. */}
-        <div aria-hidden className="h-16 md:hidden" />
+        <div aria-hidden className="md:hidden" style={{ height: "calc(4rem + env(safe-area-inset-bottom))" }} />
         <WhatsAppButton />
         <MobileActionBar />
       </LanguageProvider>

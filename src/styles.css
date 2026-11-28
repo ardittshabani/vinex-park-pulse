@@ -100,7 +100,8 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (max-width: 767px) { html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -264,17 +265,17 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.kenburns { animation: kenburns 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
-@keyframes kenburns { from { transform: scale(1.05) translate(0,0); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
-.scroll-cue { transform-origin: top; animation: scroll-cue 2s var(--transition-smooth) infinite; }
+/* Plays once for 5s and holds (WCAG 2.2.2: no auto motion longer than 5s without a pause control). */
+.kenburns { animation: kenburns 5s var(--transition-smooth) forwards; transform-origin: 60% 40%; }
+@keyframes kenburns { from { transform: scale(1.1) translate(0,0); } to { transform: scale(1.04) translate(-1%, -0.6%); } }
+.scroll-cue { transform-origin: top; animation: scroll-cue 2s var(--transition-smooth) 2; }
 @keyframes scroll-cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .kenburns, .scroll-cue { animation: none; } }
 
-.tour-flyover { animation: tour-flyover 18s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.tour-flyover { animation: tour-flyover 5s var(--transition-smooth) forwards; transform-origin: 50% 50%; }
 @keyframes tour-flyover {
-  0% { transform: scale(1.05) translate(3%, 2%); }
-  50% { transform: scale(1.25) translate(-2%, -1%) rotate(-0.6deg); }
-  100% { transform: scale(1.4) translate(-5%, 1.5%) rotate(0.4deg); }
+  from { transform: scale(1.05) translate(2%, 1%); }
+  to { transform: scale(1.16) translate(-2%, -0.5%); }
 }
 @media (prefers-reduced-motion: reduce) { .tour-flyover { animation: none; } }
 
@@ -316,3 +317,8 @@
   from { translate: 0 -4%; }
   to { translate: 0 4%; }
 }
+
+/* Contrast on dark bands: light brass passes there (about 6:1); the darker
+   brass used on light surfaces does not (about 3:1). Focus rings follow. */
+.dark-band .eyebrow, .bg-espresso .eyebrow { color: var(--gold); }
+.dark-band :focus-visible, .bg-espresso :focus-visible { outline-color: var(--cream); }
