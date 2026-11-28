@@ -3,10 +3,6 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { penthouses } from "@/lib/penthouses";
 import { whatsappLink } from "@/components/WhatsAppButton";
-import tipi7 from "@/assets/penthouse-tipi-7.webp";
-import tipi3 from "@/assets/penthouse-tipi-3.webp";
-
-const images: Record<string, string> = { "penthouse-tipi-7": tipi7, "penthouse-tipi-3": tipi3 };
 
 export function Penthouses() {
   const { t } = useT();
@@ -22,16 +18,16 @@ export function Penthouses() {
           {penthouses.map((p) => {
             const label = `${t("Penthouse")} · ${p.name}`;
             return (
-              <article key={p.slug} className="flex flex-col">
+              <article key={p.slug} id={p.slug} className="flex flex-col scroll-mt-24">
                 <a
-                  href={images[p.slug]}
+                  href={p.image}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block overflow-hidden rounded-md border border-foreground/10"
                   aria-label={`${t("Open full floor plan")}: ${label}`}
                 >
                   <img
-                    src={images[p.slug]}
+                    src={p.image}
                     alt={`${t("Floor plan of the penthouse")} ${p.name}, ${p.area} m²`}
                     width={1000}
                     height={1250}
