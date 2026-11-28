@@ -11,8 +11,8 @@ type BlockFilter = "all" | Unit["block"];
 type Sort = "default" | "area-asc" | "area-desc";
 
 /**
- * One card in the explorer: a catalogue unit or a penthouse. Penthouse cards state
- * no block or room count (their source cards don't), so `block` and `bedrooms` are null.
+ * One card in the explorer: a catalogue unit or a penthouse. Penthouses belong to Block 1;
+ * their room count is not stated, so `bedrooms` is null for them.
  */
 type Item = {
   slug: string;
@@ -42,7 +42,7 @@ const ITEMS: Item[] = [
   ...penthouses.map((p) => ({
     slug: p.slug,
     kind: "penthouse" as const,
-    block: null,
+    block: p.block,
     bedrooms: null,
     category: "Penthouse",
     name: p.name,
@@ -83,6 +83,12 @@ function ItemLink({ item, className, children }: { item: Item; className?: strin
   );
 }
 
+/** "Block 1" for units, "Block 1 · Penthouse" for penthouses. */
+function useCategoryLabel() {
+  const { t } = useT();
+  return (i: Item) => (i.kind === "penthouse" && i.block ? `${t(i.block)} · ${t(i.category)}` : t(i.category));
+}
+
 function useRoomsLabel() {
   const { t } = useT();
   return (i: Item) => (i.kind === "penthouse" ? t("With pool") : t(`${i.bedrooms}-bedroom`));
@@ -92,6 +98,7 @@ function useRoomsLabel() {
 export function UnitExplorer() {
   const { t } = useT();
   const roomsLabel = useRoomsLabel();
+  const categoryLabel = useCategoryLabel();
   const [beds, setBeds] = useState<Beds>("all");
   const [block, setBlock] = useState<BlockFilter>("all");
   const [sort, setSort] = useState<Sort>("default");
@@ -170,14 +177,14 @@ export function UnitExplorer() {
                   {u.plan && (
                     <img
                       src={u.plan}
-                      alt={`${t("Floor plan")} — ${t(u.category)} · ${u.name}`}
+                      alt={`${t("Floor plan")} — ${categoryLabel(u)} · ${u.name}`}
                       loading="lazy"
                       className="mx-auto h-48 w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   )}
                 </ItemLink>
                 <div className="p-5">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t(u.category)}</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{categoryLabel(u)}</div>
                   <div className="mt-1 flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl">{u.name}</h3>
                     <span className="mono-stat text-sm">{u.area} m²</span>
@@ -235,10 +242,11 @@ export function UnitExplorer() {
 function CompareTable({ a, b }: { a: Item; b: Item }) {
   const { t } = useT();
   const roomsLabel = useRoomsLabel();
+  const categoryLabel = useCategoryLabel();
   const diff = parseFloat(b.area) - parseFloat(a.area);
   const diffText = `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${Math.abs(diff).toFixed(2)} m²`;
   const rows: { label: string; va: string; vb: string }[] = [
-    { label: t("Category"), va: t(a.category), vb: t(b.category) },
+    { label: t("Category"), va: categoryLabel(a), vb: categoryLabel(b) },
     // Penthouse room counts are not stated on their cards, so the table shows a dash there.
     { label: t("Rooms"), va: a.kind === "penthouse" ? "—" : roomsLabel(a), vb: b.kind === "penthouse" ? "—" : roomsLabel(b) },
     { label: t("Area"), va: `${a.area} m²`, vb: `${b.area} m²` },
@@ -256,7 +264,7 @@ function CompareTable({ a, b }: { a: Item; b: Item }) {
                   {u.plan && <img src={u.plan} alt="" className="mx-auto h-40 w-full object-contain" />}
                 </ItemLink>
                 <div className="mt-3 font-display text-xl">
-                  {t(u.category)} · {u.name}
+                  {categoryLabel(u)} · {u.name}
                 </div>
               </th>
             ))}
@@ -273,7 +281,7 @@ function CompareTable({ a, b }: { a: Item; b: Item }) {
           <tr className="border-t border-foreground/10">
             <th scope="row" className="py-3 pr-4 font-normal text-foreground/60">{t("Difference")}</th>
             <td colSpan={2} className="py-3 mono-stat">
-              {t(b.category)} · {b.name} {t("vs")} {t(a.category)} · {a.name}: {diffText}
+              {categoryLabel(b)} · {b.name} {t("vs")} {categoryLabel(a)} · {a.name}: {diffText}
             </td>
           </tr>
         </tbody>
