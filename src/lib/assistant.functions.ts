@@ -12,7 +12,7 @@ Block 1: Type 1 — 3 bedrooms, 120.18 m²; Type 2 — 3 bedrooms, 137.10 m²; T
 Block 2: Type 1 — 2 bedrooms, 103.69 m²; Type 2 — 3 bedrooms, 131.27 m²; Type 3 — 2 bedrooms, 99.08 m².
 Penthouses (Block 1, floor 10, each with a pool; separate from the apartment size range): Penthouse Type 7 — 287.10 m²; Penthouse Type 3 — 215.47 m². Penthouse room counts are not published.
 Shopping centre: retail and commercial units for lease; businesses can enquire about leasing.
-Contacts: Manager +383 44 874 177 (also WhatsApp); Architect +383 44 638 508; Labi +383 45 270 856; email vinexshpk@gmail.com.
+Contacts: Manager +383 44 874 177 (also WhatsApp); Architect +383 44 638 508; Construction engineer (Labi) +383 45 270 856; email vinexshpk@gmail.com.
 Not published on the website: prices, availability of specific units, completion date, lease rates, unit sizes for shops.
 `;
 

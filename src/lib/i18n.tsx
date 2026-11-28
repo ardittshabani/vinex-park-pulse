@@ -267,6 +267,7 @@ const SQ: Record<string, string> = {
   "Vinex Park Sales Office": "Zyra e Shitjes Vinex Park",
   "Manager": "Menaxheri",
   "Architect": "Arkitekti",
+  "Construction engineer": "Inxhinieri i ndërtimit",
   "Details": "Detajet",
 
   // ===== Nav / Header =====
