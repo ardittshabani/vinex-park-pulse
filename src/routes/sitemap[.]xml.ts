@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { units } from "@/lib/units";
+import { penthouses } from "@/lib/penthouses";
 
 interface SitemapEntry { path: string; changefreq?: string; priority?: string; }
 
@@ -23,6 +24,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/privacy", changefreq: "yearly", priority: "0.2" },
           ...units.map((u) => ({
             path: `/residences/${u.slug}`,
+            changefreq: "monthly",
+            priority: "0.6",
+          })),
+          ...penthouses.map((p) => ({
+            path: `/residences/${p.slug}`,
             changefreq: "monthly",
             priority: "0.6",
           })),

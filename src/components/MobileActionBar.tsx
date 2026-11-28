@@ -3,6 +3,7 @@ import { MessageCircle, Phone, Send } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { getUnit } from "@/lib/units";
+import { getPenthouse } from "@/lib/penthouses";
 
 /** Phone-only bar pinned to the bottom of the screen: Call · WhatsApp · Inquire. */
 export function MobileActionBar() {
@@ -10,9 +11,17 @@ export function MobileActionBar() {
   const { pathname } = useLocation();
   const onContact = pathname === "/contact";
   // On a unit page the bar asks about that unit: WhatsApp text and "Request price" name it.
-  const unit = pathname.startsWith("/residences/") ? getUnit(pathname.split("/")[2] ?? "") : undefined;
+  const slug = pathname.startsWith("/residences/") ? (pathname.split("/")[2] ?? "") : "";
+  const catalogueUnit = slug ? getUnit(slug) : undefined;
+  const penthouse = slug ? getPenthouse(slug) : undefined;
+  const unit = catalogueUnit ?? penthouse;
+  const unitLabel = catalogueUnit
+    ? `${t(catalogueUnit.block)} · ${catalogueUnit.name}`
+    : penthouse
+      ? `${t(penthouse.block)} · ${t("Penthouse")} · ${penthouse.name}`
+      : "";
   const waText = unit
-    ? `${t("Hello, I would like the price for")} ${t(unit.block)} · ${unit.name} (${unit.area} m²).`
+    ? `${t("Hello, I would like the price for")} ${unitLabel} (${unit.area} m²).`
     : t("Hello, I'm interested in Vinex Park.");
   const item =
     "flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] uppercase tracking-[0.16em] text-cream active:bg-cream/10";
