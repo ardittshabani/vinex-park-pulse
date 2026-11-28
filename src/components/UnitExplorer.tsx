@@ -1,19 +1,63 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { getPlan } from "@/lib/floorplans";
 import { units, type Unit } from "@/lib/units";
+import { penthouses } from "@/lib/penthouses";
 
-type Beds = "all" | 1 | 2 | 3;
+type Beds = "all" | 1 | 2 | 3 | "penthouse";
 type BlockFilter = "all" | Unit["block"];
 type Sort = "default" | "area-asc" | "area-desc";
+
+/**
+ * One card in the explorer: a catalogue unit or a penthouse. Penthouse cards state
+ * no block or room count (their source cards don't), so `block` and `bedrooms` are null.
+ */
+type Item = {
+  slug: string;
+  kind: "unit" | "penthouse";
+  block: Unit["block"] | null;
+  bedrooms: Unit["bedrooms"] | null;
+  /** Translation key shown above the name: "Block 1", "Block 2" or "Penthouse". */
+  category: string;
+  name: string;
+  area: string;
+  floors: string | null;
+  plan?: string;
+};
+
+const ITEMS: Item[] = [
+  ...units.map((u) => ({
+    slug: u.slug,
+    kind: "unit" as const,
+    block: u.block,
+    bedrooms: u.bedrooms,
+    category: u.block,
+    name: u.name,
+    area: u.area,
+    floors: u.floors,
+    plan: getPlan(u.slug, "furnished"),
+  })),
+  ...penthouses.map((p) => ({
+    slug: p.slug,
+    kind: "penthouse" as const,
+    block: null,
+    bedrooms: null,
+    category: "Penthouse",
+    name: p.name,
+    area: p.area,
+    floors: String(p.floor),
+    plan: p.image,
+  })),
+];
 
 const BED_FILTERS: { id: Beds; label: string }[] = [
   { id: "all", label: "All units" },
   { id: 1, label: "1 BR" },
   { id: 2, label: "2 BR" },
   { id: 3, label: "3 BR" },
+  { id: "penthouse", label: "Penthouse" },
 ];
 const BLOCK_FILTERS: { id: BlockFilter; label: string }[] = [
   { id: "all", label: "All blocks" },
@@ -26,9 +70,28 @@ const chip = (active: boolean) =>
     active ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"
   }`;
 
-/** Unit explorer: filter by bedrooms and block, sort by area, and compare two units side by side. */
+/** Units open their own page; penthouses scroll to their card in the Penthouses section. */
+function ItemLink({ item, className, children }: { item: Item; className?: string; children: ReactNode }) {
+  return item.kind === "unit" ? (
+    <Link to="/residences/$slug" params={{ slug: item.slug }} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <Link to="/residences" hash={item.slug} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+function useRoomsLabel() {
+  const { t } = useT();
+  return (i: Item) => (i.kind === "penthouse" ? t("With pool") : t(`${i.bedrooms}-bedroom`));
+}
+
+/** Unit explorer: filter by bedrooms, penthouse and block, sort by area, and compare two units side by side. */
 export function UnitExplorer() {
   const { t } = useT();
+  const roomsLabel = useRoomsLabel();
   const [beds, setBeds] = useState<Beds>("all");
   const [block, setBlock] = useState<BlockFilter>("all");
   const [sort, setSort] = useState<Sort>("default");
@@ -41,7 +104,11 @@ export function UnitExplorer() {
   }, [picked]);
 
   const list = useMemo(() => {
-    const out = units.filter((u) => (beds === "all" || u.bedrooms === beds) && (block === "all" || u.block === block));
+    const out = ITEMS.filter((i) => {
+      const matchBeds = beds === "all" || (beds === "penthouse" ? i.kind === "penthouse" : i.bedrooms === beds);
+      const matchBlock = block === "all" || i.block === block;
+      return matchBeds && matchBlock;
+    });
     if (sort === "area-asc") out.sort((a, b) => parseFloat(a.area) - parseFloat(b.area));
     if (sort === "area-desc") out.sort((a, b) => parseFloat(b.area) - parseFloat(a.area));
     return out;
@@ -50,7 +117,7 @@ export function UnitExplorer() {
   const toggle = (slug: string) =>
     setPicked((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug].slice(-2)));
 
-  const [a, b] = picked.map((s) => units.find((u) => u.slug === s)).filter(Boolean) as Unit[];
+  const [a, b] = picked.map((s) => ITEMS.find((i) => i.slug === s)).filter(Boolean) as Item[];
 
   return (
     <section className="border-y border-foreground/10 bg-secondary/50">
@@ -96,35 +163,36 @@ export function UnitExplorer() {
 
         <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {list.map((u) => {
-            const plan = getPlan(u.slug, "furnished");
             const selected = picked.includes(u.slug);
             return (
               <li key={u.slug} className={`bg-background border transition-colors ${selected ? "border-foreground" : "border-foreground/10"}`}>
-                <Link to="/residences/$slug" params={{ slug: u.slug }} className="block bg-white p-4 group">
-                  {plan && (
+                <ItemLink item={u} className="block bg-white p-4 group">
+                  {u.plan && (
                     <img
-                      src={plan}
-                      alt={`${t("Floor plan")} — ${t(u.block)} · ${u.name}`}
+                      src={u.plan}
+                      alt={`${t("Floor plan")} — ${t(u.category)} · ${u.name}`}
                       loading="lazy"
                       className="mx-auto h-48 w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   )}
-                </Link>
+                </ItemLink>
                 <div className="p-5">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t(u.block)}</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{t(u.category)}</div>
                   <div className="mt-1 flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl">{u.name}</h3>
                     <span className="mono-stat text-sm">{u.area} m²</span>
                   </div>
-                  <p className="mt-1 text-sm text-foreground/70">{t(`${u.bedrooms}-bedroom`)}</p>
+                  <p className="mt-1 text-sm text-foreground/70">
+                    {roomsLabel(u)}
+                    {u.kind === "penthouse" && ` · ${t("Floor")} ${u.floors}`}
+                  </p>
                   <div className="mt-5 flex items-center justify-between gap-3">
-                    <Link
-                      to="/residences/$slug"
-                      params={{ slug: u.slug }}
+                    <ItemLink
+                      item={u}
                       className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1"
                     >
                       {t("View details")} <ArrowRight className="size-3" />
-                    </Link>
+                    </ItemLink>
                     <button
                       type="button"
                       onClick={() => toggle(u.slug)}
@@ -164,13 +232,15 @@ export function UnitExplorer() {
   );
 }
 
-function CompareTable({ a, b }: { a: Unit; b: Unit }) {
+function CompareTable({ a, b }: { a: Item; b: Item }) {
   const { t } = useT();
+  const roomsLabel = useRoomsLabel();
   const diff = parseFloat(b.area) - parseFloat(a.area);
   const diffText = `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${Math.abs(diff).toFixed(2)} m²`;
   const rows: { label: string; va: string; vb: string }[] = [
-    { label: t("Block"), va: t(a.block), vb: t(b.block) },
-    { label: t("Rooms"), va: t(`${a.bedrooms}-bedroom`), vb: t(`${b.bedrooms}-bedroom`) },
+    { label: t("Category"), va: t(a.category), vb: t(b.category) },
+    // Penthouse room counts are not stated on their cards, so the table shows a dash there.
+    { label: t("Rooms"), va: a.kind === "penthouse" ? "—" : roomsLabel(a), vb: b.kind === "penthouse" ? "—" : roomsLabel(b) },
     { label: t("Area"), va: `${a.area} m²`, vb: `${b.area} m²` },
     { label: t("Floors"), va: a.floors ?? t("On request"), vb: b.floors ?? t("On request") },
   ];
@@ -182,13 +252,11 @@ function CompareTable({ a, b }: { a: Unit; b: Unit }) {
             <th className="w-1/4 pb-4" />
             {[a, b].map((u) => (
               <th key={u.slug} className="pb-4 pr-4 font-normal">
-                <Link to="/residences/$slug" params={{ slug: u.slug }} className="block bg-white p-3 border border-foreground/10">
-                  {getPlan(u.slug, "furnished") && (
-                    <img src={getPlan(u.slug, "furnished")} alt="" className="mx-auto h-40 w-full object-contain" />
-                  )}
-                </Link>
+                <ItemLink item={u} className="block bg-white p-3 border border-foreground/10">
+                  {u.plan && <img src={u.plan} alt="" className="mx-auto h-40 w-full object-contain" />}
+                </ItemLink>
                 <div className="mt-3 font-display text-xl">
-                  {t(u.block)} · {u.name}
+                  {t(u.category)} · {u.name}
                 </div>
               </th>
             ))}
@@ -205,7 +273,7 @@ function CompareTable({ a, b }: { a: Unit; b: Unit }) {
           <tr className="border-t border-foreground/10">
             <th scope="row" className="py-3 pr-4 font-normal text-foreground/60">{t("Difference")}</th>
             <td colSpan={2} className="py-3 mono-stat">
-              {t(b.block)} · {b.name} {t("vs")} {t(a.block)} · {a.name}: {diffText}
+              {t(b.category)} · {b.name} {t("vs")} {t(a.category)} · {a.name}: {diffText}
             </td>
           </tr>
         </tbody>

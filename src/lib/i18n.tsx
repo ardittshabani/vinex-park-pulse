@@ -64,6 +64,8 @@ const SQ: Record<string, string> = {
   "Browse residences": "Shfleto banesat",
   "About the project": "Rreth projektit",
   "Watch video tour": "Shiko turin me video",
+  "Category": "Kategoria",
+  "With pool": "Me pishinë",
   "Pool": "Pishinë",
   "Floor": "Kati",
   "Floor plan of the penthouse": "Planimetria e penthouse-it",
