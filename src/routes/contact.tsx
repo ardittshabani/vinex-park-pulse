@@ -8,9 +8,14 @@ import { submitContactInquiry } from "@/lib/contact.functions";
 import { PageHero } from "@/components/PageHero";
 import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
+import { getUnit } from "@/lib/units";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (s: Record<string, unknown>): { tab?: "leasing" } => (s.tab === "leasing" ? { tab: "leasing" } : {}),
+  // `unit` must be a real unit slug; it prefills the message so the team knows which apartment is meant.
+  validateSearch: (s: Record<string, unknown>): { tab?: "leasing"; unit?: string } => ({
+    ...(s.tab === "leasing" ? { tab: "leasing" as const } : {}),
+    ...(typeof s.unit === "string" && getUnit(s.unit) ? { unit: s.unit } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Contact & Leasing — Vinex Park" },
@@ -27,7 +32,7 @@ export const Route = createFileRoute("/contact")({
 
 type FormKind = "general" | "leasing";
 
-function ContactForm({ kind }: { kind: FormKind }) {
+function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?: string }) {
   const { t, lang } = useT();
   const submitInquiry = useServerFn(submitContactInquiry);
   const submissionId = useRef<string | null>(null);
@@ -114,7 +119,7 @@ function ContactForm({ kind }: { kind: FormKind }) {
         <label htmlFor={`${kind}-message`} className="block text-[11px] uppercase tracking-[0.18em] text-foreground/75 mb-1.5">
           {kind === "leasing" ? t("Tell us about your brand & space needs") : t("Your message")}
         </label>
-        <textarea id={`${kind}-message`} name="message" required rows={4} maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? `${kind}-message-error` : undefined} className={`${inputCls} resize-none`} />
+        <textarea id={`${kind}-message`} name="message" required rows={4} maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? `${kind}-message-error` : undefined} defaultValue={defaultMessage} className={`${inputCls} resize-none`} />
         {errors.message && <p id={`${kind}-message-error`} className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
       </fieldset>
@@ -130,6 +135,10 @@ function ContactPage() {
   const { t } = useT();
   const search = Route.useSearch();
   const [tab, setTab] = useState<FormKind>(search.tab === "leasing" ? "leasing" : "general");
+  const unit = search.unit ? getUnit(search.unit) : undefined;
+  const unitMessage = unit
+    ? `${t("I would like to receive the price and details for")} ${t(unit.block)} · ${unit.name} (${unit.area} m²).`
+    : undefined;
   return (
     <>
       <PageHero
@@ -156,7 +165,7 @@ function ContactPage() {
             <Button aria-pressed={tab === "general"} variant={tab === "general" ? "default" : "outline"} onClick={() => setTab("general")} className="h-11 text-[11px] uppercase tracking-[0.08em]">{t("General inquiry")}</Button>
             <Button aria-pressed={tab === "leasing"} variant={tab === "leasing" ? "default" : "outline"} onClick={() => setTab("leasing")} className="h-11 text-[11px] uppercase tracking-[0.08em]">{t("Leasing & investment")}</Button>
           </div>
-          <ContactForm kind={tab} key={tab} />
+          <ContactForm kind={tab} key={tab} defaultMessage={tab === "general" ? unitMessage : undefined} />
         </div>
       </section>
       <AskVinex />

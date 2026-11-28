@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import { getUnit, sharedFeatures, units } from "@/lib/units";
 import { useT } from "@/lib/i18n";
 import { FloorPlans } from "@/components/FloorPlans";
+import { whatsappLink } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/residences_/$slug")({
   loader: ({ params }) => {
@@ -82,11 +83,19 @@ function UnitPage() {
                 <li key={f} className="flex gap-3 text-foreground/80"><Check className="size-4 mt-1 text-stone-warm shrink-0" />{t(f)}</li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-foreground/60">{t("Prices are shared on request. Contact our team for current pricing and floor plans.")}</p>
+            <p className="mt-8 text-sm text-foreground/60">{t("Prices are shared per apartment, on request. Request this unit and our team will send you the current price by phone, WhatsApp or email.")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+              <Link to="/contact" search={{ unit: u.slug }} className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
                 {t("Request price")} <ArrowRight className="size-3.5" />
               </Link>
+              <a
+                href={whatsappLink(`${t("Hello, I would like the price for")} ${t(u.block)} · ${u.name} (${u.area} m²).`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-foreground/30 px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground"
+              >
+                <MessageCircle className="size-3.5" /> {t("Ask on WhatsApp")}
+              </a>
               {next.slug !== u.slug && (
                 <Link to="/residences/$slug" params={{ slug: next.slug }} className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border border-foreground/30 px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground">
                   {t("Next type")}: {next.name} <ArrowRight className="size-3.5" />
