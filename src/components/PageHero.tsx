@@ -55,6 +55,7 @@ export function PageHero({
   stats,
   image,
   imageSrcSet,
+  mobileImage,
   children,
   animated,
 }: {
@@ -67,6 +68,8 @@ export function PageHero({
   image?: string;
   /** Optional responsive sources for `image`, e.g. "small.webp 960w, large.webp 1920w". */
   imageSrcSet?: string;
+  /** Optional portrait srcset for phones held upright (art direction), so a wide photo is not cropped and enlarged. */
+  mobileImage?: string;
   children?: ReactNode;
 }) {
   const imgRef = useRef<HTMLDivElement>(null);
@@ -94,18 +97,25 @@ export function PageHero({
       {image && (
         <>
           <div ref={imgRef} className={`absolute inset-0 will-change-transform ${animated ? "hero-fade" : ""}`}>
-            <img
-              src={image}
-              srcSet={imageSrcSet}
-              sizes="100vw"
-              alt=""
-              className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
+            <picture>
+              {mobileImage && (
+                <source media="(max-width: 767px) and (orientation: portrait)" srcSet={mobileImage} sizes="100vw" />
+              )}
+              <img
+                src={image}
+                srcSet={imageSrcSet}
+                sizes="100vw"
+                alt=""
+                className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/5" />
+          {/* The portrait phone image is a light facade, so cream text needs a darker base there. */}
+          {mobileImage && <div className="absolute inset-0 bg-espresso/50 md:hidden" aria-hidden />}
         </>
       )}
       <div className={`relative container-luxe w-full ${image ? "pt-32 pb-12 md:pb-32" : "pt-32 pb-16 md:pt-44 md:pb-28"}`}>
