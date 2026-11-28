@@ -6,7 +6,6 @@ import { Figure } from "@/components/Figure";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { UnitExplorer } from "@/components/UnitExplorer";
-import { Penthouses } from "@/components/Penthouses";
 
 export const Route = createFileRoute("/residences")({
   head: () => ({
@@ -69,7 +68,6 @@ function ResidencesPage() {
 
       <UnitExplorer />
 
-      <Penthouses />
 
       <section className="container-luxe section-y">
         <div className="grid lg:grid-cols-12 gap-10">
