@@ -316,3 +316,8 @@
   from { translate: 0 -4%; }
   to { translate: 0 4%; }
 }
+
+/* Contrast on dark bands: light brass passes there (about 6:1); the darker
+   brass used on light surfaces does not (about 3:1). Focus rings follow. */
+.dark-band .eyebrow, .bg-espresso .eyebrow { color: var(--gold); }
+.dark-band :focus-visible, .bg-espresso :focus-visible { outline-color: var(--cream); }

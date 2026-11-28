@@ -124,7 +124,7 @@ function ViewerPage() {
       {/* Header and footer come from the root layout. */}
       <div className="container-luxe pt-32 pb-24">
         <div className="max-w-3xl">
-          <div className="eyebrow text-gold">Interactive</div>
+          <div className="eyebrow">Interactive</div>
           <h1 className="mt-3 font-display text-5xl md:text-6xl">3D Model Viewer</h1>
           <p className="mt-4 text-foreground/70 max-w-xl">
             Inspect any .glb, .gltf or .obj model. Drag to rotate, scroll to
@@ -148,7 +148,7 @@ function ViewerPage() {
           >
             Load URL
           </button>
-          <label className="px-5 py-2.5 text-xs uppercase tracking-[0.18em] border border-gold text-gold hover:bg-gold hover:text-charcoal rounded-md cursor-pointer text-center">
+          <label className="px-5 py-2.5 text-xs uppercase tracking-[0.18em] border border-stone-warm text-stone-warm hover:bg-gold hover:text-charcoal rounded-md cursor-pointer text-center">
             Upload file
             <input
               type="file"
@@ -191,11 +191,11 @@ function ViewerPage() {
 
         <div className="mt-10 grid md:grid-cols-2 gap-6 text-sm text-foreground/70">
           <div>
-            <div className="text-gold text-[10px] uppercase tracking-[0.22em] mb-2">Formats</div>
+            <div className="text-stone-warm text-[10px] uppercase tracking-[0.22em] mb-2">Formats</div>
             <p>Drop in any <code>.glb</code>, <code>.gltf</code> or <code>.obj</code>. Binary GLB is recommended for fastest load.</p>
           </div>
           <div>
-            <div className="text-gold text-[10px] uppercase tracking-[0.22em] mb-2">Controls</div>
+            <div className="text-stone-warm text-[10px] uppercase tracking-[0.22em] mb-2">Controls</div>
             <p>Mouse drag rotates, wheel zooms, right-drag pans. On touch: one finger rotates, two fingers pinch &amp; pan.</p>
           </div>
         </div>
