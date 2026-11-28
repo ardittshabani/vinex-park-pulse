@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { useT } from "@/lib/i18n";
@@ -19,11 +18,10 @@ export const Route = createFileRoute("/news")({
   component: NewsPage,
 });
 
-const categories = ["All", "Project", "Catalog"] as const;
-type Cat = typeof categories[number];
+type Category = "Project" | "Catalog";
 
 // TODO: real news. Catalog publication is the only confirmed entry.
-const articles: { date: string; category: Exclude<Cat, "All">; title: string; excerpt: string }[] = [
+const articles: { date: string; category: Category; title: string; excerpt: string }[] = [
   {
     date: "2026",
     category: "Catalog",
@@ -34,8 +32,6 @@ const articles: { date: string; category: Exclude<Cat, "All">; title: string; ex
 
 function NewsPage() {
   const { t } = useT();
-  const [cat, setCat] = useState<Cat>("All");
-  const list = articles.filter(a => cat === "All" || a.category === cat);
 
   return (
     <>
@@ -46,31 +42,17 @@ function NewsPage() {
       />
 
       <section className="container-luxe section-y">
-        <div className="flex flex-wrap gap-2 mb-10">
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${
-                cat === c ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"
-              }`}
-            >
-              {t(c)}
-            </button>
-          ))}
-        </div>
-
         <div className="border-t border-foreground/20">
-          {list.map((a) => (
+          {articles.map((a) => (
             <article key={a.title} className="grid grid-cols-1 md:grid-cols-[7rem_8rem_1fr_auto] gap-4 md:gap-8 py-7 border-b border-foreground/10 items-baseline">
               <div className="mono-stat text-sm text-foreground/60">{a.date}</div>
               <div className="text-[11px] uppercase tracking-[0.18em] text-stone-warm">{t(a.category)}</div>
               <div>
-                <h3 className="font-display text-xl font-semibold leading-snug">{t(a.title)}</h3>
+                <h2 className="font-display text-xl font-semibold leading-snug">{t(a.title)}</h2>
                 <p className="mt-2 text-foreground/70 text-[15px] leading-relaxed">{t(a.excerpt)}</p>
               </div>
-              <Link to="/contact" className="text-[11px] uppercase tracking-[0.18em] hover:text-stone-warm inline-flex items-center gap-1 justify-self-start md:justify-self-end">
-                {t("Read")} <ArrowRight className="size-3" />
+              <Link to="/residences" className="text-[11px] uppercase tracking-[0.18em] hover:text-stone-warm inline-flex items-center gap-1 justify-self-start md:justify-self-end">
+                {t("See the apartment types")} <ArrowRight className="size-3" />
               </Link>
             </article>
           ))}

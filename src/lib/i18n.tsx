@@ -267,6 +267,7 @@ const SQ: Record<string, string> = {
   "Vinex Park Sales Office": "Zyra e Shitjes Vinex Park",
   "Manager": "Menaxheri",
   "Architect": "Arkitekti",
+  "Construction engineer": "Inxhinieri i ndërtimit",
   "Details": "Detajet",
 
   // ===== Nav / Header =====
@@ -375,6 +376,9 @@ const SQ: Record<string, string> = {
   "Your question": "Pyetja juaj",
   "You've asked a lot of questions in a short time. Please try again in a few minutes or call +383 44 874 177.": "Keni bërë shumë pyetje në një kohë të shkurtër. Provoni përsëri pas disa minutash ose telefononi +383 44 874 177.",
   "Privacy": "Privatësia",
+  "We use your details only to answer and follow up on this inquiry.": "Të dhënat tuaja i përdorim vetëm për t’iu përgjigjur dhe për ndjekjen e kësaj kërkese.",
+  "Read our privacy notice": "Lexoni njoftimin për privatësinë",
+  "See the apartment types": "Shikoni tipet e banesave",
   "Terms": "Kushtet",
 
   // ===== Home — Hero =====

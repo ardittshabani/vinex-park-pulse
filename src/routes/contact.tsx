@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -124,6 +124,10 @@ function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?
         {errors.message && <p id={`${kind}-message-error`} className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
       </fieldset>
+      <p className="text-xs leading-relaxed text-foreground/65">
+        {t("We use your details only to answer and follow up on this inquiry.")}{" "}
+        <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">{t("Read our privacy notice")}</Link>.
+      </p>
       {failure && <p role="alert" className="text-destructive text-sm">{failure}</p>}
       <Button type="submit" disabled={sending} className="h-12 w-full sm:w-auto px-6 text-xs uppercase tracking-[0.2em]">
         {t(sending ? "Sending…" : "Send inquiry")} {sending ? <Loader2 className="size-3.5 animate-spin" /> : <ArrowRight className="size-3.5" />}
@@ -159,7 +163,7 @@ function ContactPage() {
             <div className="spec-row"><span className="text-foreground/65">{t("Address")}</span><span className="text-right max-w-[60%]">Rr. Preshevës, 61000 Viti, Kosovë</span></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Manager")}</span><span className="mono-stat">+383 44 874 177 · <a href="https://wa.me/38344874177" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">WhatsApp</a></span></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Architect")}</span><a href="tel:+38344638508" className="mono-stat hover:text-stone-warm">+383 44 638 508</a></div>
-            <div className="spec-row"><span className="text-foreground/65">Labi</span><a href="tel:+38345270856" className="mono-stat hover:text-stone-warm">+383 45 270 856</a></div>
+            <div className="spec-row"><span className="text-foreground/65">{t("Construction engineer")}</span><a href="tel:+38345270856" className="mono-stat hover:text-stone-warm">+383 45 270 856</a></div>
             <div className="spec-row"><span className="text-foreground/65">{t("Email")}</span><span>vinexshpk@gmail.com</span></div>
           </div>
         </div>
