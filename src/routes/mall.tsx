@@ -1,7 +1,4 @@
-import { whatsappLink } from "@/components/WhatsAppButton";
-import { MessageCircle } from "lucide-react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
@@ -64,26 +61,6 @@ function MallPage() {
           { label: t("Tenant mix"), value: t("In planning") },
         ]}
       />
-
-      <section className="container-luxe section-y">
-        <div className="grid lg:grid-cols-12 gap-10 items-end border-t border-foreground/15 pt-16">
-          <div className="lg:col-span-7">
-            <div className="eyebrow">{t("Leasing")}</div>
-            <h2 className="mt-4 text-4xl md:text-5xl text-balance max-w-2xl">{t("Bring your brand to Qendra Tregtare.")}</h2>
-            <p className="mt-5 text-foreground/70 max-w-xl">{t("Talk to our team about availability, unit sizes and opening timelines.")}</p>
-          </div>
-          <div className="lg:col-span-5 lg:text-right">
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link to="/contact" search={{ tab: "leasing" }} className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
-                {t("Request a leasing pack")} <ArrowRight className="size-3.5" />
-              </Link>
-              <a href={whatsappLink(t("Hello, I'm interested in leasing a space at Qendra Tregtare."))} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-foreground/25 px-6 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors">
-                <MessageCircle className="size-3.5" /> WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
