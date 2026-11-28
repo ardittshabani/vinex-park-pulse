@@ -70,14 +70,10 @@ const chip = (active: boolean) =>
     active ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"
   }`;
 
-/** Units open their own page; penthouses scroll to their card in the Penthouses section. */
+/** Every item, unit or penthouse, opens its own detail page. */
 function ItemLink({ item, className, children }: { item: Item; className?: string; children: ReactNode }) {
-  return item.kind === "unit" ? (
+  return (
     <Link to="/residences/$slug" params={{ slug: item.slug }} className={className}>
-      {children}
-    </Link>
-  ) : (
-    <Link to="/residences" hash={item.slug} className={className}>
       {children}
     </Link>
   );

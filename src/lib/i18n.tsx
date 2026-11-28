@@ -78,8 +78,6 @@ const SQ: Record<string, string> = {
   "Floor plan of the penthouse": "Planimetria e penthouse-it",
   "Open full floor plan": "Hap planimetrinë e plotë",
   "Two penthouse types, each with a pool.": "Dy tipe penthouse, secili me pishinë.",
-  "Penthouses with a pool, on the 10th floor.": "Penthouse me pishinë, në katin e 10-të.",
-  "Penthouses": "Penthouse",
   "Ask on WhatsApp": "Pyetni në WhatsApp",
   "Prices are shared per apartment, on request. Request this unit and our team will send you the current price by phone, WhatsApp or email.": "Çmimet jepen për çdo banesë, me kërkesë. Kërkoni këtë banesë dhe ekipi ynë do t'ju dërgojë çmimin aktual me telefon, WhatsApp ose email.",
   "Hello, I would like the price for": "Përshëndetje, dëshiroj çmimin për",
