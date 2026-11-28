@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { useT, type Lang } from "@/lib/i18n";
@@ -41,6 +41,9 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { t } = useT();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,11 +52,31 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Mobile menu: close on Escape and stop the page scrolling behind it.
+  // Mobile menu as a modal dialog: focus moves in, Tab stays inside, Escape closes,
+  // the page behind does not scroll, and focus returns to the menu button on close.
   useEffect(() => {
     if (!open) return;
+    const menuButton = menuButtonRef.current;
+    closeButtonRef.current?.focus();
+    const focusables = () =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -61,6 +84,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
+      menuButton?.focus();
     };
   }, [open]);
 
@@ -98,7 +122,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
 
         <div className="lg:hidden flex items-center gap-4">
           <LangSwitch />
-          <button onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label={t("Open menu")} aria-expanded={open}>
+          <button ref={menuButtonRef} type="button" onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label={t("Open menu")} aria-expanded={open}>
             <Menu className="size-5" />
           </button>
         </div>
@@ -107,7 +131,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
       {/* Rendered into <body>: the header's backdrop blur would otherwise trap this
           full-screen panel inside the 64px header and leave it see-through. */}
       {open && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-background" role="dialog" aria-modal="true" aria-label={t("Main navigation")}>
+        <div ref={dialogRef} className="fixed inset-0 z-[60] overflow-y-auto bg-background" role="dialog" aria-modal="true" aria-label={t("Main navigation")}>
           <div className="container-luxe flex h-16 items-center justify-between">
             <span className="flex items-center gap-2.5 font-display text-lg font-semibold">
               <img src={logo} alt="" className="size-7 object-contain" />
@@ -115,7 +139,7 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
             </span>
             <div className="flex items-center gap-6">
               <LangSwitch />
-              <button onClick={() => setOpen(false)} aria-label={t("Close menu")}><X className="size-5" /></button>
+              <button ref={closeButtonRef} type="button" className="p-2" onClick={() => setOpen(false)} aria-label={t("Close menu")}><X className="size-5" /></button>
             </div>
           </div>
           <nav className="container-luxe flex flex-col gap-5 pt-10 pb-28" aria-label={t("Main navigation")}>
