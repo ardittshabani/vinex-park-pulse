@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import mall from "@/assets/catalog/qendra-tregtare.jpg.asset.json";
+import mall from "@/assets/mall-aerial.webp";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/mall")({
@@ -41,7 +41,7 @@ function MallPage() {
 
       <section className="container-luxe pt-12 md:pt-16">
         <Figure
-          src={mall.url}
+          src={mall}
           alt={t("Aerial render of Qendra Tregtare at Vinex Park")}
           eyebrow={t("Qendra Tregtare")}
           caption={t("Retail laid out next to the residential blocks and city park.")}
