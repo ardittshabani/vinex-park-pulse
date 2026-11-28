@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -124,6 +124,10 @@ function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?
         {errors.message && <p id={`${kind}-message-error`} className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
       </fieldset>
+      <p className="text-xs leading-relaxed text-foreground/65">
+        {t("We use your details only to answer and follow up on this inquiry.")}{" "}
+        <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">{t("Read our privacy notice")}</Link>.
+      </p>
       {failure && <p role="alert" className="text-destructive text-sm">{failure}</p>}
       <Button type="submit" disabled={sending} className="h-12 w-full sm:w-auto px-6 text-xs uppercase tracking-[0.2em]">
         {t(sending ? "Sending…" : "Send inquiry")} {sending ? <Loader2 className="size-3.5 animate-spin" /> : <ArrowRight className="size-3.5" />}
