@@ -12,7 +12,7 @@ export function Penthouses() {
         <div className="max-w-2xl">
           <div className="eyebrow">{t("Penthouses")}</div>
           <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Penthouses with a pool, on the 10th floor.")}</h2>
-          <p className="mt-5 text-foreground/70">{t("Two penthouse types, each with a pool.")}</p>
+          <p className="mt-5 text-foreground/70">{t("Floor 10 holds only the penthouses: two types, each with a pool. Their sizes are separate from the apartment range.")}</p>
         </div>
         <div className="mt-12 grid md:grid-cols-2 gap-10 lg:gap-14">
           {penthouses.map((p) => {

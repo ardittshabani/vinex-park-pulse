@@ -41,7 +41,7 @@ function AboutPage() {
         subtitle={t("A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.")}
         stats={[
           { value: "2", label: t("Residential blocks") },
-          { value: "9", label: t("Floors") },
+          { value: "9", label: t("Residential floors") },
           { value: "10", label: t("Unit types") },
         ]}
       />
