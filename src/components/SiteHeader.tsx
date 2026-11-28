@@ -19,15 +19,20 @@ const nav = [
 
 function LangSwitch() {
   const { lang, setLang, t } = useT();
+  // At least 24x24px targets (WCAG 2.5.8); the active language is underlined, not only darker.
   const btn = (l: Lang) =>
-    `text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-foreground ${
-      lang === l ? "text-foreground" : "text-foreground/45"
+    `inline-flex min-h-7 min-w-8 items-center justify-center px-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-foreground ${
+      lang === l ? "text-foreground underline decoration-stone-warm underline-offset-4" : "text-foreground/75"
     }`;
   return (
-    <div className="flex items-center gap-2" role="group" aria-label={t("Language")}>
-      <button onClick={() => setLang("en")} className={btn("en")} aria-pressed={lang === "en"}>EN</button>
-      <span className="text-foreground/20">/</span>
-      <button onClick={() => setLang("sq")} className={btn("sq")} aria-pressed={lang === "sq"}>SQ</button>
+    <div className="flex items-center gap-0.5" role="group" aria-label={t("Language")}>
+      <button type="button" lang="en" onClick={() => setLang("en")} className={btn("en")} aria-pressed={lang === "en"}>
+        EN<span className="sr-only"> English</span>
+      </button>
+      <span className="text-foreground/30" aria-hidden>/</span>
+      <button type="button" lang="sq" onClick={() => setLang("sq")} className={btn("sq")} aria-pressed={lang === "sq"}>
+        SQ<span className="sr-only"> Shqip</span>
+      </button>
     </div>
   );
 }
