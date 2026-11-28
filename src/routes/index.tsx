@@ -6,6 +6,7 @@ import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
 import heroPark from "@/assets/hero-park.webp";
 import heroParkSmall from "@/assets/hero-park-960.webp";
+import heroParkLarge from "@/assets/hero-park-2320.webp";
 import tourVideo from "@/assets/vinex-tour-720.mp4";
 import tourPoster from "@/assets/vinex-tour-poster.webp";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
@@ -74,7 +75,7 @@ function Index() {
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
         image={heroPark}
-        imageSrcSet={`${heroParkSmall} 960w, ${heroPark} 1920w`}
+        imageSrcSet={`${heroParkSmall} 960w, ${heroPark} 1920w, ${heroParkLarge} 2320w`}
         animated
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[

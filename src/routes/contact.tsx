@@ -9,12 +9,13 @@ import { PageHero } from "@/components/PageHero";
 import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
 import { getUnit } from "@/lib/units";
+import { getPenthouse } from "@/lib/penthouses";
 
 export const Route = createFileRoute("/contact")({
   // `unit` must be a real unit slug; it prefills the message so the team knows which apartment is meant.
   validateSearch: (s: Record<string, unknown>): { tab?: "leasing"; unit?: string } => ({
     ...(s.tab === "leasing" ? { tab: "leasing" as const } : {}),
-    ...(typeof s.unit === "string" && getUnit(s.unit) ? { unit: s.unit } : {}),
+    ...(typeof s.unit === "string" && (getUnit(s.unit) || getPenthouse(s.unit)) ? { unit: s.unit } : {}),
   }),
   head: () => ({
     meta: [
@@ -136,9 +137,12 @@ function ContactPage() {
   const search = Route.useSearch();
   const [tab, setTab] = useState<FormKind>(search.tab === "leasing" ? "leasing" : "general");
   const unit = search.unit ? getUnit(search.unit) : undefined;
+  const penthouse = search.unit ? getPenthouse(search.unit) : undefined;
   const unitMessage = unit
     ? `${t("I would like to receive the price and details for")} ${t(unit.block)} · ${unit.name} (${unit.area} m²).`
-    : undefined;
+    : penthouse
+      ? `${t("I would like to receive the price and details for")} ${t("Penthouse")} · ${penthouse.name} (${penthouse.area} m², ${t("Floor")} ${penthouse.floor}).`
+      : undefined;
   return (
     <>
       <PageHero
