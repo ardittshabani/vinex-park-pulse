@@ -141,7 +141,7 @@ function ContactPage() {
   const unitMessage = unit
     ? `${t("I would like to receive the price and details for")} ${t(unit.block)} · ${unit.name} (${unit.area} m²).`
     : penthouse
-      ? `${t("I would like to receive the price and details for")} ${t("Penthouse")} · ${penthouse.name} (${penthouse.area} m², ${t("Floor")} ${penthouse.floor}).`
+      ? `${t("I would like to receive the price and details for")} ${t(penthouse.block)} · ${t("Penthouse")} · ${penthouse.name} (${penthouse.area} m², ${t("Floor")} ${penthouse.floor}).`
       : undefined;
   return (
     <>

@@ -80,9 +80,9 @@ function Index() {
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
           { value: "2", label: t("Residential blocks") },
-          { value: "9", label: t("Floors") },
+          { value: "9", label: t("Residential floors") },
           { value: "10", label: t("Unit types") },
-          { value: "61–137", label: t("Size (m²)") },
+          { value: "61–137", label: t("Apartment size (m²)") },
         ]}
       >
         <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
@@ -107,9 +107,11 @@ function Index() {
           { label: t("Location"), value: "Viti, Kosovo" },
           { label: t("Address"), value: "Rr. Preshevës" },
           { label: t("Residential blocks"), value: "2" },
-          { label: t("Floors"), value: "9" },
+          { label: t("Residential floors"), value: "9" },
           { label: t("Unit types"), value: "10" },
-          { label: t("Unit size range"), value: "61 – 137", unit: "m²" },
+          { label: t("Apartment size range"), value: "61 – 137", unit: "m²" },
+          { label: t("Penthouse floor"), value: "10" },
+          { label: t("Penthouse sizes"), value: "215.47 – 287.10", unit: "m²" },
           { label: t("Shopping centre"), value: t("Integrated on-site") },
           { label: t("City park"), value: t("Parku i Qytetit") },
         ]}

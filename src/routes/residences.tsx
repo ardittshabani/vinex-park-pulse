@@ -29,7 +29,7 @@ const amenities: { label: string; value: string }[] = [
   { label: "City park",             value: "Integrated on-site" },
   { label: "Shopping centre",       value: "Within the complex" },
   { label: "Residential blocks",    value: "2" },
-  { label: "Floors",                value: "9" },
+  { label: "Residential floors",    value: "9" },
 ];
 
 function ResidencesPage() {
@@ -44,8 +44,8 @@ function ResidencesPage() {
         stats={[
           { value: "10", label: t("Unit types") },
           { value: "2", label: t("Blocks") },
-          { value: "9", label: t("Floors") },
-          { value: "61–137", label: t("Size (m²)") },
+          { value: "9", label: t("Residential floors") },
+          { value: "61–137", label: t("Apartment size (m²)") },
         ]}
       />
 
@@ -57,11 +57,12 @@ function ResidencesPage() {
           <p>{t("Each residence comes with its own heat pump, and every floor has a dedicated waste lift — small details that make daily life simpler.")}</p>
         </>}
         rows={[
-          { label: t("Floors"), value: "1 – 9" },
+          { label: t("Residential floors"), value: "1 – 9" },
           { label: t("Residential blocks"), value: "2" },
           { label: t("1-bedroom from"), value: "61.51", unit: "m²" },
           { label: t("2-bedroom range"), value: "86.68 – 103.69", unit: "m²" },
           { label: t("3-bedroom range"), value: "120.18 – 137.10", unit: "m²" },
+          { label: t("Penthouses (floor 10)"), value: "215.47 – 287.10", unit: "m²" },
           { label: t("Heating"), value: t("Individual heat pump") },
         ]}
       />
