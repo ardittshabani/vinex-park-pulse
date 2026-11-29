@@ -21,7 +21,6 @@ import { Route as ParkRouteImport } from './routes/park'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResidencesRouteImport } from './routes/residences'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as ResidencesSlugRouteImport } from './routes/residences_.$slug'
 
@@ -85,11 +84,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ViewerRoute = ViewerRouteImport.update({
-  id: '/viewer',
-  path: '/viewer',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiAssistantRoute = ApiAssistantRouteImport.update({
   id: '/api/assistant',
   path: '/api/assistant',
@@ -114,7 +108,6 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/viewer': typeof ViewerRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/residences/$slug': typeof ResidencesSlugRoute
 }
@@ -131,7 +124,6 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/viewer': typeof ViewerRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/residences/$slug': typeof ResidencesSlugRoute
 }
@@ -149,7 +141,6 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/residences': typeof ResidencesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/viewer': typeof ViewerRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/residences_/$slug': typeof ResidencesSlugRoute
 }
@@ -168,7 +159,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/residences'
     | '/sitemap.xml'
-    | '/viewer'
     | '/api/assistant'
     | '/residences/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -185,7 +175,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/residences'
     | '/sitemap.xml'
-    | '/viewer'
     | '/api/assistant'
     | '/residences/$slug'
   id:
@@ -202,7 +191,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/residences'
     | '/sitemap.xml'
-    | '/viewer'
     | '/api/assistant'
     | '/residences_/$slug'
   fileRoutesById: FileRoutesById
@@ -220,7 +208,6 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResidencesRoute: typeof ResidencesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  ViewerRoute: typeof ViewerRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   ResidencesSlugRoute: typeof ResidencesSlugRoute
 }
@@ -311,13 +298,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/viewer': {
-      id: '/viewer'
-      path: '/viewer'
-      fullPath: '/viewer'
-      preLoaderRoute: typeof ViewerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/assistant': {
       id: '/api/assistant'
       path: '/api/assistant'
@@ -348,7 +328,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResidencesRoute: ResidencesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ViewerRoute: ViewerRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   ResidencesSlugRoute: ResidencesSlugRoute,
 }
