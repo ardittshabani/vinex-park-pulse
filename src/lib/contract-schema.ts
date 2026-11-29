@@ -12,7 +12,8 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export function ageOn(dateOfBirth: string, today: Date = new Date()): number {
   const [y, m, d] = dateOfBirth.split("-").map(Number);
   let age = today.getUTCFullYear() - y;
-  const beforeBirthday = today.getUTCMonth() + 1 < m || (today.getUTCMonth() + 1 === m && today.getUTCDate() < d);
+  const beforeBirthday =
+    today.getUTCMonth() + 1 < m || (today.getUTCMonth() + 1 === m && today.getUTCDate() < d);
   if (beforeBirthday) age -= 1;
   return age;
 }
@@ -45,7 +46,9 @@ export const contractSchema = z.object({
     .string()
     .trim()
     .transform((v) => v.toUpperCase())
-    .pipe(z.string().regex(/^[A-Z0-9]{4,20}$/, "Enter the document number (letters and digits only)")),
+    .pipe(
+      z.string().regex(/^[A-Z0-9]{4,20}$/, "Enter the document number (letters and digits only)"),
+    ),
   address: z.string().trim().min(3, "Enter your street address").max(160),
   city: z.string().trim().min(2, "Enter your city").max(60),
   country: z.string().trim().min(2, "Enter your country").max(60),

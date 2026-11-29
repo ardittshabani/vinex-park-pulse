@@ -11,14 +11,19 @@ export const submitContractDetails = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: existing, error: lookupError } = await supabaseAdmin
-      .from("contract_requests").select("id").eq("id", data.id).maybeSingle();
+      .from("contract_requests")
+      .select("id")
+      .eq("id", data.id)
+      .maybeSingle();
     if (lookupError) return { success: false, reason: "unavailable" } as const;
     if (existing) return { success: true } as const;
 
     // Durable abuse protection across worker instances.
     const { count, error: countError } = await supabaseAdmin
-      .from("contract_requests").select("id", { count: "exact", head: true })
-      .eq("email", data.email).gte("created_at", new Date(Date.now() - 3600000).toISOString());
+      .from("contract_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("email", data.email)
+      .gte("created_at", new Date(Date.now() - 3600000).toISOString());
     if (countError) return { success: false, reason: "unavailable" } as const;
     if ((count ?? 0) >= 3) return { success: false, reason: "rate_limited" } as const;
 

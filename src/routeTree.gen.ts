@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContractRouteImport } from './routes/contract'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as InfrastructureRouteImport } from './routes/infrastructure'
 import { Route as LocationRouteImport } from './routes/location'
@@ -37,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContractRoute = ContractRouteImport.update({
+  id: '/contract',
+  path: '/contract',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contract': typeof ContractRoute
   '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contract': typeof ContractRoute
   '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/contract': typeof ContractRoute
   '/gallery': typeof GalleryRoute
   '/infrastructure': typeof InfrastructureRoute
   '/location': typeof LocationRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contract'
     | '/gallery'
     | '/infrastructure'
     | '/location'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contract'
     | '/gallery'
     | '/infrastructure'
     | '/location'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/contract'
     | '/gallery'
     | '/infrastructure'
     | '/location'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  ContractRoute: typeof ContractRoute
   GalleryRoute: typeof GalleryRoute
   InfrastructureRoute: typeof InfrastructureRoute
   LocationRoute: typeof LocationRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contract': {
+      id: '/contract'
+      path: '/contract'
+      fullPath: '/contract'
+      preLoaderRoute: typeof ContractRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -319,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  ContractRoute: ContractRoute,
   GalleryRoute: GalleryRoute,
   InfrastructureRoute: InfrastructureRoute,
   LocationRoute: LocationRoute,

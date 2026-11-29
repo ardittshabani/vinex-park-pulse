@@ -30,7 +30,12 @@ describe("contract details validation", () => {
     assert.equal(out.documentNumber, "P00123456");
   });
   it("accepts a passport holder without a Kosovo personal number", () => {
-    const out = contractSchema.parse({ ...valid, documentType: "passport", personalNumber: "", citizenship: "Germany" });
+    const out = contractSchema.parse({
+      ...valid,
+      documentType: "passport",
+      personalNumber: "",
+      citizenship: "Germany",
+    });
     assert.equal(out.personalNumber, "");
   });
   it("requires consent", () => {
@@ -40,14 +45,20 @@ describe("contract details validation", () => {
   });
   it("rejects buyers under 18", () => {
     const year = new Date().getUTCFullYear() - 10;
-    assert.equal(contractSchema.safeParse({ ...valid, dateOfBirth: `${year}-01-01` }).success, false);
+    assert.equal(
+      contractSchema.safeParse({ ...valid, dateOfBirth: `${year}-01-01` }).success,
+      false,
+    );
   });
   it("rejects impossible dates", () => {
     assert.equal(contractSchema.safeParse({ ...valid, dateOfBirth: "1990-02-30" }).success, false);
     assert.equal(contractSchema.safeParse({ ...valid, dateOfBirth: "14/05/1990" }).success, false);
   });
   it("rejects unknown document types and malformed numbers", () => {
-    assert.equal(contractSchema.safeParse({ ...valid, documentType: "driving_licence" }).success, false);
+    assert.equal(
+      contractSchema.safeParse({ ...valid, documentType: "driving_licence" }).success,
+      false,
+    );
     assert.equal(contractSchema.safeParse({ ...valid, documentNumber: "12" }).success, false);
     assert.equal(contractSchema.safeParse({ ...valid, personalNumber: "12ab" }).success, false);
   });
