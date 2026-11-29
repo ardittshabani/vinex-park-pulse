@@ -1,16 +1,83 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { useRouter } from "@tanstack/react-router";
-import { ArrowUp, RotateCcw, Square } from "lucide-react";
+import { Link, useLocation, useRouter } from "@tanstack/react-router";
+import { ArrowUp, MessageCircle, RotateCcw, Square } from "lucide-react";
+import { getUnit } from "@/lib/units";
+import { getPenthouse } from "@/lib/penthouses";
+import { getPlan } from "@/lib/floorplans";
+import { whatsappLink } from "@/components/WhatsAppButton";
 import { useT } from "@/lib/i18n";
 import { MAX_USER_CHARS } from "@/lib/assistant/chat-schema";
 import type { AssistantChat, ChatError } from "./useAssistantChat";
 
-const SUGGESTIONS = [
+const DEFAULT_SUGGESTIONS = [
   "What apartment sizes are available?",
   "Which apartments have 3 bedrooms?",
   "Tell me about the penthouses.",
   "Can I lease a shop in the shopping centre?",
 ];
+
+/** Starter questions that fit the page the visitor is on. */
+function suggestionsFor(path: string): string[] {
+  if (/^\/residences\/penthouse-/.test(path))
+    return ["Tell me about this penthouse.", "How can I get the price for this penthouse?", "Which apartments have 3 bedrooms?"];
+  if (/^\/residences\/.+/.test(path))
+    return ["How big is this apartment?", "How can I get the price for this apartment?", "What does this apartment include?"];
+  if (path === "/residences")
+    return ["What is the smallest apartment?", "Which apartments have 3 bedrooms?", "Tell me about the penthouses."];
+  if (path === "/mall")
+    return ["Can I lease a shop in the shopping centre?", "Where is the shopping centre?", "What features do the homes include?"];
+  if (path === "/location") return ["What is near Vinex Park?", "Where is Vinex Park?", "What apartment sizes are available?"];
+  return DEFAULT_SUGGESTIONS;
+}
+
+/** Cards for the units the assistant looked up, built from the site's data rather than the model's text. */
+function UnitCards({ slugs, total, onNavigate }: { slugs: string[]; total: number; onNavigate?: () => void }) {
+  const { t } = useT();
+  const cards = slugs
+    .map((slug) => {
+      const u = getUnit(slug);
+      if (u)
+        return { slug, title: `${t(u.block)} · ${u.name}`, sub: `${t(`${u.bedrooms}-bedroom`)} · ${u.area} m²`, img: getPlan(slug, "furnished") };
+      const p = getPenthouse(slug);
+      if (p)
+        return {
+          slug,
+          title: `${t(p.block)} · ${t("Penthouse")} ${p.name}`,
+          sub: `${t("With pool")} · ${t("Floor")} ${p.floor} · ${p.area} m²`,
+          img: p.image,
+        };
+      return null;
+    })
+    .filter((c): c is NonNullable<typeof c> => c !== null);
+  if (!cards.length) return null;
+  const linkClass = "text-stone-warm hover:text-foreground";
+  return (
+    <div className="mt-3 pl-3.5 space-y-2">
+      {cards.map((c) => (
+        <div key={c.slug} className="flex gap-3 border border-foreground/10 bg-card/70 p-2">
+          {c.img && <img src={c.img} alt="" loading="lazy" className="size-16 shrink-0 bg-white object-contain" />}
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-medium">{c.title}</div>
+            <div className="text-xs text-foreground/65">{c.sub}</div>
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.14em]">
+              <Link to="/residences/$slug" params={{ slug: c.slug }} onClick={onNavigate} className={linkClass}>
+                {t("View details")}
+              </Link>
+              <Link to="/contact" search={{ unit: c.slug }} onClick={onNavigate} className={linkClass}>
+                {t("Request price")}
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
+      {total > cards.length && (
+        <Link to="/residences" onClick={onNavigate} className="inline-block text-xs underline decoration-stone-warm underline-offset-2 hover:text-stone-warm">
+          {t("See all in the unit explorer")} ({total})
+        </Link>
+      )}
+    </div>
+  );
+}
 
 const ERRORS: Record<ChatError, string> = {
   rate_limited:
@@ -88,6 +155,9 @@ export function ChatPanel({
 }) {
   const { t } = useT();
   const { messages, busy, tool, send, stop, reset } = chat;
+  const { pathname } = useLocation();
+  const suggestions = suggestionsFor(pathname);
+  const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content;
   const [draft, setDraft] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -125,7 +195,7 @@ export function ChatPanel({
               {t("Get an instant answer based on our project information. For prices and availability, our team will follow up.")}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
+              {suggestions.map((s) => (
                 <button
                   key={s}
                   type="button"
@@ -154,6 +224,7 @@ export function ChatPanel({
                   <Linkified text={m.content} onNavigate={onNavigate} />
                 </p>
               )}
+              {m.units && <UnitCards slugs={m.units.slugs} total={m.units.total} onNavigate={onNavigate} />}
               {!m.content && !m.error && busy && (
                 <p className="pl-3.5 text-xs uppercase tracking-[0.16em] text-foreground/60 animate-pulse motion-reduce:animate-none">
                   {status}
@@ -212,14 +283,26 @@ export function ChatPanel({
             </button>
           )}
         </div>
-        <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-foreground/60">
-          <span>{t("Answers come from the project's published information.")}</span>
-          {messages.length > 0 && (
+        <p className="mt-2 text-[11px] text-foreground/60">{t("Answers come from the project's published information.")}</p>
+        {messages.length > 0 && (
+          <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-foreground/70">
+            {lastQuestion ? (
+              <a
+                href={whatsappLink(`${t("Hello, I have a question about Vinex Park:")} ${lastQuestion}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 whitespace-nowrap hover:text-foreground"
+              >
+                <MessageCircle className="size-3" /> {t("Continue on WhatsApp")}
+              </a>
+            ) : (
+              <span />
+            )}
             <button type="button" onClick={reset} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap hover:text-foreground">
               <RotateCcw className="size-3" /> {t("New conversation")}
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </form>
     </div>
   );

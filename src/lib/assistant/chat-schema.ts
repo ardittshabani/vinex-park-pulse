@@ -11,6 +11,12 @@ export const chatMessageSchema = z.object({
 
 export const chatRequestSchema = z.object({
   lang: z.enum(["en", "sq"]),
+  /** The page the visitor is on, so "this apartment" can be understood. Site paths only. */
+  page: z
+    .string()
+    .max(120)
+    .regex(/^\/[a-z0-9/-]*$/)
+    .optional(),
   messages: z
     .array(chatMessageSchema)
     .min(1)
@@ -26,5 +32,7 @@ export type ChatRequest = z.infer<typeof chatRequestSchema>;
 export type ChatStreamEvent =
   | { type: "text"; delta: string }
   | { type: "tool"; name: string }
+  /** Units the assistant looked up; the UI shows them as cards from the site's own data. */
+  | { type: "units"; slugs: string[]; total: number }
   | { type: "done" }
   | { type: "error"; code: "unavailable" | "busy" };
