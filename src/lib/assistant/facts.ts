@@ -12,13 +12,47 @@ Block 1: Type 1 — 3 bedrooms, 120.18 m²; Type 2 — 3 bedrooms, 137.10 m²; T
 Block 2: Type 1 — 2 bedrooms, 103.69 m²; Type 2 — 3 bedrooms, 131.27 m²; Type 3 — 2 bedrooms, 99.08 m².
 Penthouses (Block 1, floor 10, each with a pool; separate from the apartment size range): Penthouse Type 7 — 287.10 m²; Penthouse Type 3 — 215.47 m². Penthouse room counts are not published.
 Shopping centre: retail and commercial units for lease; businesses can enquire about leasing.
+Nearby (from the location page): the city park next to the project on its southern side; a primary and lower secondary school (grades 1–9) next to the park; a family medical centre nearby on the western side. No distances are published.
 Contacts: Manager +383 44 874 177 (also WhatsApp); Architect +383 44 638 508; Construction engineer (Labi) +383 45 270 856; email vinexshpk@gmail.com.
 Not published on the website: prices, availability of specific units, completion date, lease rates, unit sizes for shops.
 `;
 
+import { getUnit } from "@/lib/units";
+import { getPenthouse } from "@/lib/penthouses";
+
 export const MODEL = "openai/gpt-6-astra" as const;
 
-export function buildInstructions(lang: "en" | "sq"): string {
+const PAGE_NAMES: Record<string, string> = {
+  "/": "the home page",
+  "/about": "the About page",
+  "/mall": "the shopping centre (Qendra Tregtare) page",
+  "/residences": "the Residences page with the unit explorer",
+  "/park": "the city park page",
+  "/infrastructure": "the infrastructure page",
+  "/location": "the location page",
+  "/gallery": "the gallery",
+  "/news": "the news page",
+  "/contact": "the contact page",
+};
+
+/** One line telling the model where the visitor is. Built only from known pages and site data. */
+export function describePage(page: string | undefined): string {
+  if (!page) return "";
+  const slug = page.match(/^\/residences\/([a-z0-9-]+)$/)?.[1];
+  if (slug) {
+    const u = getUnit(slug);
+    if (u)
+      return `The visitor is viewing the page for ${u.block} ${u.name} (${u.bedrooms} bedrooms, ${u.area} m², page /residences/${u.slug}). "This apartment" means this unit.`;
+    const p = getPenthouse(slug);
+    if (p)
+      return `The visitor is viewing the page for ${p.block} Penthouse ${p.name} (${p.area} m², floor ${p.floor}, with a pool, page /residences/${p.slug}). "This penthouse" or "this apartment" means this unit.`;
+    return "";
+  }
+  const name = PAGE_NAMES[page];
+  return name ? `The visitor is on ${name}.` : "";
+}
+
+export function buildInstructions(lang: "en" | "sq", page?: string): string {
   const language = lang === "sq" ? "Albanian" : "English";
   return [
     "You are the Vinex Park assistant on the project's website, helping prospective home buyers and businesses interested in leasing.",
@@ -31,6 +65,7 @@ export function buildInstructions(lang: "en" | "sq"): string {
     lang === "sq"
       ? 'Tool results use English labels; in Albanian write "Blloku 1"/"Blloku 2" for Block and "Tipi" for Type.'
       : "",
+    describePage(page),
     "",
     "FACTS:",
     KNOWLEDGE,

@@ -28,7 +28,7 @@ export const Route = createFileRoute("/api/assistant")({
         const visitor = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for") ?? "unknown";
         if (isRateLimited(visitor)) return json({ error: "rate_limited" }, 429);
 
-        const { lang, messages } = parsed.data;
+        const { lang, messages, page } = parsed.data;
         // The gateway keeps no conversation state, so the recent history is sent every turn.
         const input: InputItem[] = messages.map((m) =>
           m.role === "user"
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/api/assistant")({
             };
             try {
               const { streamResponse } = await import("@lovable.dev/ai-gateway");
-              const instructions = buildInstructions(lang);
+              const instructions = buildInstructions(lang, page);
               const result = await runAssistant({
                 input,
                 stream: async (items) =>
@@ -66,6 +66,17 @@ export const Route = createFileRoute("/api/assistant")({
                   )) as unknown as AsyncIterable<AssistantStreamEvent>,
                 onText: (delta) => send({ type: "text", delta }),
                 onTool: (name) => send({ type: "tool", name }),
+                onToolResult: (name, output) => {
+                  if (name !== "find_units") return;
+                  try {
+                    const result = JSON.parse(output) as { count?: number; units?: { slug: string }[] };
+                    if (!result.units?.length) return;
+                    send({ type: "units", slugs: result.units.slice(0, 4).map((u) => u.slug), total: result.count ?? result.units.length });
+                  } catch {
+                    // Tool output is our own JSON; ignore if it is ever malformed.
+                  }
+                },
+                toolContext: { lang },
               });
               if (!result.text.trim()) send({ type: "error", code: "unavailable" });
               else send({ type: "done" });

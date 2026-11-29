@@ -44,6 +44,23 @@ describe("assistant tool loop", () => {
     assert.equal(JSON.parse(String(second[2].output)).count, 1);
   });
 
+  it("reports tool output and passes the tool context (Albanian labels)", async () => {
+    const outputs: string[] = [];
+    let calls = 0;
+    await runAssistant({
+      input: [{ role: "user", content: "Blloku 2?" }],
+      stream: async () =>
+        ++calls === 1
+          ? events([{ type: "response.output_item.done", item: { type: "function_call", call_id: "c1", name: "find_units", arguments: '{"block":"Block 2"}' } }])
+          : events([{ type: "response.output_text.delta", delta: "ok" }]),
+      onText: () => {},
+      onToolResult: (_name, output) => outputs.push(output),
+      toolContext: { lang: "sq" },
+    });
+    assert.equal(outputs.length, 1);
+    assert.equal(JSON.parse(outputs[0]).units[0].block, "Blloku 2");
+  });
+
   it("stops after maxRounds when the model keeps calling tools", async () => {
     let calls = 0;
     const r = await runAssistant({

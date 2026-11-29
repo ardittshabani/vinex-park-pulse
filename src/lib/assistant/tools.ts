@@ -54,6 +54,7 @@ const findUnitsArgs = z
   .strict();
 
 type UnitResult = {
+  slug: string;
   name: string;
   kind: "apartment" | "penthouse";
   block: string;
@@ -65,12 +66,17 @@ type UnitResult = {
   price_request: string;
 };
 
-function allUnits(): UnitResult[] {
+export type ToolContext = { lang?: "en" | "sq" };
+
+const blockLabel = (block: string, lang: ToolContext["lang"]) => (lang === "sq" ? block.replace("Block", "Blloku") : block);
+
+function allUnits(lang?: ToolContext["lang"]): UnitResult[] {
   return [
     ...units.map((u) => ({
+      slug: u.slug,
       name: u.name,
       kind: "apartment" as const,
-      block: u.block,
+      block: blockLabel(u.block, lang),
       bedrooms: u.bedrooms,
       area_m2: parseFloat(u.area),
       floors: u.floors,
@@ -79,9 +85,10 @@ function allUnits(): UnitResult[] {
       price_request: `/contact?unit=${u.slug}`,
     })),
     ...penthouses.map((p) => ({
+      slug: p.slug,
       name: `Penthouse ${p.name}`,
       kind: "penthouse" as const,
-      block: p.block,
+      block: blockLabel(p.block, lang),
       bedrooms: null,
       area_m2: parseFloat(p.area),
       floors: String(p.floor),
@@ -92,14 +99,15 @@ function allUnits(): UnitResult[] {
   ];
 }
 
-export function findUnits(args: z.infer<typeof findUnitsArgs>): UnitResult[] {
+export function findUnits(args: z.infer<typeof findUnitsArgs>, lang?: ToolContext["lang"]): UnitResult[] {
   const mode = args.penthouses ?? "include";
-  return allUnits().filter((u) => {
+  const wantedBlock = args.block ? blockLabel(args.block, lang) : undefined;
+  return allUnits(lang).filter((u) => {
     if (mode === "exclude" && u.kind === "penthouse") return false;
     if (mode === "only" && u.kind !== "penthouse") return false;
     // Penthouse bedroom counts are not published, so a bedroom filter never matches them.
     if (args.bedrooms !== undefined && u.bedrooms !== args.bedrooms) return false;
-    if (args.block && u.block !== args.block) return false;
+    if (wantedBlock && u.block !== wantedBlock) return false;
     if (args.type_number !== undefined && !u.name.endsWith(`Tipi ${args.type_number}`)) return false;
     if (args.min_area !== undefined && u.area_m2 < args.min_area) return false;
     if (args.max_area !== undefined && u.area_m2 > args.max_area) return false;
@@ -119,7 +127,7 @@ export function contactInfo() {
 }
 
 /** Runs a tool call and returns its JSON output. Never throws: bad input becomes an error object. */
-export function runTool(name: string, rawArgs: string): string {
+export function runTool(name: string, rawArgs: string, ctx: ToolContext = {}): string {
   let parsed: unknown = {};
   try {
     parsed = rawArgs.trim() ? JSON.parse(rawArgs) : {};
@@ -129,7 +137,7 @@ export function runTool(name: string, rawArgs: string): string {
   if (name === "find_units") {
     const args = findUnitsArgs.safeParse(parsed);
     if (!args.success) return JSON.stringify({ error: "invalid_arguments" });
-    const results = findUnits(args.data);
+    const results = findUnits(args.data, ctx.lang);
     return JSON.stringify({ count: results.length, units: results });
   }
   if (name === "contact_info") return JSON.stringify(contactInfo());

@@ -38,6 +38,17 @@ describe("assistant tools", () => {
     assert.deepEqual(JSON.parse(runTool("find_units", JSON.stringify({ price: 1 }))), { error: "invalid_arguments" });
     assert.deepEqual(JSON.parse(runTool("delete_everything", "{}")), { error: "unknown_tool" });
   });
+  it("labels blocks in Albanian for Albanian chats and still filters by block", () => {
+    const r = JSON.parse(runTool("find_units", JSON.stringify({ block: "Block 2" }), { lang: "sq" }));
+    assert.equal(r.count, 3);
+    assert.equal(r.units[0].block, "Blloku 2");
+    const p = JSON.parse(runTool("find_units", JSON.stringify({ penthouses: "only" }), { lang: "sq" }));
+    assert.equal(p.units[0].block, "Blloku 1");
+  });
+  it("includes each unit's slug for building cards and links", () => {
+    const r = find({ bedrooms: 1 });
+    assert.equal(r.units[0].slug, "block-1-tipi-5");
+  });
   it("returns the published contact details", () => {
     const c = JSON.parse(runTool("contact_info", ""));
     assert.equal(c.manager.phone, "+383 44 874 177");
