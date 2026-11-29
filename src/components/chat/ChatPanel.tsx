@@ -8,6 +8,7 @@ import { whatsappLink } from "@/components/WhatsAppButton";
 import { useT } from "@/lib/i18n";
 import { MAX_USER_CHARS } from "@/lib/assistant/chat-schema";
 import type { AssistantChat, ChatError } from "./useAssistantChat";
+import { ChatLeadForm } from "./ChatLeadForm";
 
 const DEFAULT_SUGGESTIONS = [
   "What apartment sizes are available?",
@@ -158,6 +159,8 @@ export function ChatPanel({
   const { pathname } = useLocation();
   const suggestions = suggestionsFor(pathname);
   const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content;
+  // Offer the call-back form once the assistant has given at least one real answer.
+  const hasAnswer = messages.some((m) => m.role === "assistant" && m.content.trim() && !m.error);
   const [draft, setDraft] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -234,6 +237,7 @@ export function ChatPanel({
             </div>
           ),
         )}
+        {hasAnswer && !busy && <ChatLeadForm messages={messages} onNavigate={onNavigate} />}
       </div>
 
       <form
