@@ -65,7 +65,7 @@ function UnitPage() {
   return (
     <>
       <section className="container-luxe pt-32 md:pt-40 pb-12">
-        <Link to="/residences" className="flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/60 hover:text-foreground">
+        <Link to="/residences" className="flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/75 hover:text-foreground">
           <ArrowLeft className="size-3" /> {t("All residences")}
         </Link>
         <div className="mt-8 eyebrow">{t(u.block)}</div>
@@ -136,7 +136,7 @@ function PenthousePage({ p }: { p: Penthouse }) {
   return (
     <>
       <section className="container-luxe pt-32 md:pt-40 pb-12">
-        <Link to="/residences" className="flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/60 hover:text-foreground">
+        <Link to="/residences" className="flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/75 hover:text-foreground">
           <ArrowLeft className="size-3" /> {t("All residences")}
         </Link>
         <div className="mt-8 eyebrow">{t(p.block)} · {t("Penthouse")}</div>

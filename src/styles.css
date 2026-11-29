@@ -293,11 +293,8 @@
 @keyframes word-rise {
   to { transform: translateY(0); }
 }
-.hero-fade { animation: hero-fade 2.2s ease-out both; }
-@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .word-rise { transform: none; animation: none; }
-  .hero-fade { animation: none; }
 }
 
 /* Scroll-linked drift for figure photos. Uses the independent `translate` and
@@ -322,3 +319,16 @@
    brass used on light surfaces does not (about 3:1). Focus rings follow. */
 .dark-band .eyebrow, .bg-espresso .eyebrow { color: var(--gold); }
 .dark-band :focus-visible, .bg-espresso :focus-visible { outline-color: var(--cream); }
+
+/* Hero text that is the page's largest element: it moves into place but stays visible from
+   the first frame, so the browser can count it as painted (Largest Contentful Paint). */
+@utility reveal-rise {
+  transform: translateY(16px);
+  animation: reveal-rise 0.8s var(--transition-smooth) forwards;
+}
+@keyframes reveal-rise {
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-rise { transform: none; animation: none; }
+}

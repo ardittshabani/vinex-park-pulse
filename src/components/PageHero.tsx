@@ -96,7 +96,7 @@ export function PageHero({
     >
       {image && (
         <>
-          <div ref={imgRef} className={`absolute inset-0 will-change-transform ${animated ? "hero-fade" : ""}`}>
+          <div ref={imgRef} className="absolute inset-0 will-change-transform">
             <picture>
               {mobileImage && (
                 <source media="(max-width: 767px) and (orientation: portrait)" srcSet={mobileImage} sizes="100vw" />
@@ -123,10 +123,10 @@ export function PageHero({
           <div className="lg:col-span-8">
             <div className={`eyebrow reveal ${image ? "!text-gold-soft [text-shadow:0_1px_10px_rgb(0_0_0/0.65)]" : ""}`}>{eyebrow}</div>
             <h1 className="mt-5 text-5xl md:text-7xl xl:text-8xl text-balance">
-              {animated ? <RiseWords text={title} /> : <span className="reveal reveal-delay-1">{title}</span>}
+              {animated ? <RiseWords text={title} /> : <span className="inline-block reveal-rise reveal-delay-1">{title}</span>}
             </h1>
             {subtitle && (
-              <p className={`mt-6 max-w-2xl text-base md:text-lg reveal reveal-delay-2 ${image ? "text-cream/80" : "text-foreground/70"}`}>{subtitle}</p>
+              <p className={`mt-6 max-w-2xl text-base md:text-lg reveal-rise reveal-delay-2 ${image ? "text-cream/80" : "text-foreground/70"}`}>{subtitle}</p>
             )}
             {children}
           </div>
@@ -135,7 +135,7 @@ export function PageHero({
               <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 p-6 rounded-md border ${image ? "border-cream/15 bg-cream/5 backdrop-blur-md" : "border-foreground/10 bg-card/60"}`}>
                 {stats.map((s) => (
                   <div key={s.label} className="flex flex-col justify-between">
-                    <dt className={`text-[10px] uppercase tracking-[0.22em] ${image ? "text-cream/60" : "text-foreground/55"}`}>{s.label}</dt>
+                    <dt className={`text-[10px] uppercase tracking-[0.22em] ${image ? "text-cream/60" : "text-foreground/75"}`}>{s.label}</dt>
                     <dd className="mt-1 mono-stat text-3xl font-light">
                       <CountUp value={s.value} animate={!!animated && mounted} />
                     </dd>

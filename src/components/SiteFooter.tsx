@@ -57,9 +57,9 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <div className="eyebrow">{t("Project")}</div>
           <dl className="mt-5 text-sm divide-y divide-foreground/10">
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Blocks")}</dt><dd className="mono-stat">2</dd></div>
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Floors")}</dt><dd className="mono-stat">9</dd></div>
-            <div className="flex justify-between py-2"><dt className="text-foreground/60">{t("Unit types")}</dt><dd className="mono-stat">10</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Blocks")}</dt><dd className="mono-stat">2</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Floors")}</dt><dd className="mono-stat">9</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Unit types")}</dt><dd className="mono-stat">10</dd></div>
           </dl>
         </div>
 
@@ -74,7 +74,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-foreground/10">
-        <div className="container-luxe py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/60">
+        <div className="container-luxe py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/75">
           <div>© {new Date().getFullYear()} Vinex Park. {t("All rights reserved.")}</div>
           <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
         </div>
