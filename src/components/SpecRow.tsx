@@ -4,7 +4,7 @@ export function SpecRow({ label, value, unit }: { label: string; value: string; 
       <span className="text-foreground/65">{label}</span>
       <span className="mono-stat text-foreground">
         {value}
-        {unit && <span className="ml-1 text-foreground/55 text-sm">{unit}</span>}
+        {unit && <span className="ml-1 text-foreground/75 text-sm">{unit}</span>}
       </span>
     </div>
   );

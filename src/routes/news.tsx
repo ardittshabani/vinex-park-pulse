@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { useT } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/news")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/news" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/news` }],
   }),
   component: NewsPage,
 });

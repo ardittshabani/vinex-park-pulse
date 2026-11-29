@@ -6,6 +6,7 @@ import { Figure } from "@/components/Figure";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { UnitExplorer } from "@/components/UnitExplorer";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/residences")({
   head: () => ({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/residences")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/residences" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/residences` }],
   }),
   component: ResidencesPage,
 });

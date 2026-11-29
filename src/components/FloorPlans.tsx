@@ -61,7 +61,7 @@ export function FloorPlans({ slug, name }: { slug: string; name: string }) {
         </div>
         {position && (
           <div className="lg:col-span-4">
-            <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">
+            <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/75 mb-4">
               {t("Position in the block")}
             </div>
             <button

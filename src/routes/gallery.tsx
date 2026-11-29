@@ -18,6 +18,7 @@ import park3 from "@/assets/catalog-photos/park-3.webp";
 import wasteLift from "@/assets/catalog-photos/waste-lift.webp";
 import heatPump from "@/assets/catalog-photos/heat-pump.webp";
 import { SafeImage } from "@/components/SafeImage";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/gallery")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/gallery" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/gallery` }],
   }),
   component: GalleryPage,
 });

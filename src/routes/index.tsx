@@ -16,6 +16,7 @@ import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
 import { units as catalogUnits } from "@/lib/units";
 import { whatsappLink } from "@/components/WhatsAppButton";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: heroAerial.url },
       { name: "twitter:image", content: heroAerial.url },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",

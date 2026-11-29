@@ -27,7 +27,7 @@ export function Figure({ src, alt, caption, aspect = "aspect-[16/9]", eyebrow, p
       {(eyebrow || caption) && (
         <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-foreground/55">
           {eyebrow && <span className="eyebrow !mt-0">{eyebrow}</span>}
-          {caption && <span className="text-[12px] leading-relaxed text-foreground/60">{caption}</span>}
+          {caption && <span className="text-[12px] leading-relaxed text-foreground/75">{caption}</span>}
         </figcaption>
       )}
     </figure>

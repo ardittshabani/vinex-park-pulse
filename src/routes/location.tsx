@@ -10,6 +10,7 @@ import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
 import { WhyVinex } from "@/components/WhyVinex";
 import { NearbyPlaces } from "@/components/NearbyPlaces";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/location")({
   head: () => ({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/location")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/location" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/location` }],
   }),
   component: LocationPage,
 });
