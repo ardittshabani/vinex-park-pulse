@@ -18,6 +18,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { ChatProvider } from "@/components/chat/useAssistantChat";
 
 function NotFoundComponent() {
   const { t } = useT();
@@ -107,6 +108,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
+        <ChatProvider>
         <SiteHeader transparentOnTop={isHome} />
         <main key={location.pathname} className="min-h-screen page-fade">
           <Outlet />
@@ -117,6 +119,7 @@ function RootComponent() {
         <WhatsAppButton />
         <ChatWidget />
         <MobileActionBar />
+        </ChatProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

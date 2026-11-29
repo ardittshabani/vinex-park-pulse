@@ -1,11 +1,11 @@
 import { useT } from "@/lib/i18n";
 import { ChatPanel } from "@/components/chat/ChatPanel";
-import { useAssistantChat } from "@/components/chat/useAssistantChat";
+import { useChat } from "@/components/chat/useAssistantChat";
 
 /** Contact-page section with the streaming assistant inline. */
 export function AskVinex() {
   const { t } = useT();
-  const chat = useAssistantChat();
+  const chat = useChat();
   return (
     <section className="container-luxe section-y border-t border-foreground/10">
       <div className="grid lg:grid-cols-12 gap-10">

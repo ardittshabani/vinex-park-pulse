@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useT } from "@/lib/i18n";
 import { ChatPanel } from "./ChatPanel";
-import { useAssistantChat } from "./useAssistantChat";
+import { useChat } from "./useAssistantChat";
 
 /**
  * Site-wide "Ask" button that opens the assistant: a right-hand panel on desktop and a
@@ -16,8 +16,8 @@ export function ChatWidget() {
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  // Kept here, not in the panel, so the conversation survives closing and reopening the panel.
-  const chat = useAssistantChat();
+  // Shared with the contact page through ChatProvider, so the conversation carries across pages.
+  const chat = useChat();
 
   if (pathname === "/contact") return null;
 

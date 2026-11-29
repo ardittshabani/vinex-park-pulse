@@ -1,20 +1,61 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { MAX_HISTORY, MAX_USER_CHARS, type ChatStreamEvent } from "@/lib/assistant/chat-schema";
 import { useT } from "@/lib/i18n";
 
 export type ChatError = "rate_limited" | "busy" | "unavailable";
-export type UiMessage = { id: string; role: "user" | "assistant"; content: string; error?: ChatError };
-export type AssistantChat = ReturnType<typeof useAssistantChat>;
+export type UiMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  error?: ChatError;
+  /** Units the assistant looked up, shown as cards under its reply. */
+  units?: { slugs: string[]; total: number };
+};
+export type AssistantChat = ReturnType<typeof useAssistantChatState>;
 
-/** Chat state plus streaming from /api/assistant. The conversation lives only in memory. */
-export function useAssistantChat() {
+// Per-tab convenience only: the conversation survives reloads in this tab and nothing else.
+const STORAGE_KEY = "vinex-chat-v1";
+
+function loadStored(): UiMessage[] {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as UiMessage[]) : [];
+    return Array.isArray(parsed) ? parsed.filter((m) => m && (m.content || m.error)).slice(-40) : [];
+  } catch {
+    return [];
+  }
+}
+
+function currentPage(): string | undefined {
+  const path = window.location.pathname;
+  return path.length <= 120 && /^\/[a-z0-9/-]*$/.test(path) ? path : undefined;
+}
+
+/** Chat state plus streaming from /api/assistant. */
+function useAssistantChatState() {
   const { lang } = useT();
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const [tool, setTool] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const restored = useRef(false);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  // Restore after mount so server and first client render match.
+  useEffect(() => {
+    setMessages(loadStored());
+    restored.current = true;
+    return () => abortRef.current?.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!restored.current || busy) return;
+    try {
+      if (messages.length) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)));
+      else window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage can be blocked (private mode); the chat still works without it.
+    }
+  }, [messages, busy]);
 
   const send = useCallback(
     async (raw: string) => {
@@ -37,7 +78,7 @@ export function useAssistantChat() {
         const res = await fetch("/api/assistant", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lang, messages: history }),
+          body: JSON.stringify({ lang, messages: history, page: currentPage() }),
           signal: controller.signal,
         });
         if (!res.ok || !res.body) {
@@ -69,6 +110,9 @@ export function useAssistantChat() {
               patch((m) => ({ ...m, content: m.content + delta }));
             } else if (event.type === "tool") {
               setTool(event.name);
+            } else if (event.type === "units") {
+              const units = { slugs: event.slugs, total: event.total };
+              patch((m) => ({ ...m, units }));
             } else if (event.type === "error") {
               const error = event.code;
               patch((m) => ({ ...m, error }));
@@ -93,4 +137,18 @@ export function useAssistantChat() {
   }, []);
 
   return { messages, busy, tool, send, stop, reset };
+}
+
+const ChatContext = createContext<AssistantChat | null>(null);
+
+/** One conversation for the whole site: the floating chat and the contact page share it. */
+export function ChatProvider({ children }: { children: ReactNode }) {
+  const chat = useAssistantChatState();
+  return createElement(ChatContext.Provider, { value: chat }, children);
+}
+
+export function useChat(): AssistantChat {
+  const chat = useContext(ChatContext);
+  if (!chat) throw new Error("useChat must be used inside ChatProvider");
+  return chat;
 }
