@@ -17,6 +17,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 
 function NotFoundComponent() {
   const { t } = useT();
@@ -114,6 +115,7 @@ function RootComponent() {
         {/* Room for the phone action bar so it never covers the footer. */}
         <div aria-hidden className="md:hidden" style={{ height: "calc(4rem + env(safe-area-inset-bottom))" }} />
         <WhatsAppButton />
+        <ChatWidget />
         <MobileActionBar />
       </LanguageProvider>
     </QueryClientProvider>
