@@ -10,6 +10,7 @@ import { AskVinex } from "@/components/AskVinex";
 import { useT } from "@/lib/i18n";
 import { getUnit } from "@/lib/units";
 import { getPenthouse } from "@/lib/penthouses";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   // `unit` must be a real unit slug; it prefills the message so the team knows which apartment is meant.
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
   }),
   component: ContactPage,
 });

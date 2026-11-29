@@ -4,6 +4,7 @@ import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import mall from "@/assets/mall-aerial.webp";
 import { useT } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/mall")({
   head: () => ({
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/mall")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/mall" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/mall` }],
   }),
   component: MallPage,
 });

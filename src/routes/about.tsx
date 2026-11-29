@@ -6,6 +6,7 @@ import { Figure } from "@/components/Figure";
 import facade from "@/assets/catalog-photos/facade.webp";
 import sports from "@/assets/catalog-photos/courtyard.webp";
 import { useT } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
   component: AboutPage,
 });
