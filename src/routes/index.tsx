@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
-import { PageHero } from "@/components/PageHero";
+import { CinematicHero } from "@/components/hero/CinematicHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
@@ -67,10 +67,10 @@ function Index() {
   const { t } = useT();
   return (
     <>
-      <PageHero
+      <CinematicHero
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
-        image={photos.heroPark}
+        photo={photos.heroPark}
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
           { value: "7", label: t("Residential blocks") },
@@ -88,7 +88,7 @@ function Index() {
           </Link>
           <VideoTourModal poster={tourPoster} videoSrc={tourVideo} />
         </div>
-      </PageHero>
+      </CinematicHero>
 
       <StatGrid
         eyebrow={t("The project")}
