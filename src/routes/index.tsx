@@ -71,7 +71,6 @@ function Index() {
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
         image={photos.heroPark}
-        animated
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
           { value: "2", label: t("Residential blocks") },
@@ -80,7 +79,7 @@ function Index() {
           { value: "61–137", label: t("Apartment size (m²)") },
         ]}
       >
-        <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Link to="/residences" className="btn-solid sm:w-auto">
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>

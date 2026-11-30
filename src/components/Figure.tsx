@@ -25,7 +25,7 @@ export function Figure({ src, alt, caption, aspect = "aspect-[16/9]", eyebrow, p
           sizes={sizes}
           loading={priority ? "eager" : "lazy"}
           className="absolute inset-0"
-          imgClassName={`absolute inset-0 size-full object-cover transition-opacity duration-700 figure-drift ${position}`}
+          imgClassName={`absolute inset-0 size-full object-cover ${position}`}
         />
       </div>
       {(eyebrow || caption) && (

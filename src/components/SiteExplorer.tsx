@@ -162,11 +162,6 @@ export function SiteExplorer() {
                   style={{ transitionDelay: inView ? `${150 + i * 110}ms` : "0ms" }}
                 >
                   <span
-                    aria-hidden
-                    className={`absolute inset-0 rounded-full bg-gold-soft/60 motion-safe:animate-ping ${isActive ? "hidden" : ""}`}
-                    style={{ animationDuration: "2.4s", animationDelay: `${i * 0.35}s` }}
-                  />
-                  <span
                     className={`relative flex size-7 md:size-8 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold shadow-lg transition-colors ${
                       isActive
                         ? "bg-white text-espresso"

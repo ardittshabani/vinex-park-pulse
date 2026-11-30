@@ -29,12 +29,12 @@ export function VideoTourModal({ poster, videoSrc }: { poster: string; videoSrc?
           <div className="relative aspect-video overflow-hidden">
             {videoSrc ? (
               <>
-                {playing && <video src={videoSrc} poster={poster} autoPlay loop muted controls playsInline className="absolute inset-0 size-full object-cover animate-in fade-in duration-700" />}
+                {playing && <video src={videoSrc} poster={poster} autoPlay loop muted controls playsInline className="absolute inset-0 size-full object-cover" />}
                 <div className={`absolute inset-0 transition-opacity duration-700 ${playing ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
-                  <img src={poster} alt="" className="absolute inset-0 size-full object-cover tour-flyover" />
+                  <img src={poster} alt="" className="absolute inset-0 size-full object-cover" />
                   <div className="absolute inset-0 bg-espresso/60" />
                   <button type="button" onClick={() => setPlaying(true)} aria-label={t("Watch video tour")}
-                    className="absolute inset-0 m-auto grid place-items-center size-20 md:size-24 rounded-full bg-gold text-charcoal shadow-2xl transition-transform duration-500 hover:scale-110">
+                    className="absolute inset-0 m-auto grid place-items-center size-20 md:size-24 rounded-full bg-gold text-charcoal shadow-2xl transition-colors hover:bg-gold-soft">
                     <Play className="size-7 fill-current ml-1" />
                   </button>
                 </div>
@@ -42,7 +42,7 @@ export function VideoTourModal({ poster, videoSrc }: { poster: string; videoSrc?
             ) : (
               open && (
                 <>
-                  <img src={poster} alt={t("Aerial tour of the Vinex Park masterplan")} className="absolute inset-0 size-full object-cover tour-flyover" />
+                  <img src={poster} alt={t("Aerial tour of the Vinex Park masterplan")} className="absolute inset-0 size-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
                   <div className="absolute bottom-5 left-6 text-cream">
                     <div className="eyebrow !text-gold">Vinex Park · Viti</div>
