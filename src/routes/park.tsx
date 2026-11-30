@@ -54,8 +54,8 @@ function ParkPage() {
         ]}
       />
       <section className="container-luxe section-y grid md:grid-cols-2 gap-6 md:gap-8">
-        <Figure src={photos.courtyard} alt={t("Basketball court and playgrounds in the Vinex Park courtyard")} eyebrow={t("Recreation courtyard")} aspect="aspect-[4/5]" />
-        <Figure src={rooftop.url} alt={t("Rooftop terrace render at Vinex Park")} eyebrow={t("Rooftop terrace")} aspect="aspect-[4/5]" />
+        <Figure src={photos.courtyard} alt={t("Basketball court and playgrounds in the Vinex Park courtyard")} eyebrow={t("Recreation courtyard")} aspect="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
+        <Figure src={rooftop.url} alt={t("Rooftop terrace render at Vinex Park")} eyebrow={t("Rooftop terrace")} aspect="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
       </section>
       <section className="dark-band">
         <div className="container-luxe section-y flex flex-wrap items-end justify-between gap-6">

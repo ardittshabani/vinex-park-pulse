@@ -29,7 +29,6 @@ function InfraPage() {
       <PageHero
         eyebrow={t("Infrastructure")}
         title={t("Built for easier everyday living.")}
-        image={photos.facade}
         subtitle={t("Heat pumps, a waste lift on every floor and parking with storage — designed into every block.")}
         stats={[
           { value: "1", label: t("Heat pump per residence") },
@@ -48,10 +47,26 @@ function InfraPage() {
           { label: t("Waste system"), value: t("Waste lift on every floor") },
         ]}
       />
+      <section className="container-luxe pb-16 md:pb-24 grid grid-cols-2 gap-3 sm:gap-6 max-w-4xl">
+        <Figure
+          src={photos.heatPump}
+          alt={t("An individual heat pump for every residence")}
+          eyebrow={t("Heat pump")}
+          aspect="aspect-square"
+          sizes="(min-width: 1024px) 440px, 50vw"
+        />
+        <Figure
+          src={photos.wasteLift}
+          alt={t("A waste lift on every floor")}
+          eyebrow={t("Waste lift")}
+          aspect="aspect-square"
+          sizes="(min-width: 1024px) 440px, 50vw"
+        />
+      </section>
       <section className="border-y border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <Figure src={photos.parking} alt={t("Car parking area with storage units at Vinex Park")} eyebrow={t("Parking")} aspect="aspect-[4/3]" />
+            <Figure src={photos.parking} alt={t("Car parking area with storage units at Vinex Park")} eyebrow={t("Parking")} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 700px, 100vw" />
           </div>
           <div className="lg:col-span-5">
             <div className="eyebrow">{t("Parking")}</div>
