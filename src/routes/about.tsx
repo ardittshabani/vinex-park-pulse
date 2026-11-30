@@ -22,12 +22,20 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+// Construction status supplied by the Vinex team, November 2026. Update the date line with any change.
+const progress = [
+  { block: "Block 1", status: "Structure complete; finishing works inside and outside under way" },
+  { block: "Block 2", status: "Under construction" },
+  { block: "Block 3", status: "Foundation stage" },
+  { block: "Blocks 4–7", status: "Planned" },
+];
+
 const differentiators = [
   { title: "Individual heat pumps", text: "Every residence is equipped with its own heat pump for efficient, independent heating and cooling." },
   { title: "Waste lift on every floor", text: "A dedicated waste lift on each floor — a small detail that makes daily life noticeably easier." },
   { title: "Integrated city park", text: "The Parku i Qytetit sits at the centre of the development, not at its edge — a public green heart for Viti." },
   { title: "Shopping centre on-site", text: "A shopping centre is built into the complex, so daily needs are minutes from your door." },
-  { title: "Two-block masterplan", text: "Two residential blocks, nine floors each, with ten apartment types ranging from 61 to 137 m²." },
+  { title: "7-block masterplan", text: "7 residential blocks planned. Block 1 and Block 2 have nine floors each and ten apartment types from 61 to 137 m²." },
   { title: "Built by Vinex sh.p.k.", text: "Delivered by an experienced Kosovar construction group with a long-standing focus on quality and durability." },
 ];
 
@@ -40,7 +48,7 @@ function AboutPage() {
         title={t("Where innovation meets nature.")}
         subtitle={t("A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.")}
         stats={[
-          { value: "2", label: t("Residential blocks") },
+          { value: "7", label: t("Residential blocks") },
           { value: "9", label: t("Residential floors") },
           { value: "10", label: t("Unit types") },
         ]}
@@ -73,6 +81,24 @@ function AboutPage() {
           { label: t("Catalog"), value: "2026" },
         ]}
       />
+
+      <section className="container-luxe pb-16 md:pb-24">
+        <div className="grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <div className="eyebrow">{t("Construction progress")}</div>
+            <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Where each block stands.")}</h2>
+            <p className="mt-6 text-sm text-foreground/60">{t("Status as of November 2026")}</p>
+          </div>
+          <dl className="lg:col-span-7 border-t border-foreground/20">
+            {progress.map((r) => (
+              <div key={r.block} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[9rem_1fr] gap-4 py-4 border-b border-foreground/10">
+                <dt className="font-display text-lg font-semibold">{t(r.block)}</dt>
+                <dd className="text-[15px] leading-relaxed text-foreground/75">{t(r.status)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="border-y border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y">

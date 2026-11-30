@@ -57,7 +57,7 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <div className="eyebrow">{t("Project")}</div>
           <dl className="mt-5 text-sm divide-y divide-foreground/10">
-            <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Blocks")}</dt><dd className="mono-stat">2</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Blocks")}</dt><dd className="mono-stat">7</dd></div>
             <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Floors")}</dt><dd className="mono-stat">9</dd></div>
             <div className="flex justify-between py-2"><dt className="text-foreground/75">{t("Unit types")}</dt><dd className="mono-stat">10</dd></div>
           </dl>

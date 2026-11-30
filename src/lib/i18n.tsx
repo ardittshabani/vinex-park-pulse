@@ -144,8 +144,8 @@ const SQ: Record<string, string> = {
   "One destination, designed end-to-end.": "Një destinacion, i projektuar nga fillimi në fund.",
   "Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.":
     "Vinex Park është një lagje e integruar nga Vinex sh.p.k. — banesa, një park publik dhe një qendër tregtare të planifikuara së bashku si një vend i vetëm.",
-  "Two residential blocks rise nine floors above a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.":
-    "Dy blloqe banimi ngrihen nëntë kate mbi një plan të përbashkët, me parkun e qytetit dhe Qendrën Tregtare të ndërthurura në masterplan.",
+  "7 residential blocks are planned on a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.":
+    "7 blloqe banimi janë të planifikuara mbi një plan të përbashkët, me parkun e qytetit dhe Qendrën Tregtare të ndërthurura në masterplan.",
   "Location": "Lokacioni",
   "Address": "Adresa",
   "Unit size range": "Diapazoni i sipërfaqes",
@@ -154,7 +154,7 @@ const SQ: Record<string, string> = {
   "City park": "Parku i qytetit",
   "Parku i Qytetit": "Parku i Qytetit",
   "Unit mix": "Tipet e banesave",
-  "Ten plans across two blocks.": "Dhjetë plane në dy blloqe.",
+  "Ten plans in Block 1 and Block 2.": "Dhjetë plane në Bllokun 1 dhe Bllokun 2.",
   "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.":
     "Nga banesa 1-dhomëshe prej 61 m² te banesa 3-dhomëshe prej 137 m² — çdo tip shtrihet nga kati 1 te kati 9.",
   "Full unit explorer": "Eksploruesi i plotë i njësive",
@@ -164,6 +164,15 @@ const SQ: Record<string, string> = {
   "Area": "Sipërfaqja",
   "Block 1": "Blloku 1",
   "Block 2": "Blloku 2",
+  "Construction progress": "Ecuria e ndërtimit",
+  "Where each block stands.": "Ku është secili bllok.",
+  "Status as of November 2026": "Gjendja në nëntor 2026",
+  "Block 3": "Blloku 3",
+  "Blocks 4–7": "Blloqet 4–7",
+  "Structure complete; finishing works inside and outside under way": "Struktura e përfunduar; punimet përfundimtare brenda dhe jashtë në vazhdim",
+  "Under construction": "Në ndërtim",
+  "Foundation stage": "Në fazën e themeleve",
+  "Planned": "Të planifikuara",
   "1-bedroom": "1 dhomësh",
   "2-bedroom": "2 dhomësh",
   "3-bedroom": "3 dhomësh",
@@ -191,8 +200,8 @@ const SQ: Record<string, string> = {
 
   // Residences page
   "A quieter life, in the heart of Viti.": "Një jetë më e qetë, në zemër të Vitis.",
-  "Ten apartment types across two residential blocks — each plan available on every floor from 1 to 9.":
-    "Dhjetë tipe banesash në dy blloqe banimi — çdo plan i disponueshëm në çdo kat nga 1 në 9.",
+  "Ten apartment types in Block 1 and Block 2 — each plan available on every floor from 1 to 9.":
+    "Dhjetë tipe banesash në Bllokun 1 dhe Bllokun 2 — çdo plan i disponueshëm në çdo kat nga 1 në 9.",
   "Size (m²)": "Sipërfaqja (m²)",
   "Every plan runs across all nine floors, so every type is available with the orientation and view that suit you.":
     "Çdo plan shtrihet në të nëntë katet, kështu që çdo tip është i disponueshëm me orientimin dhe pamjen që ju përshtatet.",
@@ -239,9 +248,9 @@ const SQ: Record<string, string> = {
   "Shopping centre on-site": "Qendër tregtare në vend",
   "A shopping centre is built into the complex, so daily needs are minutes from your door.":
     "Një qendër tregtare është e ndërtuar në kompleks, kështu që nevojat e përditshme janë minuta nga dera juaj.",
-  "Two-block masterplan": "Masterplan me dy blloqe",
-  "Two residential blocks, nine floors each, with ten apartment types ranging from 61 to 137 m².":
-    "Dy blloqe banimi, nëntë kate secili, me dhjetë tipe banesash nga 61 deri në 137 m².",
+  "7-block masterplan": "Masterplan me 7 blloqe",
+  "7 residential blocks planned. Block 1 and Block 2 have nine floors each and ten apartment types from 61 to 137 m².":
+    "7 blloqe banimi të planifikuara. Blloku 1 dhe Blloku 2 kanë nëntë kate secili dhe dhjetë tipe banesash nga 61 deri në 137 m².",
   "Built by Vinex sh.p.k.": "Ndërtuar nga Vinex sh.p.k.",
   "Delivered by an experienced Kosovar construction group with a long-standing focus on quality and durability.":
     "I realizuar nga një grup ndërtimor kosovar me përvojë, me një fokus të gjatë në cilësi dhe qëndrueshmëri.",
@@ -266,8 +275,8 @@ const SQ: Record<string, string> = {
     "Parku i Qytetit është i integruar në masterplan si një hapësirë publike e gjelbër në qendër të Vitis.",
   "Qendra Tregtare sits within the complex, putting everyday retail steps from the residences.":
     "Qendra Tregtare ndodhet brenda kompleksit, duke vendosur tregtinë e përditshme disa hapa larg banesave.",
-  "Two residential blocks of nine floors rise over the park and shopping centre, with ten apartment types to choose from.":
-    "Dy blloqe banimi me nëntë kate ngrihen mbi parkun dhe qendrën tregtare, me dhjetë tipe banesash për të zgjedhur.",
+  "7 residential blocks are planned around the park and shopping centre. Block 1 and Block 2 offer ten apartment types to choose from.":
+    "7 blloqe banimi janë të planifikuara rreth parkut dhe qendrës tregtare. Blloku 1 dhe Blloku 2 ofrojnë dhjetë tipe banesash për të zgjedhur.",
 
   // Mall / Qendra Tregtare
   "Qendra Tregtare": "Qendra Tregtare",
@@ -294,8 +303,8 @@ const SQ: Record<string, string> = {
   "Project updates and announcements — all in one place.":
     "Përditësime të projektit dhe njoftime — të gjitha në një vend.",
   "Vinex Park Catalog 2026 published": "Katalogu i Vinex Park 2026 është publikuar",
-  "The 2026 catalog presents ten apartment types across two residential blocks, with the city park and shopping centre at the heart of the development.":
-    "Katalogu 2026 paraqet dhjetë tipe banesash në dy blloqe banimi, me parkun e qytetit dhe qendrën tregtare në zemër të zhvillimit.",
+  "The 2026 catalog presents ten apartment types in Block 1 and Block 2, with the city park and shopping centre at the heart of the development.":
+    "Katalogu 2026 paraqet dhjetë tipe banesash në Bllokun 1 dhe Bllokun 2, me parkun e qytetit dhe qendrën tregtare në zemër të zhvillimit.",
 
   // Contact
   "Vinex Park Sales Office": "Zyra e Shitjes Vinex Park",
@@ -373,7 +382,7 @@ const SQ: Record<string, string> = {
   "The Vinex Park façade rising in the centre of Viti": "Fasada e Vinex Park që ngrihet në qendër të Vitisë",
   "The city park at the centre of Vinex Park, Viti": "Parku i qytetit në qendër të Vinex Park, Viti",
   "The project": "Projekti",
-  "Two residential blocks, a central park and Qendra Tregtare on one address.": "Dy blloqe banimi, një park qendror dhe Qendra Tregtare në një adresë.",
+  "7 planned residential blocks, a central park and Qendra Tregtare on one address.": "7 blloqe banimi të planifikuara, një park qendror dhe Qendra Tregtare në një adresë.",
   "Underground parking for residents and visitors at Vinex Park": "Parking nëntokësor për banorët dhe vizitorët në Vinex Park",
   "Use the arrow keys to move between images.": "Përdorni shigjetat për të lëvizur mes imazheve.",
   "City park at Vinex Park": "Parku i qytetit në Vinex Park",
