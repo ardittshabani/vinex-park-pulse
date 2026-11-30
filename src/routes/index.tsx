@@ -95,7 +95,7 @@ function Index() {
         title={t("One destination, designed end-to-end.")}
         body={<>
           <p>{t("Vinex Park is an integrated neighbourhood by Vinex sh.p.k. — residences, a public park and a shopping centre planned together as a single place.")}</p>
-          <p>{t("7 residential blocks rise nine floors above a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.")}</p>
+          <p>{t("7 residential blocks are planned on a shared ground plane, with the city park and Qendra Tregtare woven through the masterplan.")}</p>
         </>}
         rows={[
           { label: t("Location"), value: "Viti, Kosovo" },
@@ -116,7 +116,7 @@ function Index() {
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <div className="eyebrow">{t("Unit mix")}</div>
-              <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Ten plans across 7 blocks.")}</h2>
+              <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Ten plans in Block 1 and Block 2.")}</h2>
               <p className="mt-6 text-foreground/70 max-w-sm">{t("From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.")}</p>
               <Link to="/residences" className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground hover:text-stone-warm">
                 {t("Full unit explorer")} <ArrowRight className="size-3.5" />

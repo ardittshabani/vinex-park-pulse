@@ -12,9 +12,9 @@ export const Route = createFileRoute("/residences")({
   head: () => ({
     meta: [
       { title: "Residences — Vinex Park" },
-      { name: "description", content: "Ten apartment types across 7 residential blocks at Vinex Park, Viti — from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
+      { name: "description", content: "Vinex Park, Viti: 7 residential blocks planned. Ten apartment types in Block 1 and Block 2, from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
       { property: "og:title", content: "Residences at Vinex Park" },
-      { property: "og:description", content: "Explore ten apartment types across 7 residential blocks at Vinex Park in Viti." },
+      { property: "og:description", content: "Explore ten apartment types in Block 1 and Block 2 of the 7 planned blocks at Vinex Park in Viti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -40,7 +40,7 @@ function ResidencesPage() {
       <PageHero
         eyebrow={t("Residences")}
         title={t("A quieter life, in the heart of Viti.")}
-        subtitle={t("Ten apartment types across 7 residential blocks — each plan available on every floor from 1 to 9.")}
+        subtitle={t("Ten apartment types in Block 1 and Block 2 — each plan available on every floor from 1 to 9.")}
         stats={[
           { value: "10", label: t("Unit types") },
           { value: "7", label: t("Blocks") },

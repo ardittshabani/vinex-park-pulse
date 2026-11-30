@@ -46,7 +46,7 @@ function LocationPage() {
           src={masterplan.url}
           alt={t("Masterplan render showing Vinex Park's residences, park and shopping centre on a single site")}
           eyebrow={t("Site overview")}
-          caption={t("7 residential blocks, a central park and Qendra Tregtare on one address.")}
+          caption={t("7 planned residential blocks, a central park and Qendra Tregtare on one address.")}
           aspect="aspect-[21/9]"
         />
       </section>
@@ -125,7 +125,7 @@ function LocationPage() {
             </div>
             <div className="border-t border-foreground/15 pt-5">
               <div className="font-display text-lg font-semibold text-foreground">{t("Residences")}</div>
-              <p className="mt-3 text-[15px] leading-relaxed">{t("7 residential blocks of nine floors rise over the park and shopping centre, with ten apartment types to choose from.")}</p>
+              <p className="mt-3 text-[15px] leading-relaxed">{t("7 residential blocks are planned around the park and shopping centre. Block 1 and Block 2 offer ten apartment types to choose from.")}</p>
             </div>
           </div>
 

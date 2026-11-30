@@ -5,7 +5,7 @@
 export const KNOWLEDGE = `
 Vinex Park — "Ku inovacioni takohet me natyrën!" / "Where innovation meets nature".
 Location: Rr. Preshevës, 61000 Viti, Kosovo.
-Project: 7 residential blocks in total, with nine residential floors (floor 10 of Block 1 holds only penthouses), an integrated shopping centre (Qendra Tregtare), a city park with sports and play areas, underground parking. Apartment types, sizes and floor plans are published only for Block 1 and Block 2; details for the other blocks are not published yet.
+Project: 7 residential blocks in total (Block 1 and Block 2 have nine residential floors; floor 10 of Block 1 holds only penthouses), an integrated shopping centre (Qendra Tregtare), a city park with sports and play areas, underground parking. Apartment types, sizes and floor plans are published only for Block 1 and Block 2; details for the other blocks are not published yet. Construction status (November 2026): Block 1 structure complete, finishing works inside and outside under way; Block 2 under construction; Block 3 at foundation stage; Blocks 4–7 planned. No completion dates are published.
 Features: an individual heat pump in every residence; a waste lift on every floor; park, basketball court, playground and recreation spaces; rooftop terrace; underground parking.
 Apartment types (10 total):
 Block 1: Type 1 — 3 bedrooms, 120.18 m²; Type 2 — 3 bedrooms, 137.10 m²; Type 3 — 2 bedrooms, 87.77 m²; Type 4 — 2 bedrooms, 86.68 m²; Type 5 — 1 bedroom, 61.51 m²; Type 6 — 3 bedrooms, 123.00 m²; Type 7 — 3 bedrooms, 121.28 m².
