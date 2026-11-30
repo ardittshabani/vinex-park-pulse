@@ -175,7 +175,7 @@ export function UnitExplorer() {
                       src={u.plan}
                       alt={`${t("Floor plan")} — ${categoryLabel(u)} · ${u.name}`}
                       loading="lazy"
-                      className="mx-auto h-48 w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="mx-auto h-48 w-full object-contain"
                     />
                   )}
                 </ItemLink>

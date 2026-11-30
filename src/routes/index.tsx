@@ -4,14 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
-import heroPark from "@/assets/hero-park.webp";
-import heroParkSmall from "@/assets/hero-park-960.webp";
-import heroParkLarge from "@/assets/hero-park-2320.webp";
+import { photos } from "@/lib/photos.gen";
 import tourVideo from "@/assets/vinex-tour-720.mp4";
 import tourPoster from "@/assets/vinex-tour-poster.webp";
-import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import park from "@/assets/catalog-photos/city-park.webp";
-import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
 import { units as catalogUnits } from "@/lib/units";
@@ -75,9 +70,7 @@ function Index() {
       <PageHero
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
-        image={heroPark}
-        imageSrcSet={`${heroParkSmall} 960w, ${heroPark} 1920w, ${heroParkLarge} 2320w`}
-        animated
+        image={photos.heroPark}
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
           { value: "2", label: t("Residential blocks") },
@@ -86,7 +79,7 @@ function Index() {
           { value: "61–137", label: t("Apartment size (m²)") },
         ]}
       >
-        <div className="mt-10 flex flex-wrap gap-3 reveal reveal-delay-3">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Link to="/residences" className="btn-solid sm:w-auto">
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
@@ -128,14 +121,6 @@ function Index() {
               <Link to="/residences" className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground hover:text-stone-warm">
                 {t("Full unit explorer")} <ArrowRight className="size-3.5" />
               </Link>
-              <div className="mt-10">
-                <Figure
-                  src={aerial.url}
-                  alt={t("Street-level render of the Vinex Park residential blocks")}
-                  eyebrow={t("Block render")}
-                  aspect="aspect-[4/3]"
-                />
-              </div>
             </div>
             <div className="lg:col-span-8">
               <div className="border-t border-foreground/20">
@@ -165,11 +150,12 @@ function Index() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <Figure
-              src={park}
+              src={photos.cityPark}
               alt={t("The city park at the centre of Vinex Park, Viti")}
               eyebrow={t("Parku i Qytetit")}
               caption={t("A public green heart designed into the masterplan.")}
-              aspect="aspect-[4/3]"
+              aspect="aspect-[3/2]"
+              sizes="(min-width: 1024px) 700px, 100vw"
             />
           </div>
           <div className="lg:col-span-5 order-1 lg:order-2">
@@ -197,18 +183,12 @@ function Index() {
       <section className="border-y border-foreground/10 bg-secondary/50">
         <div className="container-luxe section-y grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <Figure
-              src={sustainability.url}
-              alt={t("Rooftop terrace render at Vinex Park")}
-              eyebrow={t("Rooftop terrace")}
-              aspect="aspect-[4/5]"
-            />
-          </div>
-          <div className="lg:col-span-7">
             <div className="eyebrow">{t("Sustainability & specs")}</div>
             <h2 className="mt-4 text-4xl md:text-5xl text-balance">{t("Engineered for the long term.")}</h2>
             <p className="mt-6 text-foreground/70 max-w-xl">{t("Every residence is equipped for efficient, modern living — with individual heat pumps and a waste lift on every floor.")}</p>
-            <dl className="mt-8 border-t border-foreground/15">
+          </div>
+          <div className="lg:col-span-7">
+            <dl className="border-t border-foreground/15">
               {[
                 { label: t("Heating & cooling"), value: t("Individual heat pump per residence") },
                 { label: t("Waste system"), value: t("Waste lift on every floor") },

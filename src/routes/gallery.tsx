@@ -6,17 +6,12 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useT } from "@/lib/i18n";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import facade from "@/assets/catalog-photos/facade.webp";
+import { photos as prepared } from "@/lib/photos.gen";
+import { isPhoto, type Photo } from "@/lib/photo";
 import mall from "@/assets/catalog/qendra-tregtare.jpg.asset.json";
-import cityPark from "@/assets/catalog-photos/city-park.webp";
-import playground from "@/assets/catalog-photos/courtyard.webp";
 import rooftop from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
-import parking from "@/assets/catalog-photos/parking.webp";
-import park1 from "@/assets/catalog-photos/park-1.webp";
 import park2 from "@/assets/catalog-photos/park-2.webp";
 import park3 from "@/assets/catalog-photos/park-3.webp";
-import wasteLift from "@/assets/catalog-photos/waste-lift.webp";
-import heatPump from "@/assets/catalog-photos/heat-pump.webp";
 import { SafeImage } from "@/components/SafeImage";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,25 +30,23 @@ export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
 });
 
-const categories = ["All", "Project", "Park", "Shopping centre", "Comforts"] as const;
+const categories = ["All", "Project", "Park", "Shopping centre"] as const;
 type Cat = (typeof categories)[number];
 
-// Source: Vinex Park Katalogu 2026. Captions reuse the wording already used on the page for each image.
-const photos: { src: string; alt: string; cat: Exclude<Cat, "All"> }[] = [
+// Source: Vinex Park Katalogu 2026. A short, curated set: one photo per view, no near-duplicates.
+// Equipment photos (heat pump, waste lift) live on the Infrastructure page.
+const photos: { src: string | Photo; alt: string; cat: Exclude<Cat, "All">; position?: string }[] = [
   { src: masterplan.url, alt: "Masterplan render showing Vinex Park's residences, park and shopping centre on a single site", cat: "Project" },
   { src: aerial.url, alt: "Street-level render of the Vinex Park residential blocks", cat: "Project" },
-  { src: facade, alt: "The Vinex Park façade rising in the centre of Viti", cat: "Project" },
-  { src: cityPark, alt: "Aerial view of the city park inside Vinex Park", cat: "Park" },
-  { src: playground, alt: "Basketball court and playgrounds in the Vinex Park courtyard", cat: "Park" },
-  { src: park1, alt: "City park at Vinex Park", cat: "Park" },
-  { src: park2, alt: "Aerial view of the city park at Vinex Park", cat: "Park" },
-  { src: park3, alt: "Seating area in the city park at Vinex Park", cat: "Park" },
-  { src: rooftop.url, alt: "Rooftop terrace render at Vinex Park", cat: "Park" },
+  { src: prepared.facade, alt: "The Vinex Park façade rising in the centre of Viti", cat: "Project", position: "object-[center_35%]" },
   { src: mall.url, alt: "Aerial render of Qendra Tregtare at Vinex Park", cat: "Shopping centre" },
-  { src: parking, alt: "Car parking area with storage units at Vinex Park", cat: "Comforts" },
-  { src: wasteLift, alt: "A waste lift on every floor", cat: "Comforts" },
-  { src: heatPump, alt: "An individual heat pump for every residence", cat: "Comforts" },
+  { src: prepared.cityPark, alt: "Aerial view of the city park inside Vinex Park", cat: "Park" },
+  { src: prepared.park1, alt: "City park at Vinex Park", cat: "Park" },
+  { src: prepared.courtyard, alt: "Basketball court and playgrounds in the Vinex Park courtyard", cat: "Park" },
+  { src: rooftop.url, alt: "Rooftop terrace render at Vinex Park", cat: "Park" },
 ];
+
+const key = (src: string | Photo) => (isPhoto(src) ? src.src : src);
 
 function GalleryPage() {
   const { t } = useT();
@@ -96,15 +89,24 @@ function GalleryPage() {
             </button>
           ))}
         </div>
-        <ul className="columns-1 sm:columns-2 lg:columns-3 gap-4 [&>li]:mb-4">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
           {list.map((p, i) => (
-            <li key={p.src} className="break-inside-avoid">
-              <button type="button" onClick={() => setOpen(i)} className="group block w-full overflow-hidden bg-secondary text-left">
+            <li key={key(p.src)}>
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={t(p.alt)}
+                className="relative block w-full aspect-[4/3] overflow-hidden bg-secondary"
+              >
                 <SafeImage
                   src={p.src}
-                  alt={t(p.alt)}
-                  className="w-full aspect-[4/3]"
-                  imgClassName="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
+                  alt=""
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  // The first row is on screen at load: fetch it right away.
+                  loading={i < 4 ? "eager" : "lazy"}
+                  fetchPriority={i < 2 ? "high" : undefined}
+                  className="absolute inset-0"
+                  imgClassName={`absolute inset-0 size-full object-cover ${p.position ?? "object-center"}`}
                 />
               </button>
             </li>
@@ -118,7 +120,14 @@ function GalleryPage() {
           <DialogDescription className="sr-only">{t("Use the arrow keys to move between images.")}</DialogDescription>
           {current && (
             <div className="relative">
-              <img src={current.src} alt={t(current.alt)} className="w-full max-h-[80vh] object-contain" />
+              <SafeImage
+                src={current.src}
+                alt={t(current.alt)}
+                loading="eager"
+                sizes="95vw"
+                className="w-full aspect-[4/3]"
+                imgClassName="w-full max-h-[80vh] object-contain"
+              />
               <div className="px-5 py-4 text-cream/85 text-sm">{t(current.alt)}</div>
               {list.length > 1 && (
                 <>

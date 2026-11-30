@@ -29,6 +29,7 @@ const SQ: Record<string, string> = {
   "Built for easier everyday living.": "E ndërtuar për një jetë të përditshme më të lehtë.",
   "Heat pumps, a waste lift on every floor and parking with storage — designed into every block.": "Pompa termike, lift i mbeturinave në çdo kat dhe parkim me depo — të projektuara në çdo bllok.",
   "Heat pump per residence": "Pompë termike për banesë",
+  "Heat pump": "Pompa termike",
   "Floors with waste lift": "Kate me lift mbeturinash",
   "Waste lift & heat pumps": "Lifti i mbeturinave dhe pompa termike",
   "Comfort and cleanliness on every floor.": "Komoditet dhe pastërti në çdo kat.",

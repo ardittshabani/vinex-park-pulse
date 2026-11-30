@@ -3,8 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import park from "@/assets/catalog-photos/city-park.webp";
-import parking from "@/assets/catalog-photos/parking.webp";
+import { photos } from "@/lib/photos.gen";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
@@ -130,20 +129,22 @@ function LocationPage() {
             </div>
           </div>
 
-          <div className="mt-16 grid md:grid-cols-2 gap-8">
-            <Figure
-              src={park}
-              alt={t("Aerial view of the city park inside Vinex Park")}
-              eyebrow={t("The park at Vinex")}
-              aspect="aspect-[4/5]"
-            />
-            <Figure
-              src={parking}
-              alt={t("Underground parking for residents and visitors at Vinex Park")}
-              eyebrow={t("Underground parking")}
-              caption={t("Underground parking for every resident and for visitors to the shopping centre.")}
-              aspect="aspect-[4/5]"
-            />
+          <div className="mt-16 grid md:grid-cols-12 gap-8 items-end">
+            <div className="md:col-span-7">
+              <Figure
+                src={photos.cityPark}
+                alt={t("Aerial view of the city park inside Vinex Park")}
+                eyebrow={t("The park at Vinex")}
+                aspect="aspect-[3/2]"
+                sizes="(min-width: 768px) 58vw, 100vw"
+              />
+            </div>
+            <div className="md:col-span-5 border-t border-foreground/15 pt-5">
+              <div className="font-display text-lg font-semibold text-foreground">{t("Underground parking")}</div>
+              <p className="mt-3 text-[15px] leading-relaxed text-foreground/70">
+                {t("Underground parking for every resident and for visitors to the shopping centre.")}
+              </p>
+            </div>
           </div>
         </div>
       </section>

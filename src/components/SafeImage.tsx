@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { isPhoto, type Photo } from "@/lib/photo";
 
 type Props = {
-  src: string;
+  /** A URL, or a prepared photo (AVIF with WebP fallback at several widths). */
+  src: string | Photo;
   alt: string;
   /** Classes for the placeholder wrapper and layout of the image box. */
   className?: string;
@@ -10,6 +12,10 @@ type Props = {
   loading?: "lazy" | "eager";
   /** Short label shown on the placeholder when the image cannot load. */
   label?: string;
+  /** Rendered width of the image, for choosing a file from a prepared photo. */
+  sizes?: string;
+  /** "high" for the image that is likely the largest on first screen. */
+  fetchPriority?: "high" | "low" | "auto";
 };
 
 /**
@@ -17,15 +23,26 @@ type Props = {
  * Server-rendered images can fail before hydration attaches onError, so the
  * element is also checked once mounted.
  */
-export function SafeImage({ src, alt, className = "", imgClassName = "", loading = "lazy", label }: Props) {
+export function SafeImage({
+  src,
+  alt,
+  className = "",
+  imgClassName = "",
+  loading = "lazy",
+  label,
+  sizes = "100vw",
+  fetchPriority,
+}: Props) {
+  const photo = isPhoto(src) ? src : null;
+  const url = photo ? photo.src : (src as string);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
-  const failed = failedSrc === src;
+  const failed = failedSrc === url;
 
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailedSrc(src);
-  }, [src]);
+    if (img && img.complete && img.naturalWidth === 0) setFailedSrc(url);
+  }, [url]);
 
   if (failed) {
     return (
@@ -39,15 +56,26 @@ export function SafeImage({ src, alt, className = "", imgClassName = "", loading
     );
   }
 
-  return (
+  const img = (
     <img
       ref={imgRef}
-      src={src}
+      src={url}
       alt={alt}
+      width={photo?.width}
+      height={photo?.height}
       loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
-      onError={() => setFailedSrc(src)}
+      onError={() => setFailedSrc(url)}
       className={imgClassName}
     />
+  );
+  if (!photo) return img;
+  return (
+    <picture>
+      <source type="image/avif" srcSet={photo.avif} sizes={sizes} />
+      <source type="image/webp" srcSet={photo.webp} sizes={sizes} />
+      {img}
+    </picture>
   );
 }
