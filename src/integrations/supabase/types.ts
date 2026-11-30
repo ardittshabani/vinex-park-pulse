@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      contract_requests: {
+        Row: {
+          address: string
+          city: string
+          citizenship: string
+          consented_at: string
+          country: string
+          created_at: string
+          date_of_birth: string
+          document_number: string
+          document_type: string
+          email: string
+          full_name: string
+          id: string
+          language: string
+          notes: string
+          parent_name: string
+          personal_number: string
+          phone: string
+          status: string
+          unit: string
+        }
+        Insert: {
+          address: string
+          city: string
+          citizenship: string
+          consented_at?: string
+          country: string
+          created_at?: string
+          date_of_birth: string
+          document_number: string
+          document_type: string
+          email: string
+          full_name: string
+          id: string
+          language?: string
+          notes?: string
+          parent_name?: string
+          personal_number?: string
+          phone: string
+          status?: string
+          unit?: string
+        }
+        Update: {
+          address?: string
+          city?: string
+          citizenship?: string
+          consented_at?: string
+          country?: string
+          created_at?: string
+          date_of_birth?: string
+          document_number?: string
+          document_type?: string
+          email?: string
+          full_name?: string
+          id?: string
+          language?: string
+          notes?: string
+          parent_name?: string
+          personal_number?: string
+          phone?: string
+          status?: string
+          unit?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           business_type: string | null
