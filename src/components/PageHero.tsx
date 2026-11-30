@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { isPhoto, type Photo } from "@/lib/photo";
 
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,8 +65,8 @@ export function PageHero({
   title: string;
   subtitle?: string;
   stats?: { value: string; label: string }[];
-  /** Optional full-bleed background photo */
-  image?: string;
+  /** Optional full-bleed background photo: a URL or a prepared photo (AVIF with WebP fallback). */
+  image?: string | Photo;
   /** Optional responsive sources for `image`, e.g. "small.webp 960w, large.webp 1920w". */
   imageSrcSet?: string;
   /** Optional portrait srcset for phones held upright (art direction), so a wide photo is not cropped and enlarged. */
@@ -101,9 +102,11 @@ export function PageHero({
               {mobileImage && (
                 <source media="(max-width: 767px) and (orientation: portrait)" srcSet={mobileImage} sizes="100vw" />
               )}
+              {isPhoto(image) && <source type="image/avif" srcSet={image.avif} sizes="100vw" />}
+              {isPhoto(image) && <source type="image/webp" srcSet={image.webp} sizes="100vw" />}
               <img
-                src={image}
-                srcSet={imageSrcSet}
+                src={isPhoto(image) ? image.src : image}
+                srcSet={isPhoto(image) ? undefined : imageSrcSet}
                 sizes="100vw"
                 alt=""
                 className={`absolute inset-0 size-full object-cover scale-105 ${animated ? "kenburns" : ""}`}

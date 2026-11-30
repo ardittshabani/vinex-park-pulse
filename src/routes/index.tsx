@@ -4,13 +4,10 @@ import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
-import heroPark from "@/assets/hero-park.webp";
-import heroParkSmall from "@/assets/hero-park-960.webp";
-import heroParkLarge from "@/assets/hero-park-2320.webp";
+import { photos } from "@/lib/photos.gen";
 import tourVideo from "@/assets/vinex-tour-720.mp4";
 import tourPoster from "@/assets/vinex-tour-poster.webp";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
-import park from "@/assets/catalog-photos/city-park.webp";
 import sustainability from "@/assets/catalog/rooftop-terrace.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
@@ -75,8 +72,7 @@ function Index() {
       <PageHero
         eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
-        image={heroPark}
-        imageSrcSet={`${heroParkSmall} 960w, ${heroPark} 1920w, ${heroParkLarge} 2320w`}
+        image={photos.heroPark}
         animated
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
         stats={[
@@ -165,7 +161,7 @@ function Index() {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <Figure
-              src={park}
+              src={photos.cityPark}
               alt={t("The city park at the centre of Vinex Park, Viti")}
               eyebrow={t("Parku i Qytetit")}
               caption={t("A public green heart designed into the masterplan.")}

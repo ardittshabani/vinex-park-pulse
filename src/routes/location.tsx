@@ -3,8 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import park from "@/assets/catalog-photos/city-park.webp";
-import parking from "@/assets/catalog-photos/parking.webp";
+import { photos } from "@/lib/photos.gen";
 import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
@@ -132,13 +131,13 @@ function LocationPage() {
 
           <div className="mt-16 grid md:grid-cols-2 gap-8">
             <Figure
-              src={park}
+              src={photos.cityPark}
               alt={t("Aerial view of the city park inside Vinex Park")}
               eyebrow={t("The park at Vinex")}
               aspect="aspect-[4/5]"
             />
             <Figure
-              src={parking}
+              src={photos.parking}
               alt={t("Underground parking for residents and visitors at Vinex Park")}
               eyebrow={t("Underground parking")}
               caption={t("Underground parking for every resident and for visitors to the shopping centre.")}

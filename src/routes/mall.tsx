@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import mall from "@/assets/mall-aerial.webp";
+import { photos } from "@/lib/photos.gen";
 import { useT } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -39,7 +39,7 @@ function MallPage() {
 
       <section className="container-luxe pt-12 md:pt-16">
         <Figure
-          src={mall}
+          src={photos.mallAerial}
           alt={t("Aerial render of Qendra Tregtare at Vinex Park")}
           eyebrow={t("Qendra Tregtare")}
           caption={t("Retail laid out next to the residential blocks and city park.")}

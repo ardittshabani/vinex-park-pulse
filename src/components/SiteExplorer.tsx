@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, X } from "lucide-react";
-import overhead from "@/assets/catalog-photos/courtyard.webp";
+import { photos } from "@/lib/photos.gen";
 import { useT } from "@/lib/i18n";
 
 type Spot = {
@@ -110,17 +110,33 @@ export function SiteExplorer() {
           className="relative overflow-hidden border border-foreground/10 bg-secondary/40 aspect-[4/3] md:aspect-[990/746]"
         >
           {/* Picture zooms gently toward the chosen spot */}
-          <img
-            src={overhead}
-            alt={t(
-              "Top-down render of Vinex Park: residential blocks around a courtyard with a basketball court, playgrounds and gardens",
-            )}
-            className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
-            style={{
-              transformOrigin: spot ? `${spot.x}% ${spot.y}%` : "50% 50%",
-              transform: spot ? "scale(1.35)" : "scale(1)",
-            }}
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet={photos.courtyard.avif}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+            />
+            <source
+              type="image/webp"
+              srcSet={photos.courtyard.webp}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+            />
+            <img
+              src={photos.courtyard.src}
+              width={photos.courtyard.width}
+              height={photos.courtyard.height}
+              loading="lazy"
+              decoding="async"
+              alt={t(
+                "Top-down render of Vinex Park: residential blocks around a courtyard with a basketball court, playgrounds and gardens",
+              )}
+              className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
+              style={{
+                transformOrigin: spot ? `${spot.x}% ${spot.y}%` : "50% 50%",
+                transform: spot ? "scale(1.35)" : "scale(1)",
+              }}
+            />
+          </picture>
           <div
             aria-hidden
             className={`pointer-events-none absolute inset-0 bg-espresso/25 transition-opacity duration-500 ${spot ? "opacity-100" : "opacity-0"}`}
