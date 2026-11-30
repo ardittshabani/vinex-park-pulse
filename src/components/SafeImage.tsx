@@ -14,6 +14,8 @@ type Props = {
   label?: string;
   /** Rendered width of the image, for choosing a file from a prepared photo. */
   sizes?: string;
+  /** "high" for the image that is likely the largest on first screen. */
+  fetchPriority?: "high" | "low" | "auto";
 };
 
 /**
@@ -29,6 +31,7 @@ export function SafeImage({
   loading = "lazy",
   label,
   sizes = "100vw",
+  fetchPriority,
 }: Props) {
   const photo = isPhoto(src) ? src : null;
   const url = photo ? photo.src : (src as string);
@@ -61,6 +64,7 @@ export function SafeImage({
       width={photo?.width}
       height={photo?.height}
       loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
       onError={() => setFailedSrc(url)}
       className={imgClassName}

@@ -102,6 +102,9 @@ function GalleryPage() {
                   src={p.src}
                   alt=""
                   sizes="(min-width: 1024px) 25vw, 50vw"
+                  // The first row is on screen at load: fetch it right away.
+                  loading={i < 4 ? "eager" : "lazy"}
+                  fetchPriority={i < 2 ? "high" : undefined}
                   className="absolute inset-0"
                   imgClassName={`absolute inset-0 size-full object-cover ${p.position ?? "object-center"}`}
                 />
