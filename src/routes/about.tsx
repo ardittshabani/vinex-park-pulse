@@ -27,7 +27,7 @@ const differentiators = [
   { title: "Waste lift on every floor", text: "A dedicated waste lift on each floor — a small detail that makes daily life noticeably easier." },
   { title: "Integrated city park", text: "The Parku i Qytetit sits at the centre of the development, not at its edge — a public green heart for Viti." },
   { title: "Shopping centre on-site", text: "A shopping centre is built into the complex, so daily needs are minutes from your door." },
-  { title: "Two-block masterplan", text: "Two residential blocks, nine floors each, with ten apartment types ranging from 61 to 137 m²." },
+  { title: "7-block masterplan", text: "7 residential blocks, nine floors each, with ten apartment types ranging from 61 to 137 m²." },
   { title: "Built by Vinex sh.p.k.", text: "Delivered by an experienced Kosovar construction group with a long-standing focus on quality and durability." },
 ];
 
@@ -40,7 +40,7 @@ function AboutPage() {
         title={t("Where innovation meets nature.")}
         subtitle={t("A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.")}
         stats={[
-          { value: "2", label: t("Residential blocks") },
+          { value: "7", label: t("Residential blocks") },
           { value: "9", label: t("Residential floors") },
           { value: "10", label: t("Unit types") },
         ]}

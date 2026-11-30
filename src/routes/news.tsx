@@ -27,7 +27,7 @@ const articles: { date: string; category: Category; title: string; excerpt: stri
     date: "2026",
     category: "Catalog",
     title: "Vinex Park Catalog 2026 published",
-    excerpt: "The 2026 catalog presents ten apartment types across two residential blocks, with the city park and shopping centre at the heart of the development.",
+    excerpt: "The 2026 catalog presents ten apartment types across 7 residential blocks, with the city park and shopping centre at the heart of the development.",
   },
 ];
 

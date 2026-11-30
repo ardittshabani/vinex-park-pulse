@@ -12,9 +12,9 @@ export const Route = createFileRoute("/residences")({
   head: () => ({
     meta: [
       { title: "Residences — Vinex Park" },
-      { name: "description", content: "Ten apartment types across two residential blocks at Vinex Park, Viti — from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
+      { name: "description", content: "Ten apartment types across 7 residential blocks at Vinex Park, Viti — from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
       { property: "og:title", content: "Residences at Vinex Park" },
-      { property: "og:description", content: "Explore ten apartment types across two residential blocks at Vinex Park in Viti." },
+      { property: "og:description", content: "Explore ten apartment types across 7 residential blocks at Vinex Park in Viti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,7 +28,7 @@ const amenities: { label: string; value: string }[] = [
   { label: "Waste lift",            value: "Every floor" },
   { label: "City park",             value: "Integrated on-site" },
   { label: "Shopping centre",       value: "Within the complex" },
-  { label: "Residential blocks",    value: "2" },
+  { label: "Residential blocks",    value: "7" },
   { label: "Residential floors",    value: "9" },
 ];
 
@@ -40,10 +40,10 @@ function ResidencesPage() {
       <PageHero
         eyebrow={t("Residences")}
         title={t("A quieter life, in the heart of Viti.")}
-        subtitle={t("Ten apartment types across two residential blocks — each plan available on every floor from 1 to 9.")}
+        subtitle={t("Ten apartment types across 7 residential blocks — each plan available on every floor from 1 to 9.")}
         stats={[
           { value: "10", label: t("Unit types") },
-          { value: "2", label: t("Blocks") },
+          { value: "7", label: t("Blocks") },
           { value: "9", label: t("Residential floors") },
           { value: "61–137", label: t("Apartment size (m²)") },
         ]}
@@ -58,7 +58,7 @@ function ResidencesPage() {
         </>}
         rows={[
           { label: t("Residential floors"), value: "1 – 9" },
-          { label: t("Residential blocks"), value: "2" },
+          { label: t("Residential blocks"), value: "7" },
           { label: t("1-bedroom from"), value: "61.51", unit: "m²" },
           { label: t("2-bedroom range"), value: "86.68 – 103.69", unit: "m²" },
           { label: t("3-bedroom range"), value: "120.18 – 137.10", unit: "m²" },
