@@ -47,20 +47,20 @@ function InfraPage() {
           { label: t("Waste system"), value: t("Waste lift on every floor") },
         ]}
       />
-      <section className="container-luxe pb-16 md:pb-24 grid grid-cols-2 gap-3 sm:gap-6 max-w-4xl">
+      <section className="container-luxe pb-16 md:pb-24 grid grid-cols-2 gap-3 sm:gap-6 max-w-2xl">
         <Figure
           src={photos.heatPump}
           alt={t("An individual heat pump for every residence")}
           eyebrow={t("Heat pump")}
           aspect="aspect-square"
-          sizes="(min-width: 1024px) 440px, 50vw"
+          sizes="(min-width: 768px) 330px, 50vw"
         />
         <Figure
           src={photos.wasteLift}
           alt={t("A waste lift on every floor")}
           eyebrow={t("Waste lift")}
           aspect="aspect-square"
-          sizes="(min-width: 1024px) 440px, 50vw"
+          sizes="(min-width: 768px) 330px, 50vw"
         />
       </section>
       <section className="border-y border-foreground/10 bg-secondary/50">
