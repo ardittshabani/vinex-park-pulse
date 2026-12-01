@@ -12,8 +12,9 @@ import { useT } from "@/lib/i18n";
  * One orchestrated moment when it scrolls into view: the linework draws itself floor by floor,
  * a parcel drops down the waste-lift shaft lighting each floor's hatch, then the heat pumps on the
  * roof start and a warm pulse runs down the riser, lighting each floor from 10 down to 1. Then it
- * is still. The toggles highlight one system and dim the rest; the waste-lift and heat-pump
- * toggles also replay their sequence.
+ * is still, apart from a car that drives down the ramp and parks underground. The toggles
+ * highlight one system and dim the rest; the waste-lift, heat-pump and parking toggles also
+ * replay their sequence.
  * Without JavaScript or with reduced motion, the finished drawing shows straight away.
  */
 
@@ -35,8 +36,17 @@ const RISER = { x: 140, top: PENT_TOP + 4, bottom: floorTop(1) + 18 };
 const FLOW_MS = 2.2; // seconds for the warm pulse to run from the roof to floor 1
 const heatMarker = (n: number) =>
   n === 10 ? { cx: 172, cy: PENT_TOP + 20 } : { cx: X0 + 26, cy: floorTop(n) + 18 };
+// Parking: a ramp from street level beside the block down to the shared parking floor, and bays.
+const PARK_TOP = GROUND + 8;
+const PARK_FLOOR = GROUND + 60;
+const RAMP = { x1: 10, y1: GROUND, x2: 100, y2: PARK_FLOOR };
+const RAMP_DEG = (Math.atan2(RAMP.y2 - RAMP.y1, RAMP.x2 - RAMP.x1) * 180) / Math.PI;
+const BAYS = [120, 160, 200, 240, 280, 320, 360, 400, 440, 480, 520];
+const PARKED_X = 300; // the car stops between the bays at 280 and 320
+const DRIVE_S = 3.4;
 /** Seconds after the pulse leaves the roof until it reaches floor n's branch. */
-const pulseAt = (n: number) => ((heatMarker(n).cy - RISER.top) / (RISER.bottom - RISER.top)) * FLOW_MS;
+const pulseAt = (n: number) =>
+  ((heatMarker(n).cy - RISER.top) / (RISER.bottom - RISER.top)) * FLOW_MS;
 
 const CSS = `
 .bs-svg { --ink: var(--espresso); --hot: var(--gold); --fill: var(--gold-soft); }
@@ -47,6 +57,9 @@ const CSS = `
 .bs-pump { fill: var(--background); stroke: var(--ink); stroke-width: 1; }
 .bs-parcel, .bs-flow { fill: var(--hot); opacity: 0; }
 .bs-fan { transform-box: fill-box; transform-origin: center; }
+.bs-car { transform-box: view-box; transform-origin: 0 0; transform: translate(${PARKED_X}px, ${PARK_FLOOR}px); }
+.bs-car-line { fill: var(--background); stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.bs-svg[data-focus="parking"] .bs-car-line { stroke: var(--hot); }
 .bs-cont { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .bs-label { fill: currentColor; font-size: 13px; }
 .bs-group { transition: opacity .35s ease; }
@@ -64,7 +77,7 @@ const CSS = `
 .bs-svg[data-focus="heat"] .bs-pump { fill: var(--hot); stroke: var(--hot); }
 @media (prefers-reduced-motion: no-preference) {
   .bs-armed .bs-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .bs-armed .bs-fill, .bs-armed .bs-label, .bs-armed .bs-hatch, .bs-armed .bs-pump { opacity: 0; }
+  .bs-armed .bs-fill, .bs-armed .bs-label, .bs-armed .bs-hatch, .bs-armed .bs-pump, .bs-armed .bs-car { opacity: 0; }
   .bs-run .bs-line { animation: bs-draw 0.9s cubic-bezier(.6,0,.3,1) var(--d, 0s) both; }
   .bs-run .bs-fill { animation: bs-fade 0.8s ease var(--d, 0s) both; }
   .bs-run .bs-label, .bs-run .bs-hatch, .bs-run .bs-pump { animation: bs-in 0.6s ease var(--d, 0s) both; }
@@ -73,12 +86,24 @@ const CSS = `
   .bs-run .bs-pump { animation: bs-in 0.6s ease var(--d, 0s) both, bs-glow 0.9s ease var(--p, 0s) backwards; }
   .bs-run .bs-fan { animation: bs-spin 0.55s linear 5s 5; }
   .bs-run .bs-flow { animation: bs-flow ${FLOW_MS}s cubic-bezier(.4,0,.6,1) 5.3s both; }
+  .bs-run .bs-car { animation: bs-drive ${DRIVE_S}s linear 7.8s both; }
   /* Replays when a toggle is chosen (restarted by re-setting data-play). */
-  .bs-svg[data-play="lift"] .bs-parcel { animation: bs-drop 2.6s cubic-bezier(.45,0,.55,1) .2s both; }
-  .bs-svg[data-play="lift"] .bs-hatch { animation: bs-in .01s both, bs-flash 0.7s ease calc(var(--hr, 0s) + .2s) backwards; }
-  .bs-svg[data-play="heat"] .bs-fan { animation: bs-spin 0.55s linear 0s 5; }
-  .bs-svg[data-play="heat"] .bs-flow { animation: bs-flow ${FLOW_MS}s cubic-bezier(.4,0,.6,1) .3s both; }
-  .bs-svg[data-play="heat"] .bs-pump { animation: bs-in .01s both, bs-glow 0.9s ease calc(var(--pr, 0s) + .3s) backwards; }
+  .bs-svg[data-play="lift"] .bs-parcel { animation: bs-drop-r 2.6s cubic-bezier(.45,0,.55,1) .2s both; }
+  .bs-svg[data-play="lift"] .bs-hatch { animation: bs-in .01s both, bs-flash-r 0.7s ease calc(var(--hr, 0s) + .2s) backwards; }
+  .bs-svg[data-play="heat"] .bs-fan { animation: bs-spin-r 0.55s linear 0s 5; }
+  .bs-svg[data-play="heat"] .bs-flow { animation: bs-flow-r ${FLOW_MS}s cubic-bezier(.4,0,.6,1) .3s both; }
+  .bs-svg[data-play="heat"] .bs-pump { animation: bs-in .01s both, bs-glow-r 0.9s ease calc(var(--pr, 0s) + .3s) backwards; }
+  .bs-svg[data-play="parking"] .bs-car { animation: bs-drive-r ${DRIVE_S}s linear .2s both; }
+}
+/* Along the street, tilt onto the ramp, down to the parking floor, level out, roll to a stop. */
+@keyframes bs-drive {
+  0% { opacity: 0; transform: translate(-30px, ${GROUND}px) rotate(0deg); }
+  8% { opacity: 1; }
+  20% { transform: translate(${RAMP.x1 - 4}px, ${GROUND}px) rotate(0deg); }
+  25% { transform: translate(${RAMP.x1 + 8}px, ${GROUND + 5}px) rotate(${RAMP_DEG}deg); }
+  47% { transform: translate(${RAMP.x2 - 10}px, ${PARK_FLOOR - 6}px) rotate(${RAMP_DEG}deg); }
+  53% { transform: translate(${RAMP.x2 + 8}px, ${PARK_FLOOR}px) rotate(0deg); animation-timing-function: cubic-bezier(.2,.6,.3,1); }
+  100% { opacity: 1; transform: translate(${PARKED_X}px, ${PARK_FLOOR}px) rotate(0deg); }
 }
 @keyframes bs-spin { to { transform: rotate(360deg); } }
 @keyframes bs-flow {
@@ -101,6 +126,15 @@ const CSS = `
 @keyframes bs-flash { 0% { fill: var(--background); } 35% { fill: var(--hot); } 100% { fill: var(--background); } }
 @keyframes bs-glow { 0% { fill: var(--background); } 40% { fill: var(--hot); } 100% { fill: var(--background); } }
 `;
+
+/** Copies of the sequence keyframes under new names, used by the toggle replays: an animation
+ *  whose name does not change is not restarted by the browser. */
+const REPLAY_CSS = CSS.match(
+  // a one-line block ({ ... } on one line) or a multi-line block ending with "\n}"
+  /@keyframes bs-(?:drop|flash|spin|flow|glow|drive) \{(?:[^\n]*\}(?=\n)|\n[\s\S]*?\n\})/g,
+)!
+  .map((k) => k.replace(/@keyframes (bs-[a-z]+)/, "@keyframes $1-r"))
+  .join("\n");
 
 export function BuildingSection() {
   const { t } = useT();
@@ -166,14 +200,14 @@ export function BuildingSection() {
     const next = on ? null : id;
     setFocus(next);
     setPlay(null);
-    if (next === "lift" || next === "heat") {
+    if (next === "lift" || next === "heat" || next === "parking") {
       requestAnimationFrame(() => requestAnimationFrame(() => setPlay(next)));
     }
   };
 
   return (
     <section className="container-luxe section-y">
-      <style>{CSS}</style>
+      <style>{CSS + REPLAY_CSS}</style>
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="lg:col-span-5">
           <h2 className="text-4xl md:text-5xl text-balance">{t("Inside a Vinex Park block.")}</h2>
@@ -231,7 +265,7 @@ export function BuildingSection() {
               <line
                 className="bs-line bs-thin"
                 pathLength={1}
-                x1={20}
+                x1={0}
                 y1={GROUND}
                 x2={540}
                 y2={GROUND}
@@ -447,28 +481,49 @@ export function BuildingSection() {
             {/* Underground parking: one shared level under the whole complex, so it runs past
                 both ends of the section and continues (dashed) beyond the drawing. */}
             <g className="bs-group bs-park">
-              {[GROUND + 8, GROUND + 60].map((y) => (
+              {/* Slab over the parking (stops where the ramp comes in) and the parking floor */}
+              <line
+                className="bs-line"
+                pathLength={1}
+                x1={RAMP.x1 + 50}
+                y1={PARK_TOP}
+                x2={540}
+                y2={PARK_TOP}
+                style={{ ["--d" as string]: "0.45s" }}
+              />
+              <line
+                className="bs-line"
+                pathLength={1}
+                x1={RAMP.x2}
+                y1={PARK_FLOOR}
+                x2={540}
+                y2={PARK_FLOOR}
+                style={{ ["--d" as string]: "0.45s" }}
+              />
+              {/* Ramp from the street down to the parking floor */}
+              <line
+                className="bs-line"
+                pathLength={1}
+                x1={RAMP.x1}
+                y1={RAMP.y1}
+                x2={RAMP.x2}
+                y2={RAMP.y2}
+                style={{ ["--d" as string]: "0.6s" }}
+              />
+              {BAYS.map((x, i) => (
                 <line
-                  key={y}
-                  className="bs-line"
+                  key={x}
+                  className="bs-line bs-thin"
                   pathLength={1}
-                  x1={60}
-                  y1={y}
-                  x2={540}
-                  y2={y}
-                  style={{ ["--d" as string]: "0.45s" }}
+                  x1={x}
+                  y1={PARK_FLOOR}
+                  x2={x}
+                  y2={PARK_FLOOR - 9}
+                  style={{ ["--d" as string]: `${0.7 + i * 0.04}s` }}
                 />
               ))}
-              {[GROUND + 8, GROUND + 60].flatMap((y) => [
-                <line
-                  key={`l${y}`}
-                  className="bs-cont bs-label"
-                  x1={14}
-                  y1={y}
-                  x2={60}
-                  y2={y}
-                  style={{ ["--d" as string]: "1s" }}
-                />,
+              {/* The level continues beyond the drawing on the right; the ramp closes it on the left. */}
+              {[PARK_TOP, PARK_FLOOR].map((y) => (
                 <line
                   key={`r${y}`}
                   className="bs-cont bs-label"
@@ -477,16 +532,26 @@ export function BuildingSection() {
                   x2={586}
                   y2={y}
                   style={{ ["--d" as string]: "1s" }}
-                />,
-              ])}
+                />
+              ))}
               <text
                 className="bs-label"
-                x={X0 + 16}
-                y={GROUND + 39}
+                x={X1 - 6}
+                y={GROUND + 30}
+                textAnchor="end"
                 style={{ ["--d" as string]: "0.9s" }}
               >
                 {t("Underground parking, shared across the complex")}
               </text>
+              {/* A car: side view, origin at the middle of its wheels' contact line */}
+              <g className="bs-car" aria-hidden="true">
+                <path
+                  className="bs-car-line"
+                  d="M-17 -4 L-17 -9 L-9 -10 L-5 -15 L7 -15 L11 -10 L17 -9 L17 -4 Z"
+                />
+                <circle className="bs-car-line" cx={-9} cy={-3} r={3} />
+                <circle className="bs-car-line" cx={9} cy={-3} r={3} />
+              </g>
             </g>
           </svg>
           <figcaption className="mt-3 text-xs text-foreground/75">
