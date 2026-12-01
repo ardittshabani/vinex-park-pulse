@@ -1,5 +1,6 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { MAX_HISTORY, MAX_USER_CHARS, type ChatStreamEvent } from "@/lib/assistant/chat-schema";
+import { MAX_HISTORY, MAX_USER_CHARS } from "@/lib/assistant/chat-limits";
+import type { ChatStreamEvent } from "@/lib/assistant/chat-schema";
 import { useT } from "@/lib/i18n";
 
 export type ChatError = "rate_limited" | "busy" | "unavailable";

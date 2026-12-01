@@ -1,8 +1,9 @@
 import { z } from "zod";
 
+import { MAX_HISTORY, MAX_USER_CHARS } from "./chat-limits";
+
 /** Shared by the chat UI and the /api/assistant route (client-safe: no server imports). */
-export const MAX_HISTORY = 12;
-export const MAX_USER_CHARS = 800;
+export { MAX_HISTORY, MAX_USER_CHARS };
 
 export const chatMessageSchema = z.object({
   role: z.enum(["user", "assistant"]),

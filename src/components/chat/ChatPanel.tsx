@@ -6,7 +6,7 @@ import { getPenthouse } from "@/lib/penthouses";
 import { getPlan } from "@/lib/floorplans";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { useT } from "@/lib/i18n";
-import { MAX_USER_CHARS } from "@/lib/assistant/chat-schema";
+import { MAX_USER_CHARS } from "@/lib/assistant/chat-limits";
 import type { AssistantChat, ChatError } from "./useAssistantChat";
 import { ChatLeadForm } from "./ChatLeadForm";
 
