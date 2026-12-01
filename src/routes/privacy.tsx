@@ -66,7 +66,7 @@ const COPY: Record<"en" | "sq", Copy> = {
       {
         h: "Third-party services",
         p: [
-          "Some content is loaded from other providers, who may receive your IP address when it loads: Google Maps on the Location page and Google Fonts for the website’s typefaces. If you tap the WhatsApp button, your chat continues on WhatsApp under its own terms.",
+          "Google Maps on the Location page is loaded from Google, which may receive your IP address when it loads. The website’s typefaces are served from our own site. If you tap the WhatsApp button, your chat continues on WhatsApp under its own terms.",
         ],
       },
       {
@@ -119,7 +119,7 @@ const COPY: Record<"en" | "sq", Copy> = {
       {
         h: "Shërbime të palëve të treta",
         p: [
-          "Disa përmbajtje ngarkohen nga ofrues të tjerë, të cilët mund të marrin adresën tuaj IP kur ngarkohen: Google Maps në faqen e Vendndodhjes dhe Google Fonts për shkronjat e faqes. Nëse shtypni butonin e WhatsApp-it, biseda vazhdon në WhatsApp sipas kushteve të tij.",
+          "Google Maps në faqen e Vendndodhjes ngarkohet nga Google, i cili mund të marrë adresën tuaj IP kur ngarkohet. Shkronjat e faqes shërbehen nga faqja jonë. Nëse shtypni butonin e WhatsApp-it, biseda vazhdon në WhatsApp sipas kushteve të tij.",
         ],
       },
       {
@@ -140,7 +140,7 @@ function PrivacyPage() {
       <PageHero eyebrow={c.eyebrow} title={c.title} />
       <section className="container-luxe pb-24">
         <div className="max-w-3xl space-y-10">
-          <p className="text-sm text-foreground/55">{c.updated}</p>
+          <p className="text-sm text-foreground/70">{c.updated}</p>
           {c.sections.map((s) => (
             <div key={s.h}>
               <h2 className="font-display text-2xl">{s.h}</h2>

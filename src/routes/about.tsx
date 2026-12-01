@@ -125,7 +125,7 @@ function AboutPage() {
             <h2 className="mt-4 text-4xl md:text-5xl text-balance">
               {t("Where each block stands.")}
             </h2>
-            <p className="mt-6 text-sm text-foreground/60">{t("Status as of November 2026")}</p>
+            <p className="mt-6 text-sm text-foreground/75">{t("Status as of November 2026")}</p>
           </div>
           <dl className="lg:col-span-7 border-t border-foreground/20">
             {progress.map((r) => (
@@ -162,7 +162,7 @@ function AboutPage() {
                     key={d.title}
                     className="grid grid-cols-[auto_1fr] gap-6 py-6 border-b border-foreground/10"
                   >
-                    <span className="mono-stat text-foreground/40 text-sm pt-1">
+                    <span className="mono-stat text-foreground/70 text-sm pt-1">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>

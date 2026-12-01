@@ -287,7 +287,7 @@ export function ChatPanel({
             </button>
           )}
         </div>
-        <p className="mt-2 text-[11px] text-foreground/60">{t("Answers come from the project's published information.")}</p>
+        <p className="mt-2 text-[11px] text-foreground/75">{t("Answers come from the project's published information.")}</p>
         {messages.length > 0 && (
           <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-foreground/70">
             {lastQuestion ? (

@@ -387,7 +387,7 @@ export function BuildingSection() {
               </text>
             </g>
           </svg>
-          <figcaption className="mt-3 text-xs text-foreground/60">
+          <figcaption className="mt-3 text-xs text-foreground/75">
             {t("Diagram, not to scale.")}
           </figcaption>
         </figure>

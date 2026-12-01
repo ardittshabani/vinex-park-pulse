@@ -130,7 +130,7 @@ export function UnitExplorer() {
             <div className="eyebrow">{t("Unit explorer")}</div>
             <h2 className="mt-4 text-4xl md:text-5xl">{t("Find the right home.")}</h2>
           </div>
-          <div className="text-xs text-foreground/55 mono-stat" aria-live="polite">
+          <div className="text-xs text-foreground/75 mono-stat" aria-live="polite">
             {list.length} {t("units shown")}
           </div>
         </div>
@@ -150,7 +150,7 @@ export function UnitExplorer() {
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/60">
+          <label className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-foreground/75">
             {t("Sort by")}
             <select
               value={sort}
@@ -180,7 +180,7 @@ export function UnitExplorer() {
                   )}
                 </ItemLink>
                 <div className="p-5">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/55">{categoryLabel(u)}</div>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/75">{categoryLabel(u)}</div>
                   <div className="mt-1 flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-2xl">{u.name}</h3>
                     <span className="mono-stat text-sm">{u.area} m²</span>
@@ -219,7 +219,7 @@ export function UnitExplorer() {
           <div ref={panelRef} className="mt-12 border border-foreground/15 bg-background p-5 md:p-8 scroll-mt-24" aria-live="polite">
             <div className="flex items-center justify-between gap-4">
               <div className="eyebrow">{t("Compare units")}</div>
-              <button type="button" onClick={() => setPicked([])} className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-foreground/60 hover:text-foreground">
+              <button type="button" onClick={() => setPicked([])} className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.18em] text-foreground/75 hover:text-foreground">
                 <X className="size-3" /> {t("Clear")}
               </button>
             </div>

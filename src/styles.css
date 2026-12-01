@@ -4,6 +4,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Fonts are served from this site (public/fonts, SIL Open Font License), not Google Fonts:
+   no third-party request, and the first screen is not held up by an external stylesheet.
+   One variable file per family, Latin set (covers Albanian ë and ç). */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-var.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Epilogue";
+  src: url("/fonts/epilogue-latin-var.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist-latin-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --font-display: "Fraunces", Georgia, serif;
   --font-sans-display: "Urbanist", system-ui, sans-serif;
