@@ -151,7 +151,7 @@ function Index() {
             </div>
             <div className="lg:col-span-8">
               <div className="border-t border-foreground/20">
-                <div className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3 text-[10px] uppercase tracking-[0.18em] text-foreground/55 border-b border-foreground/15">
+                <div className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3 text-[11px] uppercase tracking-[0.16em] text-foreground/75 border-b border-foreground/15">
                   <span>{t("Block")}</span>
                   <span>{t("Type")}</span>
                   <span>{t("Rooms")}</span>
