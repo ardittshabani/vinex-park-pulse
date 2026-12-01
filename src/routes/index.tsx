@@ -68,16 +68,10 @@ function Index() {
   return (
     <>
       <CinematicHero
-        eyebrow={t("Vinex Park · Viti, Kosovo")}
         title={t("Where innovation meets nature.")}
-        photo={photos.heroPark}
         subtitle={t("A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.")}
-        stats={[
-          { value: "7", label: t("Residential blocks") },
-          { value: "9", label: t("Residential floors") },
-          { value: "10", label: t("Unit types") },
-          { value: "61–137", label: t("Apartment size (m²)") },
-        ]}
+        location={t("Viti, Kosovo")}
+        photo={photos.facade}
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <Link to="/residences" className="btn-solid sm:w-auto">
