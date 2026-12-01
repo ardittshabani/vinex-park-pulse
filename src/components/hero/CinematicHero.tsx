@@ -107,7 +107,11 @@ function backgroundRgb(el: HTMLElement): [number, number, number] {
 /** True when WebGL2 runs on a real GPU. Software renderers would stall the page. */
 function hasGpu() {
   try {
-    const gl = document.createElement("canvas").getContext("webgl2");
+    // failIfMajorPerformanceCaveat: the browser refuses a context it knows would be slow
+    // (software rendering, blocklisted drivers).
+    const gl = document
+      .createElement("canvas")
+      .getContext("webgl2", { failIfMajorPerformanceCaveat: true });
     if (!gl) return false;
     const info = gl.getExtension("WEBGL_debug_renderer_info");
     const renderer = String(

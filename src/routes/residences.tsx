@@ -6,6 +6,7 @@ import { Figure } from "@/components/Figure";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { UnitExplorer } from "@/components/UnitExplorer";
+import { BlockSelector } from "@/components/BlockSelector";
 import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/residences")({
@@ -67,6 +68,7 @@ function ResidencesPage() {
         ]}
       />
 
+      <BlockSelector />
       <UnitExplorer />
 
 

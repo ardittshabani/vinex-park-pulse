@@ -36,7 +36,8 @@ export type HeroSceneProps = {
 
 // Mapping camera: the render's own vertical field of view.
 const MAP_TAN_Y = Math.tan((46 * Math.PI) / 180 / 2);
-const INTRO = 6.5; // seconds
+// Automatic camera motion stays under 5 s (WCAG 2.2.2 asks for a pause control beyond that).
+const INTRO = 4.8; // seconds
 const ROLL_FROM = -0.012; // a hint of tilt at the start that levels out
 
 const VERT = /* glsl */ `#version 300 es
@@ -235,6 +236,7 @@ function run(container: HTMLElement, o: HeroSceneProps): () => void {
     depth: true,
     powerPreference: "high-performance",
     preserveDrawingBuffer: false,
+    failIfMajorPerformanceCaveat: true,
   });
   if (!context) {
     canvas.remove();
