@@ -17,6 +17,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { SITE_URL } from "@/lib/site";
 import { ChatProvider } from "@/components/chat/useAssistantChat";
 
 function NotFoundComponent() {
@@ -69,8 +70,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vinex Park — Where innovation meets nature" },
       { name: "twitter:description", content: "Modern residences, city park and shopping centre in Viti, Kosovo." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cde34a4f-bd89-4bd3-863c-210187af7fd6/id-preview-761b3aed--6652d60b-f878-47ed-82c5-39386c88781f.lovable.app-1779973497051.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cde34a4f-bd89-4bd3-863c-210187af7fd6/id-preview-761b3aed--6652d60b-f878-47ed-82c5-39386c88781f.lovable.app-1779973497051.png" },
+      // Share card (public/og-image.jpg, 1200x630): the park render with the logo and headline.
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Vinex Park, Viti: the city park render with the Vinex Park logo" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
