@@ -78,9 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
 
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Urbanist:wght@300;400;500;600;700&family=Epilogue:wght@300;400;500;600&display=swap" },
+      // Fonts are self-hosted (see styles.css) and deliberately not preloaded: a preload would
+      // compete with the home hero image, the page's largest element; text swaps in when ready.
     ],
   }),
   shellComponent: RootShell,
