@@ -38,6 +38,7 @@ const SQ: Record<string, string> = {
   "Section through Block 1": "Prerje e Bllokut 1",
   "Ground floor": "Përdhesa",
   "Diagram, not to scale.": "Skemë, jo në shkallë.",
+  "Underground parking, shared across the complex": "Parkim nëntokësor, i përbashkët për gjithë kompleksin",
   "Floors with waste lift": "Kate me lift mbeturinash",
   "Waste lift & heat pumps": "Lifti i mbeturinave dhe pompa termike",
   "Comfort and cleanliness on every floor.": "Komoditet dhe pastërti në çdo kat.",
