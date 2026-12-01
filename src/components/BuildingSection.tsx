@@ -5,8 +5,8 @@ import { useT } from "@/lib/i18n";
  * An architectural section through Block 1, drawn in SVG.
  *
  * Shows only stated facts: nine residential floors, penthouses (with pools) on floor 10 of
- * Block 1, a waste lift on every floor, an individual heat pump per residence and underground
- * parking. No flat counts, layouts or dimensions: it is captioned as a diagram, not to scale.
+ * Block 1, a waste lift on every floor, an individual heat pump per residence and the
+ * underground parking level shared across the whole complex. No flat counts, layouts or dimensions: it is captioned as a diagram, not to scale.
  *
  * One orchestrated moment when it scrolls into view: the linework draws itself floor by floor,
  * a parcel drops down the waste-lift shaft lighting each floor's hatch, and the heat pumps light
@@ -17,7 +17,7 @@ import { useT } from "@/lib/i18n";
 type Focus = "lift" | "heat" | "penthouse" | "parking";
 
 const FLOORS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-// Geometry (viewBox 0 0 560 640): ground line at y 560, ground floor 520–560, floors 36 high.
+// Geometry (viewBox 0 0 600 640): ground line at y 560, ground floor 520–560, floors 36 high.
 const X0 = 90;
 const X1 = 470;
 const GROUND = 560;
@@ -34,6 +34,7 @@ const CSS = `
 .bs-hatch { fill: var(--background); stroke: var(--ink); stroke-width: 1; }
 .bs-pump { fill: var(--background); stroke: var(--ink); stroke-width: 1; }
 .bs-parcel { fill: var(--hot); opacity: 0; }
+.bs-cont { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .bs-label { fill: currentColor; font-size: 13px; }
 .bs-group { transition: opacity .35s ease; }
 .bs-svg[data-focus] .bs-group { opacity: 0.18; }
@@ -44,6 +45,7 @@ const CSS = `
 .bs-svg[data-focus="lift"] .bs-lift .bs-line,
 .bs-svg[data-focus="penthouse"] .bs-pent .bs-line,
 .bs-svg[data-focus="parking"] .bs-park .bs-line { stroke: var(--hot); stroke-width: 2; }
+.bs-svg[data-focus="parking"] .bs-park .bs-cont { stroke: var(--hot); }
 .bs-svg[data-focus="lift"] .bs-hatch,
 .bs-svg[data-focus="heat"] .bs-pump { fill: var(--hot); stroke: var(--hot); }
 @media (prefers-reduced-motion: no-preference) {
@@ -340,24 +342,48 @@ export function BuildingSection() {
               })}
             </g>
 
-            {/* Underground parking */}
+            {/* Underground parking: one shared level under the whole complex, so it runs past
+                both ends of the section and continues (dashed) beyond the drawing. */}
             <g className="bs-group bs-park">
-              <rect
-                className="bs-line"
-                pathLength={1}
-                x={X0}
-                y={GROUND + 8}
-                width={X1 - X0}
-                height={52}
-                style={{ ["--d" as string]: "0.45s" }}
-              />
+              {[GROUND + 8, GROUND + 60].map((y) => (
+                <line
+                  key={y}
+                  className="bs-line"
+                  pathLength={1}
+                  x1={60}
+                  y1={y}
+                  x2={540}
+                  y2={y}
+                  style={{ ["--d" as string]: "0.45s" }}
+                />
+              ))}
+              {[GROUND + 8, GROUND + 60].flatMap((y) => [
+                <line
+                  key={`l${y}`}
+                  className="bs-cont bs-label"
+                  x1={14}
+                  y1={y}
+                  x2={60}
+                  y2={y}
+                  style={{ ["--d" as string]: "1s" }}
+                />,
+                <line
+                  key={`r${y}`}
+                  className="bs-cont bs-label"
+                  x1={540}
+                  y1={y}
+                  x2={586}
+                  y2={y}
+                  style={{ ["--d" as string]: "1s" }}
+                />,
+              ])}
               <text
                 className="bs-label"
                 x={X0 + 16}
                 y={GROUND + 39}
                 style={{ ["--d" as string]: "0.9s" }}
               >
-                {t("Underground parking")}
+                {t("Underground parking, shared across the complex")}
               </text>
             </g>
           </svg>
