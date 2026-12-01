@@ -1,5 +1,5 @@
 /**
- * A Vinex Park render, rebuilt in 3D (camera projection) with React Three Fiber.
+ * A Vinex Park render, rebuilt in 3D (camera projection) in plain WebGL2.
  *
  * One object: a grid pushed back along each camera ray by a depth map estimated from the
  * render itself (scripts/make-depth-map.py). Seen from its resting position the image is the
@@ -7,27 +7,15 @@
  * parallax. No geometry is invented. Per-photo depth range and shot: ./presets.ts.
  *
  * The render already carries its own sunlight, shadows and reflections, so the shader grades
- * that light instead of relighting it: depth of field, distance haze, a warm glint that
- * travels across the glass during the opening, vignette and fine grain.
+ * that light instead of relighting it: depth of field, distance haze, a warm glint that travels
+ * across the scene during the opening, vignette and fine grain.
  *
- * Rendering is on demand: frames are drawn only during the opening and while the pointer
- * moves the camera, never off screen or in a hidden tab.
+ * Plain WebGL (one program, one draw call) keeps this lazily loaded chunk to a few kilobytes,
+ * instead of the ~250 KB that React Three Fiber and three.js add for the same picture.
+ * Frames are drawn on demand: during the opening and while the pointer moves the camera,
+ * never once settled, off screen or in a hidden tab.
  */
-import { Suspense, useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import {
-  Color,
-  LinearFilter,
-  LinearMipmapLinearFilter,
-  NoColorSpace,
-  PerspectiveCamera,
-  PlaneGeometry,
-  ShaderMaterial,
-  SRGBColorSpace,
-  TextureLoader,
-  Vector2,
-  Vector3,
-} from "three";
+import { useEffect, useRef } from "react";
 import { frame, isStage, STAGE } from "./framing";
 import type { ScenePreset } from "./presets";
 
@@ -40,7 +28,7 @@ export type HeroSceneProps = {
   playIntro: boolean;
   /** Smaller screens: lower resolution, coarser mesh, no depth of field. */
   lite: boolean;
-  /** Hero background (forest green) as 0..1 RGB: the image's edges fade into it. */
+  /** Hero background (forest green) as 0..1 RGB: a portrait image's edges fade into it. */
   background: [number, number, number];
   onReady: () => void;
   onFail: () => void;
@@ -49,24 +37,29 @@ export type HeroSceneProps = {
 // Mapping camera: the render's own vertical field of view.
 const MAP_TAN_Y = Math.tan((46 * Math.PI) / 180 / 2);
 const INTRO = 6.5; // seconds
+const ROLL_FROM = -0.012; // a hint of tilt at the start that levels out
 
-const VERT = /* glsl */ `
+const VERT = /* glsl */ `#version 300 es
+precision highp float;
+in vec2 aUv;
 uniform sampler2D uDepth;
+uniform mat4 uViewProj;
 uniform vec2 uTan;
 uniform vec2 uRange;
 uniform vec2 uShift;    // image centre offset from the camera axis, in image half-tangents
-varying vec2 vUv;
-varying float vDist;
+out vec2 vUv;
+out float vDist;
 void main() {
-  vUv = uv;
-  float d = texture2D(uDepth, uv).r;                 // 1 near .. 0 far (inverse depth)
+  vUv = aUv;
+  float d = texture(uDepth, aUv).r;                  // 1 near .. 0 far (inverse depth)
   float dist = 1.0 / mix(1.0 / uRange.y, 1.0 / uRange.x, d);
-  vec3 ray = vec3(((uv.x - 0.5) * 2.0 * uTan.x / uTan.y + uShift.x) * uTan.y, ((uv.y - 0.5) * 2.0 + uShift.y) * uTan.y, -1.0);
+  vec3 ray = vec3(((aUv.x - 0.5) * 2.0 * uTan.x / uTan.y + uShift.x) * uTan.y, ((aUv.y - 0.5) * 2.0 + uShift.y) * uTan.y, -1.0);
   vDist = dist;
-  gl_Position = projectionMatrix * viewMatrix * vec4(ray * dist, 1.0);
+  gl_Position = uViewProj * vec4(ray * dist, 1.0);
 }`;
 
-const FRAG = /* glsl */ `
+const FRAG = /* glsl */ `#version 300 es
+precision highp float;
 uniform sampler2D uColor;
 uniform vec2 uRes;
 uniform float uTime;
@@ -79,8 +72,9 @@ uniform float uGlintAmt;  // its strength
 uniform float uFar;
 uniform vec3 uBg;         // hero background
 uniform vec3 uFade;       // side fade, top fade (shares of the image), on/off
-varying vec2 vUv;
-varying float vDist;
+in vec2 vUv;
+in float vDist;
+out vec4 outColor;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -91,20 +85,20 @@ void main() {
   float coc = clamp(abs(1.0 / vDist - 1.0 / uFocus) * uAperture, 0.0, 1.0);
   vec3 c;
   if (coc < 0.04) {
-    c = texture2D(uColor, vUv).rgb;
+    c = texture(uColor, vUv).rgb;
   } else {
     float bias = coc * 3.2;
     vec2 r = vec2(coc * 0.006, coc * 0.006 * uRes.x / uRes.y);
-    c  = texture2D(uColor, vUv, bias).rgb * 0.28;
-    c += texture2D(uColor, vUv + r * vec2( 1.0,  0.2), bias).rgb * 0.18;
-    c += texture2D(uColor, vUv + r * vec2(-0.6,  0.9), bias).rgb * 0.18;
-    c += texture2D(uColor, vUv + r * vec2(-0.7, -0.8), bias).rgb * 0.18;
-    c += texture2D(uColor, vUv + r * vec2( 0.4, -1.0), bias).rgb * 0.18;
+    c  = texture(uColor, vUv, bias).rgb * 0.28;
+    c += texture(uColor, vUv + r * vec2( 1.0,  0.2), bias).rgb * 0.18;
+    c += texture(uColor, vUv + r * vec2(-0.6,  0.9), bias).rgb * 0.18;
+    c += texture(uColor, vUv + r * vec2(-0.7, -0.8), bias).rgb * 0.18;
+    c += texture(uColor, vUv + r * vec2( 0.4, -1.0), bias).rgb * 0.18;
   }
 
   float sky = smoothstep(uFar * 0.7, uFar * 0.95, vDist);
 
-  // Warm glint travelling across the façade's glass and render, strongest on bright surfaces.
+  // Warm light travelling across the scene, strongest on bright surfaces.
   float along = dot(screen, normalize(vec2(1.0, 0.42)));
   float band = exp(-pow((along - uGlint) / 0.07, 2.0));
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -124,232 +118,432 @@ void main() {
   c *= 1.0 - dot(v, v) * 0.42;
   c += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.024;
 
-  // Stage composition: the render's edges fade into the hero's forest green (same ramps as the poster's CSS mask).
+  // Stage composition: a portrait render's edges fade into the hero's forest green
+  // (same ramps as the poster's CSS mask).
   float side = clamp(vUv.x / uFade.x, 0.0, 1.0) * clamp((1.0 - vUv.x) / uFade.x, 0.0, 1.0);
   float top = clamp((1.0 - vUv.y) / uFade.y, 0.0, 1.0);
   c = mix(uBg, c, mix(1.0, side * top, uFade.z));
-  gl_FragColor = vec4(c, 1.0);
+  outColor = vec4(c, 1.0);
 }`;
 
+// ---------- small math helpers ----------
+type V3 = [number, number, number];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-const ROLL_FROM = -0.012; // a hint of tilt at the start that levels out
+function perspective(tanHalfY: number, aspect: number, near: number, far: number) {
+  const f = 1 / tanHalfY;
+  const nf = 1 / (near - far);
+  return [
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (far + near) * nf,
+    -1,
+    0,
+    0,
+    2 * far * near * nf,
+    0,
+  ];
+}
 
-function Scene({
-  host,
-  colorUrl,
-  preset,
-  imageAspect,
-  playIntro,
-  lite,
-  background,
-  onReady,
-  onFail,
-}: HeroSceneProps) {
-  const [color, depth] = useLoader(TextureLoader, [colorUrl, preset.depthUrl]);
-  const { gl, size, invalidate } = useThree();
+function lookAt(eye: V3, target: V3, roll: number) {
+  let zx = eye[0] - target[0],
+    zy = eye[1] - target[1],
+    zz = eye[2] - target[2];
+  let len = Math.hypot(zx, zy, zz);
+  zx /= len;
+  zy /= len;
+  zz /= len;
+  const ux = Math.sin(roll),
+    uy = Math.cos(roll),
+    uz = 0;
+  let xx = uy * zz - uz * zy,
+    xy = uz * zx - ux * zz,
+    xz = ux * zy - uy * zx;
+  len = Math.hypot(xx, xy, xz);
+  xx /= len;
+  xy /= len;
+  xz /= len;
+  const yx = zy * xz - zz * xy,
+    yy = zz * xx - zx * xz,
+    yz = zx * xy - zy * xx;
+  return [
+    xx,
+    yx,
+    zx,
+    0,
+    xy,
+    yy,
+    zy,
+    0,
+    xz,
+    yz,
+    zz,
+    0,
+    -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+    -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+    -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+    1,
+  ];
+}
 
-  useMemo(() => {
-    color.colorSpace = NoColorSpace; // grade in display space; the material writes final colours
-    color.generateMipmaps = true;
-    color.minFilter = LinearMipmapLinearFilter;
-    color.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy());
-    color.needsUpdate = true;
-    depth.colorSpace = NoColorSpace;
-    depth.generateMipmaps = false;
-    depth.minFilter = LinearFilter;
-    depth.needsUpdate = true;
-  }, [color, depth, gl]);
+function multiply(a: number[], b: number[]) {
+  const o = new Float32Array(16);
+  for (let i = 0; i < 4; i++)
+    for (let j = 0; j < 4; j++)
+      o[j * 4 + i] =
+        a[i] * b[j * 4] +
+        a[4 + i] * b[j * 4 + 1] +
+        a[8 + i] * b[j * 4 + 2] +
+        a[12 + i] * b[j * 4 + 3];
+  return o;
+}
 
-  const geometry = useMemo(() => {
-    const cols = lite ? 90 : 150;
-    return new PlaneGeometry(1, 1, cols, Math.round(cols / imageAspect));
-  }, [lite, imageAspect]);
+function loadImage(url: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = url;
+  });
+}
 
-  const material = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: VERT,
-        fragmentShader: FRAG,
-        depthWrite: true,
-        uniforms: {
-          uColor: { value: color },
-          uDepth: { value: depth },
-          uTan: { value: new Vector2(MAP_TAN_Y * imageAspect, MAP_TAN_Y) },
-          uRange: { value: new Vector2(preset.near, preset.far) },
-          uShift: { value: new Vector2(0, 0) },
-          uBg: { value: new Vector3(...background) },
-          uFade: { value: new Vector3(STAGE.fadeSide, STAGE.fadeTop, 0) },
-          uRes: { value: new Vector2(1, 1) },
-          uTime: { value: 0 },
-          uFocus: { value: preset.focus.to },
-          uGlintAmt: { value: preset.glint },
-          uAperture: { value: 0 },
-          uFog: { value: 0 },
-          uExposure: { value: 1 },
-          uGlint: { value: -1 },
-          uFar: { value: preset.far },
-        },
-      }),
-    [color, depth, imageAspect, background, preset],
-  );
+/**
+ * Runs the scene in a fresh canvas inside `container`; returns a function that stops it, frees
+ * the GPU resources and removes the canvas. A new canvas per run means a remount (React's
+ * development double-run included) never inherits a released context.
+ */
+function run(container: HTMLElement, o: HeroSceneProps): () => void {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+  container.appendChild(canvas);
+  const context = canvas.getContext("webgl2", {
+    antialias: false,
+    alpha: false,
+    depth: true,
+    powerPreference: "high-performance",
+    preserveDrawingBuffer: false,
+  });
+  if (!context) {
+    canvas.remove();
+    o.onFail();
+    return () => {};
+  }
+  const gl: WebGL2RenderingContext = context;
 
-  useEffect(
-    () => () => {
-      geometry.dispose();
-      material.dispose();
-    },
-    [geometry, material],
-  );
+  const compile = (type: number, src: string) => {
+    const s = gl.createShader(type)!;
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(s) ?? "shader");
+    return s;
+  };
+  const program = gl.createProgram()!;
+  try {
+    const vs = compile(gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw new Error(gl.getProgramInfoLog(program) ?? "link");
+  } catch {
+    gl.deleteProgram(program);
+    canvas.remove();
+    o.onFail();
+    return () => {};
+  }
+  gl.useProgram(program);
 
-  // Pointer: a restrained orbit around the façade, eased so the camera moves with weight.
-  const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
-  const visible = useRef(true);
-  const clock = useRef({ start: 0, frames: 0, slow: 0, done: false });
+  // Grid mesh: lighter on phones.
+  const cols = o.lite ? 96 : 160;
+  const rows = Math.max(8, Math.round(cols / o.imageAspect));
+  const uvs = new Float32Array((cols + 1) * (rows + 1) * 2);
+  for (let y = 0, k = 0; y <= rows; y++)
+    for (let x = 0; x <= cols; x++) {
+      uvs[k++] = x / cols;
+      uvs[k++] = y / rows;
+    }
+  const IndexArray = (cols + 1) * (rows + 1) > 65535 ? Uint32Array : Uint16Array;
+  const idx = new IndexArray(cols * rows * 6);
+  for (let y = 0, k = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++) {
+      const a = y * (cols + 1) + x,
+        b = a + 1,
+        c = a + cols + 1,
+        d = c + 1;
+      idx.set([a, b, d, a, d, c], k);
+      k += 6;
+    }
+  const indexType = IndexArray === Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(program, "aUv");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const ibo = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
 
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const r = host.getBoundingClientRect();
-      pointer.current.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      pointer.current.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (visible.current) invalidate();
-    };
-    const onLeave = () => {
-      pointer.current.tx = 0;
-      pointer.current.ty = 0;
-      if (visible.current) invalidate();
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible.current = e.isIntersecting;
-      if (visible.current) invalidate();
-    });
-    const onVisibility = () => !document.hidden && visible.current && invalidate();
-    host.addEventListener("pointermove", onMove);
-    host.addEventListener("pointerleave", onLeave);
-    io.observe(host);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      host.removeEventListener("pointermove", onMove);
-      host.removeEventListener("pointerleave", onLeave);
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [host, invalidate]);
+  const u = (name: string) => gl.getUniformLocation(program, name);
+  const U = {
+    depth: u("uDepth"),
+    color: u("uColor"),
+    viewProj: u("uViewProj"),
+    tan: u("uTan"),
+    range: u("uRange"),
+    shift: u("uShift"),
+    res: u("uRes"),
+    time: u("uTime"),
+    focus: u("uFocus"),
+    aperture: u("uAperture"),
+    fog: u("uFog"),
+    exposure: u("uExposure"),
+    glint: u("uGlint"),
+    glintAmt: u("uGlintAmt"),
+    far: u("uFar"),
+    bg: u("uBg"),
+    fade: u("uFade"),
+  };
+  const { preset } = o;
+  gl.uniform2f(U.tan, MAP_TAN_Y * o.imageAspect, MAP_TAN_Y);
+  gl.uniform2f(U.range, preset.near, preset.far);
+  gl.uniform1f(U.far, preset.far);
+  gl.uniform1f(U.glintAmt, preset.glint);
+  gl.uniform3f(U.bg, ...o.background);
+  gl.uniform1i(U.color, 0);
+  gl.uniform1i(U.depth, 1);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(o.background[0], o.background[1], o.background[2], 1);
 
-  const eye = useMemo(() => new Vector3(), []);
-  const target = useMemo(() => new Vector3(), []);
-  const up = useMemo(() => new Vector3(), []);
+  const textures: WebGLTexture[] = [];
+  const upload = (unit: number, img: HTMLImageElement, mips: boolean) => {
+    const tex = gl.createTexture()!;
+    textures.push(tex);
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(
+      gl.TEXTURE_2D,
+      gl.TEXTURE_MIN_FILTER,
+      mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
+    );
+    if (mips) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    }
+  };
 
-  useFrame((state, delta) => {
-    const k = clock.current;
-    const now = performance.now();
-    if (!k.start) k.start = now;
-    const t = (now - k.start) / 1000;
-    const intro = playIntro ? INTRO : 0;
+  let disposed = false;
+  let ready = false;
+  let raf = 0;
+  let visible = true;
+  const cleanups: (() => void)[] = [];
+
+  // ---------- sizing: DPR capped at 2 (1.5 on phones) ----------
+  let width = 1,
+    height = 1;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, o.lite ? 1.5 : 2);
+    width = Math.max(1, Math.round(o.host.clientWidth * dpr));
+    height = Math.max(1, Math.round(o.host.clientHeight * dpr));
+    canvas.width = width;
+    canvas.height = height;
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(U.res, width, height);
+    request();
+  };
+  const ro = new ResizeObserver(resize);
+  ro.observe(o.host);
+  cleanups.push(() => ro.disconnect());
+
+  // ---------- input and visibility ----------
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const r = o.host.getBoundingClientRect();
+    pointer.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointer.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+    request();
+  };
+  const onLeave = () => {
+    pointer.tx = 0;
+    pointer.ty = 0;
+    request();
+  };
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    request();
+  });
+  const onVisibility = () => request();
+  const onLost = (e: Event) => {
+    e.preventDefault();
+    disposed = true;
+    cancelAnimationFrame(raf);
+    o.onFail();
+  };
+  o.host.addEventListener("pointermove", onMove);
+  o.host.addEventListener("pointerleave", onLeave);
+  io.observe(o.host);
+  document.addEventListener("visibilitychange", onVisibility);
+  canvas.addEventListener("webglcontextlost", onLost);
+  cleanups.push(() => {
+    o.host.removeEventListener("pointermove", onMove);
+    o.host.removeEventListener("pointerleave", onLeave);
+    io.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
+    canvas.removeEventListener("webglcontextlost", onLost);
+  });
+
+  // ---------- frames ----------
+  const intro = o.playIntro ? INTRO : 0;
+  let start = 0;
+  let last = 0;
+  let drawn = 0;
+  let slow = 0;
+
+  function request() {
+    if (raf || disposed || !ready || !visible || document.hidden) return;
+    raf = requestAnimationFrame(draw);
+  }
+
+  function draw(now: number) {
+    raf = 0;
+    if (disposed || !visible || document.hidden) return;
+    if (!start) start = last = now;
+    const delta = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    const t = (now - start) / 1000;
 
     // Watchdog: a device that cannot hold a steady frame rate in the opening gets the still.
-    if (t < intro && k.frames < 40) {
-      k.frames++;
-      if (delta > 0.045) k.slow++;
-      if (k.frames === 40 && k.slow > 18) {
-        k.done = true;
-        onFail();
-        return;
-      }
+    if (t < intro && drawn < 40 && drawn > 1 && delta > 0.045) slow++;
+    if (drawn === 40 && slow > 18) {
+      disposed = true;
+      o.onFail();
+      return;
     }
-    if (k.done) return;
 
-    // The stage composition is for portrait renders only; landscape renders fill the hero.
-    const stage = imageAspect < 1 && isStage(window.innerWidth, window.innerHeight);
-    const f = frame(imageAspect, size.width, size.height, stage);
+    const stage = o.imageAspect < 1 && isStage(window.innerWidth, window.innerHeight);
+    const f = frame(o.imageAspect, o.host.clientWidth, o.host.clientHeight, stage);
     const p = intro ? easeInOut(clamp01(t / intro)) : 1;
     const pe = intro ? easeOut(clamp01(t / (intro * 0.6))) : 1;
+    const q = 1 - p;
 
-    const ptr = pointer.current;
     const ease = 1 - Math.exp(-delta * 2.8);
-    ptr.x += (ptr.tx - ptr.x) * ease;
-    ptr.y += (ptr.ty - ptr.y) * ease;
+    pointer.x += (pointer.tx - pointer.x) * ease;
+    pointer.y += (pointer.ty - pointer.y) * ease;
     const settle = intro ? clamp01((t - intro * 0.55) / (intro * 0.45)) : 1;
 
     // Camera: resting view sits at the origin looking straight ahead (the poster, exactly).
-    // The opening starts from the preset's position and look, and travels back to rest.
-    const q = 1 - p;
+    // The opening starts from the preset's position and look and travels back to rest; the
+    // aim follows the base path (not the mouse), so the settled view orbits a fixed point.
     const [ex, ey, ez] = preset.eyeFrom;
     const aim = preset.focus.to;
-    eye.set(ex * q + settle * ptr.x * 0.32, ey * q + settle * -ptr.y * 0.12, ez * q);
-    // Aim from the camera's base path (without the mouse), so the view settles on a fixed point
-    // that the mouse then orbits around.
-    target.set(
+    const eye: V3 = [
+      ex * q + settle * pointer.x * 0.32,
+      ey * q + settle * -pointer.y * 0.12,
+      ez * q,
+    ];
+    const target: V3 = [
       ex * q + preset.lookFrom[0] * q * aim,
       ey * q + (preset.lookFrom[1] + f.lift * MAP_TAN_Y) * q * aim,
       -aim,
+    ];
+    const aspect = width / height;
+    const view = lookAt(eye, target, ROLL_FROM * q);
+    const proj = perspective(MAP_TAN_Y * f.tanY, aspect, 0.05, 60);
+    gl.uniformMatrix4fv(U.viewProj, false, multiply(proj, view));
+
+    gl.uniform2f(U.shift, f.shiftX, f.shiftY);
+    gl.uniform3f(U.fade, STAGE.fadeSide, STAGE.fadeTop, stage ? 1 : 0);
+    gl.uniform1f(U.time, t);
+    gl.uniform1f(U.focus, lerp(preset.focus.from, preset.focus.to, p));
+    gl.uniform1f(U.aperture, o.lite ? 0 : lerp(preset.aperture.from, preset.aperture.to, p));
+    gl.uniform1f(U.fog, lerp(preset.fog.from, preset.fog.to, p));
+    gl.uniform1f(U.exposure, lerp(preset.exposure.from, preset.exposure.to, pe));
+    gl.uniform1f(
+      U.glint,
+      intro ? lerp(-0.25, 1.45, clamp01((t - intro * 0.35) / (intro * 0.6))) : -1,
     );
-    const roll = ROLL_FROM * q;
-    up.set(Math.sin(roll), Math.cos(roll), 0);
-    const cam = state.camera as PerspectiveCamera;
-    cam.position.copy(eye);
-    cam.up.copy(up);
-    cam.lookAt(target);
-    const fov = (2 * Math.atan(MAP_TAN_Y * f.tanY) * 180) / Math.PI;
-    if (Math.abs(cam.fov - fov) > 1e-4 || cam.near !== 0.05) {
-      cam.fov = fov;
-      cam.near = 0.05;
-      cam.far = 60;
-      cam.updateProjectionMatrix();
-    }
 
-    const u = material.uniforms;
-    (u.uShift.value as Vector2).set(f.shiftX, f.shiftY);
-    (u.uFade.value as Vector3).z = stage ? 1 : 0;
-    (u.uRes.value as Vector2).set(state.gl.domElement.width, state.gl.domElement.height);
-    u.uTime.value = t;
-    u.uFocus.value = lerp(preset.focus.from, preset.focus.to, p);
-    u.uAperture.value = lite ? 0 : lerp(preset.aperture.from, preset.aperture.to, p);
-    u.uFog.value = lerp(preset.fog.from, preset.fog.to, p);
-    u.uExposure.value = lerp(preset.exposure.from, preset.exposure.to, pe);
-    u.uGlint.value = intro ? lerp(-0.25, 1.45, clamp01((t - intro * 0.35) / (intro * 0.6))) : -1;
-
-    if (k.frames === 2 || (!intro && k.frames === 0)) onReady();
-    if (!intro) k.frames++;
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, idx.length, indexType, 0);
+    drawn++;
+    if (drawn === 2) o.onReady();
 
     // Keep drawing only while something is moving.
     const moving =
-      t < intro + 0.2 || Math.abs(ptr.tx - ptr.x) > 0.001 || Math.abs(ptr.ty - ptr.y) > 0.001;
-    if (moving && visible.current && !document.hidden) invalidate();
-  });
+      t < intro + 0.2 ||
+      drawn < 2 ||
+      Math.abs(pointer.tx - pointer.x) > 0.001 ||
+      Math.abs(pointer.ty - pointer.y) > 0.001;
+    if (moving) request();
+  }
 
-  return <mesh geometry={geometry} material={material} frustumCulled={false} />;
+  Promise.all([loadImage(o.colorUrl), loadImage(preset.depthUrl)])
+    .then(([color, depth]) => {
+      if (disposed) return;
+      upload(0, color, true);
+      upload(1, depth, false);
+      ready = true;
+      resize();
+    })
+    .catch(() => !disposed && o.onFail());
+
+  return () => {
+    disposed = true;
+    cancelAnimationFrame(raf);
+    cleanups.forEach((fn) => fn());
+    textures.forEach((tex) => gl.deleteTexture(tex));
+    gl.deleteBuffer(vbo);
+    gl.deleteBuffer(ibo);
+    gl.deleteVertexArray(vao);
+    gl.deleteProgram(program);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.remove();
+  };
 }
 
+/** Container for the hero scene's canvas. Decorative: the real headline and links are HTML. */
 export function HeroScene(props: HeroSceneProps) {
-  const dprCap = props.lite ? 1.5 : 2;
-  return (
-    <Canvas
-      aria-hidden="true"
-      frameloop="demand"
-      flat
-      dpr={[1, Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, dprCap)]}
-      gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
-      camera={{ position: [0, 0, 0], fov: 30, near: 0.05, far: 60 }}
-      style={{ position: "absolute", inset: 0 }}
-      onCreated={({ gl }) => {
-        // Display-space green, so the cleared background matches the page's CSS colour exactly.
-        gl.setClearColor(new Color().setRGB(...props.background, SRGBColorSpace));
-        gl.domElement.addEventListener("webglcontextlost", (e) => {
-          e.preventDefault();
-          props.onFail();
-        });
-      }}
-    >
-      <Suspense fallback={null}>
-        <Scene {...props} />
-      </Suspense>
-    </Canvas>
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  const latest = useRef(props);
+  latest.current = props;
+
+  useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+    return run(container, {
+      ...latest.current,
+      onReady: () => latest.current.onReady(),
+      onFail: () => latest.current.onFail(),
+    });
+  }, []);
+
+  return <div ref={ref} aria-hidden="true" className="absolute inset-0" />;
 }
 
 export default HeroScene;

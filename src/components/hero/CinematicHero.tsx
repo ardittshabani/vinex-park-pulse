@@ -8,8 +8,8 @@ import type { ScenePreset } from "./presets";
  *
  * - The poster (the render, framed exactly like the camera's resting view) paints first:
  *   it is the page's largest element and the fallback for every case below.
- * - On devices with a real GPU, React Three Fiber is loaded after first paint and rebuilds the
- *   render in 3D. The camera opens on the preset's starting shot (./presets.ts) and travels back
+ * - On devices with a real GPU, a small WebGL scene (./HeroScene, about 5 KB) loads after first
+ *   paint and rebuilds the render in 3D. The camera opens on the preset's starting shot (./presets.ts) and travels back
  *   to rest, then holds still; the mouse turns the view a little.
  * - The headline is uncovered in thin horizontal bands, like floor slabs, then the text, the
  *   buttons and the location follow. This is CSS, so it also runs before or without JavaScript.
@@ -28,8 +28,8 @@ type Props = {
   children?: ReactNode;
 };
 
-// The opening plays once per page load; client-side returns to the home page start settled.
-let playedThisLoad = false;
+// Each page's opening plays once per page load; client-side returns to it start settled.
+const played = new Set<string>();
 const INTRO_WINDOW_MS = 1600; // the scene must be ready while the curtain is still up
 
 const CSS = `
@@ -123,7 +123,7 @@ function hasGpu() {
 export function CinematicHero({ title, subtitle, location, photo, preset, children }: Props) {
   const hostRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
-  const [play] = useState(() => !playedThisLoad);
+  const [play] = useState(() => !played.has(photo.src));
   const [Scene, setScene] = useState<ComponentType<HeroSceneProps> | null>(null);
   const [sceneProps, setSceneProps] = useState<Omit<HeroSceneProps, "onReady" | "onFail"> | null>(
     null,
@@ -132,20 +132,14 @@ export function CinematicHero({ title, subtitle, location, photo, preset, childr
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    playedThisLoad = true;
+    played.add(photo.src);
     const host = hostRef.current;
     if (!host) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // The 3D chunk (React Three Fiber + three.js) is about 250 KB: skip it on data saver, slow
-    // connections and low-memory phones, and wherever WebGL would run without a GPU.
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean; effectiveType?: string };
-    };
-    const slowNet =
-      nav.connection?.saveData || /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "");
-    const lowMemory = host.clientWidth < 768 && (nav.deviceMemory ?? 4) < 4;
-    if (slowNet || lowMemory || !hasGpu()) return;
+    // Skip the 3D on data saver and wherever WebGL would run without a GPU; the scene's own
+    // frame-rate watchdog hands slow devices back to the poster.
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData || !hasGpu()) return;
 
     const mountedAt = performance.now();
     let cancelled = false;
