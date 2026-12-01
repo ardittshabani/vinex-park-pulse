@@ -28,8 +28,8 @@ type Props = {
   children?: ReactNode;
 };
 
-// The opening plays once per page load; client-side returns to the home page start settled.
-let playedThisLoad = false;
+// Each page's opening plays once per page load; client-side returns to it start settled.
+const played = new Set<string>();
 const INTRO_WINDOW_MS = 1600; // the scene must be ready while the curtain is still up
 
 const CSS = `
@@ -123,7 +123,7 @@ function hasGpu() {
 export function CinematicHero({ title, subtitle, location, photo, preset, children }: Props) {
   const hostRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
-  const [play] = useState(() => !playedThisLoad);
+  const [play] = useState(() => !played.has(photo.src));
   const [Scene, setScene] = useState<ComponentType<HeroSceneProps> | null>(null);
   const [sceneProps, setSceneProps] = useState<Omit<HeroSceneProps, "onReady" | "onFail"> | null>(
     null,
@@ -132,7 +132,7 @@ export function CinematicHero({ title, subtitle, location, photo, preset, childr
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    playedThisLoad = true;
+    played.add(photo.src);
     const host = hostRef.current;
     if (!host) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
