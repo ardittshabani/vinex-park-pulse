@@ -49,6 +49,7 @@ const SQ: Record<string, string> = {
   "Retail and commercial spaces are available for lease. Tenant mix and opening dates are being finalised.": "Hapësirat tregtare dhe komerciale jepen me qira. Përzgjedhja e qiramarrësve dhe datat e hapjes po finalizohen.",
   "Next to the city park": "Pranë parkut të qytetit",
   "Ask about leasing": "Pyetni për qiradhënien",
+  "For lease": "Me qira",
   "Section through the complex: residences, Qendra Tregtare and the city park": "Prerje e kompleksit: banesat, Qendra Tregtare dhe parku i qytetit",
   "Choose your apartment in Block 1.": "Zgjidhni banesën në Bllokun 1.",
   "Tap a type on the floor plan. Each type repeats on floors 1 to 9.": "Prekni një tip në planimetri. Çdo tip përsëritet në katet 1 deri në 9.",

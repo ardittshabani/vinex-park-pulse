@@ -53,6 +53,14 @@ const CSS = `
 .ms-person * { fill: var(--background); stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .ms-car { transform-box: view-box; transform-origin: 0 0; transform: translate(${PARKED_X}px, ${PARK_FLOOR}px); }
 .ms-car-line { fill: var(--background); stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.ms-wheel { transform-box: fill-box; transform-origin: center; }
+.ms-beam { fill: var(--hot); opacity: 0; }
+.ms-leg { transform-box: fill-box; transform-origin: 50% 0%; }
+.ms-leg-a { transform: rotate(16deg); }
+.ms-leg-b { transform: rotate(-16deg); }
+.ms-sway { transform-box: fill-box; transform-origin: 50% 100%; }
+.ms-tag { fill: var(--espresso); font-size: 10px; font-weight: 500; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.ms-svg[data-focus="lease"] .ms-tag { opacity: 1; }
 .ms-group { transition: opacity .35s ease; }
 .ms-svg[data-focus] .ms-group { opacity: 0.2; }
 .ms-svg[data-focus="walk"] .ms-walk,
@@ -72,19 +80,33 @@ const CSS = `
   .ms-armed .ms-roof, .ms-armed .ms-glass, .ms-armed .ms-tree, .ms-armed .ms-label, .ms-armed .ms-cont, .ms-armed .ms-person, .ms-armed .ms-car { opacity: 0; }
   .ms-run .ms-line { animation: ms-draw 0.9s cubic-bezier(.6,0,.3,1) var(--d, 0s) both; }
   .ms-run .ms-roof, .ms-run .ms-tree, .ms-run .ms-label, .ms-run .ms-cont { animation: ms-in 0.6s ease var(--d, 0s) both; }
-  .ms-run .ms-glass { animation: ms-in 0.6s ease var(--d, 0s) both, ms-lit 1.4s ease 7.4s backwards; }
+  .ms-run .ms-glass { animation: ms-in 0.6s ease var(--d, 0s) both, ms-lit 1.4s ease calc(7.4s + var(--i, 0) * .35s) backwards; }
   .ms-run .ms-person { animation: ms-walk 2.2s linear 2.1s both; }
+  .ms-run .ms-leg-a { animation: ms-stride .275s ease-in-out 2.1s 8 alternate; }
+  .ms-run .ms-leg-b { animation: ms-stride-b .275s ease-in-out 2.1s 8 alternate; }
   .ms-run .ms-steps { animation: ms-steps 2.2s linear 2.1s both; }
   .ms-run .ms-car { animation: ms-drive 3s linear 4.4s both; }
+  .ms-run .ms-wheel { animation: ms-roll .45s linear 4.4s 6.67; }
+  .ms-run .ms-beam { animation: ms-beam 3s linear 4.4s both; }
   .ms-svg[data-play="walk"] .ms-person { animation: ms-walk-r 2.2s linear .15s both; }
   .ms-svg[data-play="walk"] .ms-steps { animation: ms-steps-r 2.2s linear .15s both; }
+  .ms-svg[data-play="walk"] .ms-leg-a { animation: ms-stride-r .275s ease-in-out .15s 8 alternate; }
+  .ms-svg[data-play="walk"] .ms-leg-b { animation: ms-stride-b-r .275s ease-in-out .15s 8 alternate; }
   .ms-svg[data-play="parking"] .ms-car { animation: ms-drive-r 3s linear .15s both; }
-  .ms-svg[data-play="lease"] .ms-glass { animation: ms-in .01s both, ms-lit-r 1.4s ease .15s backwards; }
+  .ms-svg[data-play="parking"] .ms-wheel { animation: ms-roll-r .45s linear .15s 6.67; }
+  .ms-svg[data-play="parking"] .ms-beam { animation: ms-beam-r 3s linear .15s both; }
+  .ms-svg[data-play="park"] .ms-sway { animation: ms-sway-r 1.8s ease-in-out calc(var(--i, 0) * .12s) both; }
+  .ms-svg[data-play="lease"] .ms-glass { animation: ms-in .01s both, ms-lit-r 1.4s ease calc(.15s + var(--i, 0) * .35s) backwards; }
 }
 @keyframes ms-draw { 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; stroke-dasharray: none; } }
 @keyframes ms-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ms-lit { 0% { fill: var(--background); } 40% { fill: var(--hot); } 100% { fill: var(--background); } }
 @keyframes ms-steps { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes ms-stride { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+@keyframes ms-stride-b { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes ms-roll { to { transform: rotate(360deg); } }
+@keyframes ms-beam { 0%, 26% { opacity: 0; } 34%, 84% { opacity: .3; } 100% { opacity: 0; } }
+@keyframes ms-sway { 0% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: rotate(0deg); } }
 @keyframes ms-walk {
   0% { opacity: 0; transform: translate(${DOOR_X}px, ${GROUND}px); }
   10% { opacity: 1; }
@@ -104,7 +126,17 @@ const CSS = `
   100% { opacity: 1; transform: translate(${PARKED_X}px, ${PARK_FLOOR}px) scale(-1, 1) rotate(0deg); }
 }
 `;
-const REPLAY_CSS = replayKeyframes(CSS, ["ms-walk", "ms-steps", "ms-drive", "ms-lit"]);
+const REPLAY_CSS = replayKeyframes(CSS, [
+  "ms-walk",
+  "ms-steps",
+  "ms-drive",
+  "ms-lit",
+  "ms-stride",
+  "ms-stride-b",
+  "ms-roll",
+  "ms-beam",
+  "ms-sway",
+]);
 
 export function MallSection() {
   const { t } = useT();
@@ -142,7 +174,7 @@ export function MallSection() {
   const choose = (id: Focus, on: boolean) => {
     const next = on ? null : id;
     setFocus(next);
-    replay(next === "park" ? null : next);
+    replay(next);
   };
 
   const floorDelay = (n: number) => 0.3 + n * 0.08;
@@ -292,8 +324,16 @@ export function MallSection() {
                     y={SHOP_WALL + 12}
                     width={s.w - 20}
                     height={GROUND - SHOP_WALL - 12}
-                    style={{ ["--d" as string]: `${1.3 + i * 0.15}s` }}
+                    style={{ ["--d" as string]: `${1.3 + i * 0.15}s`, ["--i" as string]: i }}
                   />
+                  <text
+                    className="ms-tag"
+                    x={s.x + s.w / 2}
+                    y={SHOP_WALL + 12 + (GROUND - SHOP_WALL - 12) / 2 + 4}
+                    textAnchor="middle"
+                  >
+                    {t("For lease")}
+                  </text>
                 </g>
               ))}
               <text
@@ -310,7 +350,7 @@ export function MallSection() {
             {/* City park */}
             <g className="ms-group ms-trees">
               {TREES.map((x, i) => (
-                <g key={x}>
+                <g key={x} className="ms-sway" style={{ ["--i" as string]: i }}>
                   <line
                     className="ms-line ms-thin"
                     pathLength={1}
@@ -350,7 +390,9 @@ export function MallSection() {
               />
               <g className="ms-person" aria-hidden="true">
                 <circle cx={0} cy={-17} r={3.2} />
-                <path d="M0 -13.5V-5M0 -5l-3 5M0 -5l3 5M-3.5 -10h7" />
+                <path d="M0 -13.5V-5M-3.5 -10h7" />
+                <line className="ms-leg ms-leg-a" x1={0} y1={-5} x2={0} y2={0} />
+                <line className="ms-leg ms-leg-b" x1={0} y1={-5} x2={0} y2={0} />
               </g>
             </g>
 
@@ -403,12 +445,17 @@ export function MallSection() {
                 {t("Underground parking, shared across the complex")}
               </text>
               <g className="ms-car" aria-hidden="true">
+                <polygon className="ms-beam" points="17,-8 48,-14 48,-1" />
                 <path
                   className="ms-car-line"
                   d="M-17 -4 L-17 -9 L-9 -10 L-5 -15 L7 -15 L11 -10 L17 -9 L17 -4 Z"
                 />
-                <circle className="ms-car-line" cx={-9} cy={-3} r={3} />
-                <circle className="ms-car-line" cx={9} cy={-3} r={3} />
+                {[-9, 9].map((x) => (
+                  <g key={x} className="ms-wheel">
+                    <circle className="ms-car-line" cx={x} cy={-3} r={3} />
+                    <path className="ms-car-line" d={`M${x - 2.4} -3h4.8M${x} -5.4v4.8`} />
+                  </g>
+                ))}
               </g>
             </g>
           </svg>
