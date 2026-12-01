@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { replayKeyframes, useDrawOnView } from "@/hooks/use-draw-on-view";
 import { useT } from "@/lib/i18n";
 
 /**
@@ -127,42 +128,13 @@ const CSS = `
 @keyframes bs-glow { 0% { fill: var(--background); } 40% { fill: var(--hot); } 100% { fill: var(--background); } }
 `;
 
-/** Copies of the sequence keyframes under new names, used by the toggle replays: an animation
- *  whose name does not change is not restarted by the browser. */
-const REPLAY_CSS = CSS.match(
-  // a one-line block ({ ... } on one line) or a multi-line block ending with "\n}"
-  /@keyframes bs-(?:drop|flash|spin|flow|glow|drive) \{(?:[^\n]*\}(?=\n)|\n[\s\S]*?\n\})/g,
-)!
-  .map((k) => k.replace(/@keyframes (bs-[a-z]+)/, "@keyframes $1-r"))
-  .join("\n");
+/** Copies of the sequence keyframes under new names, used by the toggle replays. */
+const REPLAY_CSS = replayKeyframes(CSS, ["bs-drop", "bs-flash", "bs-spin", "bs-flow", "bs-glow", "bs-drive"]);
 
 export function BuildingSection() {
   const { t } = useT();
-  const ref = useRef<SVGSVGElement>(null);
+  const { ref, armed, run, play, replay } = useDrawOnView<SVGSVGElement, Focus>();
   const [focus, setFocus] = useState<Focus | null>(null);
-  const [armed, setArmed] = useState(false);
-  const [run, setRun] = useState(false);
-  const [play, setPlay] = useState<Focus | null>(null);
-
-  // Arm the drawing (hide it) only when JavaScript runs and motion is allowed, then draw it
-  // once it is properly in view. Without JS the finished drawing is simply there.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return; // already on screen: no replay
-    setArmed(true);
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setRun(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const options: { id: Focus; label: string; text: string }[] = [
     {
@@ -199,10 +171,7 @@ export function BuildingSection() {
   const choose = (id: Focus, on: boolean) => {
     const next = on ? null : id;
     setFocus(next);
-    setPlay(null);
-    if (next === "lift" || next === "heat" || next === "parking") {
-      requestAnimationFrame(() => requestAnimationFrame(() => setPlay(next)));
-    }
+    replay(next === "lift" || next === "heat" || next === "parking" ? next : null);
   };
 
   return (
