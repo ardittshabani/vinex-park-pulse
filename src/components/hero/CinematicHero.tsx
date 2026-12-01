@@ -1,113 +1,168 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import type { Photo } from "@/lib/photo";
-import depthUrl from "@/assets/hero/hero-park-depth.webp";
+import depthUrl from "@/assets/hero/facade-depth.webp";
+import type { FacadeSceneProps } from "./FacadeScene";
 
 /**
- * Home page hero, staged like the opening shot of an architectural film.
+ * Home page hero: the opening of an architectural film about the Vinex Park façade.
  *
- * 1. The still render paints immediately (it is the page's largest element and the fallback).
- * 2. A dark curtain lifts while letterbox bars frame the shot.
- * 3. A lazily loaded WebGL scene (./scene) rebuilds the same render in 3D and pulls the camera
- *    back from the foreground as focus racks to the park; afterwards the mouse orbits the view.
- * 4. Eyebrow, headline (word by word), text, buttons and figures arrive in sequence.
+ * - The poster (the façade render, framed exactly like the camera's resting view) paints first:
+ *   it is the page's largest element and the fallback for every case below.
+ * - On devices with a real GPU, React Three Fiber is loaded after first paint and rebuilds the
+ *   render in 3D. The camera opens tilted up at the sky and tower crowns, cranes down and pulls
+ *   back onto the façade, then holds still; the mouse turns the view a little.
+ * - The headline is uncovered in thin horizontal bands, like floor slabs, then the text, the
+ *   buttons and the location follow. This is CSS, so it also runs before or without JavaScript.
  *
- * Without WebGL, or with reduced motion, the still photo and plain text remain. The curtain
- * and text timing are CSS, so they also run before (or without) JavaScript.
+ * No WebGL, software rendering, data saver, a slow frame rate, a lost context or reduced motion:
+ * the poster and the text stay, nothing else runs.
  */
 
 type Props = {
-  eyebrow: string;
   title: string;
   subtitle: string;
+  location: string;
   photo: Photo;
-  stats: { value: string; label: string }[];
   children?: ReactNode;
 };
 
 // The opening plays once per page load; client-side returns to the home page start settled.
 let playedThisLoad = false;
-const INTRO_WINDOW_MS = 1800; // scene must be ready before the curtain lifts to play the intro
+const INTRO_WINDOW_MS = 1600; // the scene must be ready while the curtain is still up
 
 const CSS = `
-.vh-canvas { opacity: 0; transition: opacity 1.4s ease; }
-.vh-canvas[data-on="true"] { opacity: 1; }
-.vh-mask { display: inline-block; overflow: clip; overflow-clip-margin: 0.25em; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* Poster: cover on portrait screens; on wider screens the façade stands full height on the
+   right and fades into the green (see ./framing.ts, COVER and STAGE). */
+.vh-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 41%; transform: scale(1.1); }
+.vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 88%, transparent) 45%, color-mix(in oklab, var(--espresso) 55%, transparent) 75%, color-mix(in oklab, var(--espresso) 25%, transparent) 100%); }
+@media (min-aspect-ratio: 1/1) {
+  .vh-poster {
+    inset: auto; top: 50%; left: 66%; height: 106%; width: auto; max-width: none; object-fit: fill;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%);
+    mask-composite: intersect;
+  }
+  .vh-text { max-width: min(36rem, 38%); }
+  .vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 45%, transparent) 30%, transparent 60%); }
+}
+@property --vh-open { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.vh-scene { opacity: 0; transition: opacity 1.2s ease; }
+.vh-scene[data-on="true"] { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .vh-play .vh-curtain { animation: vh-fade-out 1.5s cubic-bezier(.6,0,.2,1) .6s both; }
-  .vh-play .vh-bar { animation: vh-bar 2.6s cubic-bezier(.7,0,.15,1) 2.4s both; }
-  .vh-play .vh-eyebrow { animation: vh-wipe 1.2s cubic-bezier(.65,0,.2,1) 1.25s both; }
-  .vh-play .vh-word { display: inline-block; animation: vh-word 1.5s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(1.55s + var(--i) * 0.11s); }
-  .vh-play .vh-sub { animation: vh-rise 1.2s cubic-bezier(.16,1,.3,1) 2.55s both; }
-  .vh-play .vh-cta > div > * { animation: vh-rise 1s cubic-bezier(.16,1,.3,1) both; }
-  .vh-play .vh-cta > div > :nth-child(1) { animation-delay: 3.05s; }
-  .vh-play .vh-cta > div > :nth-child(2) { animation-delay: 3.17s; }
-  .vh-play .vh-cta > div > :nth-child(3) { animation-delay: 3.29s; }
-  .vh-play .vh-stats { animation: vh-panel 1.4s cubic-bezier(.16,1,.3,1) 3.45s both; }
-  .vh-play .vh-rule { animation: vh-grow 1.6s cubic-bezier(.65,0,.2,1) 3.2s both; }
+  .vh-play .vh-curtain { animation: vh-curtain 1.3s cubic-bezier(.6,0,.2,1) .35s both; }
+  .vh-play .vh-title {
+    -webkit-mask-size: 100% 0.13em; mask-size: 100% 0.13em;
+    -webkit-mask-repeat: repeat-y; mask-repeat: repeat-y;
+    animation: vh-slabs 1.6s cubic-bezier(.65,0,.25,1) 2s both;
+  }
+  .vh-play .vh-sub { animation: vh-rise 1.1s cubic-bezier(.16,1,.3,1) 3.05s both; }
+  .vh-play .vh-cta > div > * { animation: vh-rise 0.9s cubic-bezier(.16,1,.3,1) both; }
+  .vh-play .vh-cta > div > :nth-child(1) { animation-delay: 3.45s; }
+  .vh-play .vh-cta > div > :nth-child(2) { animation-delay: 3.55s; }
+  .vh-play .vh-cta > div > :nth-child(3) { animation-delay: 3.65s; }
+  .vh-play .vh-place { animation: vh-fade 1.4s ease 4.1s both; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vh-curtain, .vh-bar { display: none; }
+@keyframes vh-curtain { to { opacity: 0; visibility: hidden; } }
+@keyframes vh-slabs {
+  0% {
+    --vh-open: 0%;
+    transform: translateY(0.12em);
+    -webkit-mask-image: linear-gradient(to top, #000 var(--vh-open), transparent var(--vh-open));
+    mask-image: linear-gradient(to top, #000 var(--vh-open), transparent var(--vh-open));
+  }
+  99% {
+    --vh-open: 100%;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to top, #000 var(--vh-open), transparent var(--vh-open));
+    mask-image: linear-gradient(to top, #000 var(--vh-open), transparent var(--vh-open));
+  }
+  100% { --vh-open: 100%; transform: none; -webkit-mask-image: none; mask-image: none; }
 }
-@keyframes vh-fade-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
-@keyframes vh-bar { from { transform: scaleY(1); } to { transform: scaleY(0); } }
-@keyframes vh-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes vh-word {
-  from { transform: translateY(108%) rotate(2deg); filter: blur(10px); opacity: 0; }
-  60% { filter: blur(0); opacity: 1; }
-  to { transform: none; filter: blur(0); opacity: 1; }
-}
-@keyframes vh-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes vh-panel { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); opacity: 0; } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1; } }
-@keyframes vh-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vh-rise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes vh-fade { from { opacity: 0; } to { opacity: 1; } }
 `;
 
-export function CinematicHero({ eyebrow, title, subtitle, photo, stats, children }: Props) {
+/** The hero's computed background as display-space RGB in 0..1 (CSS colours may be oklch). */
+function backgroundRgb(el: HTMLElement): [number, number, number] {
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return [0.06, 0.18, 0.12];
+  ctx.fillStyle = getComputedStyle(el).backgroundColor;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return [r / 255, g / 255, b / 255];
+}
+
+/** True when WebGL2 runs on a real GPU. Software renderers would stall the page. */
+function hasGpu() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    if (!gl) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(
+      info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    );
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+  } catch {
+    return false;
+  }
+}
+
+export function CinematicHero({ title, subtitle, location, photo, children }: Props) {
   const hostRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [play] = useState(() => !playedThisLoad);
+  const [Scene, setScene] = useState<ComponentType<FacadeSceneProps> | null>(null);
+  const [sceneProps, setSceneProps] = useState<Omit<FacadeSceneProps, "onReady" | "onFail"> | null>(
+    null,
+  );
   const [sceneOn, setSceneOn] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     playedThisLoad = true;
     const host = hostRef.current;
-    const canvas = canvasRef.current;
-    if (!host || !canvas) return;
+    if (!host) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The 3D chunk (React Three Fiber + three.js) is about 250 KB: skip it on data saver, slow
+    // connections and low-memory phones, and wherever WebGL would run without a GPU.
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean; effectiveType?: string };
+    };
+    const slowNet =
+      nav.connection?.saveData || /(^|-)(2g|3g)$/.test(nav.connection?.effectiveType ?? "");
+    const lowMemory = host.clientWidth < 768 && (nav.deviceMemory ?? 4) < 4;
+    if (slowNet || lowMemory || !hasGpu()) return;
 
     const mountedAt = performance.now();
-    let stop: (() => void) | undefined;
     let cancelled = false;
-
-    const boot = async () => {
-      const { startScene } = await import("./scene");
-      if (cancelled) return;
-      const img = imgRef.current;
-      stop = startScene({
-        canvas,
-        host,
-        colorUrl: img?.currentSrc || photo.src,
-        depthUrl,
-        imageAspect: photo.width / photo.height,
-        playIntro: play && performance.now() - mountedAt < INTRO_WINDOW_MS,
-        onFirstFrame: () => !cancelled && setSceneOn(true),
-        onFail: () => !cancelled && setSceneOn(false),
+    const boot = () =>
+      import("./FacadeScene").then((m) => {
+        if (cancelled) return;
+        const img = imgRef.current;
+        setSceneProps({
+          host,
+          colorUrl: img?.currentSrc || photo.src,
+          depthUrl,
+          imageAspect: photo.width / photo.height,
+          playIntro: play && performance.now() - mountedAt < INTRO_WINDOW_MS,
+          lite: host.clientWidth < 768,
+          background: backgroundRgb(host),
+        });
+        setScene(() => m.FacadeScene);
       });
-    };
-    // Start as soon as the browser is free, so the scene is ready under the curtain.
     const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(() => void boot(), { timeout: 400 })
-      : window.setTimeout(() => void boot(), 120);
-
+      ? window.requestIdleCallback(() => void boot(), { timeout: 300 })
+      : window.setTimeout(() => void boot(), 100);
     return () => {
       cancelled = true;
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
-      stop?.();
     };
   }, [photo, play]);
-
-  const words = title.split(" ");
 
   return (
     <section
@@ -116,8 +171,8 @@ export function CinematicHero({ eyebrow, title, subtitle, photo, stats, children
     >
       <style>{CSS}</style>
 
-      {/* Layer 1: the still render, painted first. Layer 2: the 3D scene, faded in over it. */}
-      <div className="absolute inset-0" aria-hidden>
+      {/* Poster: framed like the camera's resting view (see ./framing.ts, POSTER). */}
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <picture>
           <source type="image/avif" srcSet={photo.avif} sizes="100vw" />
           <source type="image/webp" srcSet={photo.webp} sizes="100vw" />
@@ -127,60 +182,47 @@ export function CinematicHero({ eyebrow, title, subtitle, photo, stats, children
             width={photo.width}
             height={photo.height}
             alt=""
-            className="absolute inset-0 size-full object-cover"
+            className="vh-poster"
             loading="eager"
             fetchPriority="high"
             decoding="async"
           />
         </picture>
-        <canvas ref={canvasRef} className="vh-canvas absolute inset-0 size-full" data-on={sceneOn} />
+        {Scene && sceneProps && !failed && (
+          <div className="vh-scene absolute inset-0" data-on={sceneOn}>
+            <Scene
+              {...sceneProps}
+              onReady={() => setSceneOn(true)}
+              onFail={() => {
+                setSceneOn(false);
+                setFailed(true);
+              }}
+            />
+          </div>
+        )}
       </div>
 
-      {/* Legibility: the same espresso gradient as other heroes, plus a soft left falloff behind the text. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/50 to-espresso/0" aria-hidden />
-      <div className="absolute inset-0 bg-gradient-to-r from-espresso/35 via-transparent to-transparent" aria-hidden />
+      {/* Forest-green shadow under the text, so cream type reads on any part of the façade. */}
+      {/* Portrait: the text sits over the façade, so the shadow reaches high. Wide: it only grounds the building. */}
+      <div className="vh-shade absolute inset-0" aria-hidden="true" />
 
-      {/* Opening: curtain and letterbox bars (CSS only; removed for reduced motion). */}
       {play && (
-        <>
-          <div className="vh-bar pointer-events-none absolute inset-x-0 top-0 h-[10svh] origin-top bg-espresso" aria-hidden />
-          <div className="vh-bar pointer-events-none absolute inset-x-0 bottom-0 h-[10svh] origin-bottom bg-espresso" aria-hidden />
-          <div className="vh-curtain pointer-events-none absolute inset-0 bg-espresso" aria-hidden />
-        </>
+        <div
+          className="vh-curtain pointer-events-none absolute inset-0 bg-espresso motion-reduce:hidden"
+          aria-hidden="true"
+        />
       )}
 
-      <div className="relative container-luxe w-full pt-32 pb-12 md:pb-28">
-        <div className="grid lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8">
-            <div className="vh-eyebrow eyebrow !text-gold-soft [text-shadow:0_1px_10px_rgb(0_0_0/0.65)]">{eyebrow}</div>
-            <h1 className="mt-5 text-5xl md:text-7xl xl:text-8xl text-balance [text-shadow:0_2px_30px_rgb(0_0_0/0.25)]">
-              {words.map((w, i) => (
-                <span key={`${w}-${i}`}>
-                  {i > 0 && " "}
-                  <span className="vh-mask">
-                    <span className="vh-word" style={{ ["--i" as string]: i }}>
-                      {w}
-                    </span>
-                  </span>
-                </span>
-              ))}
-            </h1>
-            <p className="vh-sub mt-6 max-w-2xl text-base md:text-lg text-cream/85">{subtitle}</p>
-            <div className="vh-cta">{children}</div>
-          </div>
-          {stats.length > 0 && (
-            <div className="lg:col-span-4 hidden md:block">
-              <dl className="vh-stats grid grid-cols-2 gap-x-6 gap-y-5 p-6 rounded-md border border-cream/15 bg-espresso/35 backdrop-blur-md">
-                <div className="vh-rule col-span-2 h-px origin-left bg-gold/60" aria-hidden />
-                {stats.map((s) => (
-                  <div key={s.label} className="flex flex-col justify-between">
-                    <dt className="text-[10px] uppercase tracking-[0.22em] text-cream/65">{s.label}</dt>
-                    <dd className="mt-1 mono-stat text-3xl font-light">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
+      <div className="relative container-luxe w-full pt-32 pb-12 md:pb-20">
+        <div className="vh-text">
+          <h1 className="vh-title text-5xl md:text-6xl xl:text-7xl leading-[0.98] tracking-[-0.015em] text-balance text-cream">
+            {title}
+          </h1>
+          <p className="vh-sub mt-7 max-w-[34rem] text-base md:text-lg leading-relaxed text-cream/85">
+            {subtitle}
+          </p>
+          <div className="vh-cta">{children}</div>
+          <p className="vh-place mt-8 text-sm text-gold-soft/90">{location}</p>
         </div>
       </div>
     </section>

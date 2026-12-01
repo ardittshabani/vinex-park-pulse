@@ -54,6 +54,7 @@ const SQ: Record<string, string> = {
   "Prices are shared on request. Contact our team for current pricing and floor plans.": "Çmimet jepen me kërkesë. Kontaktoni ekipin tonë për çmimet aktuale dhe planimetritë.",
   // ===== Catalog-grounded copy (Vinex Park Katalogu 2026) =====
   "Vinex Park · Viti, Kosovo": "Vinex Park · Viti, Kosovë",
+  "Viti, Kosovo": "Viti, Kosovë",
   "Where innovation meets nature.": "Ku inovacioni takohet me natyrën!",
   "A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.":
     "Një zhvillim me përdorim të përzier që bashkon banesat moderne, parkun e qytetit dhe qendrën tregtare të integruar — në zemër të Vitis.",
