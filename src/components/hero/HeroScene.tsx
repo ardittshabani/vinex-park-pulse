@@ -1,10 +1,10 @@
 /**
- * The Vinex Park façade, rebuilt in 3D (camera projection) with React Three Fiber.
+ * A Vinex Park render, rebuilt in 3D (camera projection) with React Three Fiber.
  *
  * One object: a grid pushed back along each camera ray by a depth map estimated from the
  * render itself (scripts/make-depth-map.py). Seen from its resting position the image is the
- * render, pixel for pixel; when the camera moves, the side towers, the recessed centre block,
- * the sky and the entrance ramp separate with real parallax. No geometry is invented.
+ * render, pixel for pixel; when the camera moves, near and far parts separate with real
+ * parallax. No geometry is invented. Per-photo depth range and shot: ./presets.ts.
  *
  * The render already carries its own sunlight, shadows and reflections, so the shader grades
  * that light instead of relighting it: depth of field, distance haze, a warm glint that
@@ -29,12 +29,13 @@ import {
   Vector3,
 } from "three";
 import { frame, isStage, STAGE } from "./framing";
+import type { ScenePreset } from "./presets";
 
-export type FacadeSceneProps = {
+export type HeroSceneProps = {
   /** The hero element: its size frames the shot and its pointer moves drive the camera. */
   host: HTMLElement;
   colorUrl: string;
-  depthUrl: string;
+  preset: ScenePreset;
   imageAspect: number;
   playIntro: boolean;
   /** Smaller screens: lower resolution, coarser mesh, no depth of field. */
@@ -45,11 +46,8 @@ export type FacadeSceneProps = {
   onFail: () => void;
 };
 
-// Mapping camera: the render's own vertical field of view, and the depth range it spans.
+// Mapping camera: the render's own vertical field of view.
 const MAP_TAN_Y = Math.tan((46 * Math.PI) / 180 / 2);
-const NEAR = 4;
-const FAR = 22;
-const FACADE_DIST = 7.3; // distance of the centre block, where the camera aims and focuses
 const INTRO = 6.5; // seconds
 
 const VERT = /* glsl */ `
@@ -77,6 +75,7 @@ uniform float uAperture;
 uniform float uFog;
 uniform float uExposure;
 uniform float uGlint;     // position of the travelling glint, 0..1 across the screen
+uniform float uGlintAmt;  // its strength
 uniform float uFar;
 uniform vec3 uBg;         // hero background
 uniform vec3 uFade;       // side fade, top fade (shares of the image), on/off
@@ -109,7 +108,7 @@ void main() {
   float along = dot(screen, normalize(vec2(1.0, 0.42)));
   float band = exp(-pow((along - uGlint) / 0.07, 2.0));
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c += vec3(1.0, 0.84, 0.58) * band * (0.08 + 0.22 * lum) * (1.0 - sky);
+  c += vec3(1.0, 0.84, 0.58) * band * (0.08 + 0.22 * lum) * (1.0 - sky) * uGlintAmt;
 
   // Morning haze, thicker with distance.
   float fog = 1.0 - exp(-max(vDist - 4.5, 0.0) * uFog);
@@ -137,28 +136,20 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-/** Opening shot: tilted up at the sky and tower crowns, a little forward; it cranes down and pulls back. */
-const SHOT = {
-  z: { from: -0.8, to: 0 },
-  focus: { from: 5.6, to: FACADE_DIST },
-  aperture: { from: 1.9, to: 0.35 },
-  fog: { from: 0.1, to: 0.012 },
-  exposure: { from: 0.72, to: 1.04 },
-  roll: { from: -0.012, to: 0 },
-};
+const ROLL_FROM = -0.012; // a hint of tilt at the start that levels out
 
-function Facade({
+function Scene({
   host,
   colorUrl,
-  depthUrl,
+  preset,
   imageAspect,
   playIntro,
   lite,
   background,
   onReady,
   onFail,
-}: FacadeSceneProps) {
-  const [color, depth] = useLoader(TextureLoader, [colorUrl, depthUrl]);
+}: HeroSceneProps) {
+  const [color, depth] = useLoader(TextureLoader, [colorUrl, preset.depthUrl]);
   const { gl, size, invalidate } = useThree();
 
   useMemo(() => {
@@ -188,21 +179,22 @@ function Facade({
           uColor: { value: color },
           uDepth: { value: depth },
           uTan: { value: new Vector2(MAP_TAN_Y * imageAspect, MAP_TAN_Y) },
-          uRange: { value: new Vector2(NEAR, FAR) },
+          uRange: { value: new Vector2(preset.near, preset.far) },
           uShift: { value: new Vector2(0, 0) },
           uBg: { value: new Vector3(...background) },
           uFade: { value: new Vector3(STAGE.fadeSide, STAGE.fadeTop, 0) },
           uRes: { value: new Vector2(1, 1) },
           uTime: { value: 0 },
-          uFocus: { value: FACADE_DIST },
+          uFocus: { value: preset.focus.to },
+          uGlintAmt: { value: preset.glint },
           uAperture: { value: 0 },
           uFog: { value: 0 },
           uExposure: { value: 1 },
           uGlint: { value: -1 },
-          uFar: { value: FAR },
+          uFar: { value: preset.far },
         },
       }),
-    [color, depth, imageAspect, background],
+    [color, depth, imageAspect, background, preset],
   );
 
   useEffect(
@@ -271,7 +263,8 @@ function Facade({
     }
     if (k.done) return;
 
-    const stage = isStage(window.innerWidth, window.innerHeight);
+    // The stage composition is for portrait renders only; landscape renders fill the hero.
+    const stage = imageAspect < 1 && isStage(window.innerWidth, window.innerHeight);
     const f = frame(imageAspect, size.width, size.height, stage);
     const p = intro ? easeInOut(clamp01(t / intro)) : 1;
     const pe = intro ? easeOut(clamp01(t / (intro * 0.6))) : 1;
@@ -283,11 +276,19 @@ function Facade({
     const settle = intro ? clamp01((t - intro * 0.55) / (intro * 0.45)) : 1;
 
     // Camera: resting view sits at the origin looking straight ahead (the poster, exactly).
-    // The opening looks up at the tower crowns and travels down and back to it.
-    const lookUp = f.lift * (1 - p) * MAP_TAN_Y;
-    eye.set(settle * ptr.x * 0.32, settle * -ptr.y * 0.12, lerp(SHOT.z.from, SHOT.z.to, p));
-    target.set(0, lookUp * FACADE_DIST, -FACADE_DIST);
-    const roll = lerp(SHOT.roll.from, SHOT.roll.to, p);
+    // The opening starts from the preset's position and look, and travels back to rest.
+    const q = 1 - p;
+    const [ex, ey, ez] = preset.eyeFrom;
+    const aim = preset.focus.to;
+    eye.set(ex * q + settle * ptr.x * 0.32, ey * q + settle * -ptr.y * 0.12, ez * q);
+    // Aim from the camera's base path (without the mouse), so the view settles on a fixed point
+    // that the mouse then orbits around.
+    target.set(
+      ex * q + preset.lookFrom[0] * q * aim,
+      ey * q + (preset.lookFrom[1] + f.lift * MAP_TAN_Y) * q * aim,
+      -aim,
+    );
+    const roll = ROLL_FROM * q;
     up.set(Math.sin(roll), Math.cos(roll), 0);
     const cam = state.camera as PerspectiveCamera;
     cam.position.copy(eye);
@@ -306,10 +307,10 @@ function Facade({
     (u.uFade.value as Vector3).z = stage ? 1 : 0;
     (u.uRes.value as Vector2).set(state.gl.domElement.width, state.gl.domElement.height);
     u.uTime.value = t;
-    u.uFocus.value = lerp(SHOT.focus.from, SHOT.focus.to, p);
-    u.uAperture.value = lite ? 0 : lerp(SHOT.aperture.from, SHOT.aperture.to, p);
-    u.uFog.value = lerp(SHOT.fog.from, SHOT.fog.to, p);
-    u.uExposure.value = lerp(SHOT.exposure.from, SHOT.exposure.to, pe);
+    u.uFocus.value = lerp(preset.focus.from, preset.focus.to, p);
+    u.uAperture.value = lite ? 0 : lerp(preset.aperture.from, preset.aperture.to, p);
+    u.uFog.value = lerp(preset.fog.from, preset.fog.to, p);
+    u.uExposure.value = lerp(preset.exposure.from, preset.exposure.to, pe);
     u.uGlint.value = intro ? lerp(-0.25, 1.45, clamp01((t - intro * 0.35) / (intro * 0.6))) : -1;
 
     if (k.frames === 2 || (!intro && k.frames === 0)) onReady();
@@ -324,7 +325,7 @@ function Facade({
   return <mesh geometry={geometry} material={material} frustumCulled={false} />;
 }
 
-export function FacadeScene(props: FacadeSceneProps) {
+export function HeroScene(props: HeroSceneProps) {
   const dprCap = props.lite ? 1.5 : 2;
   return (
     <Canvas
@@ -345,10 +346,10 @@ export function FacadeScene(props: FacadeSceneProps) {
       }}
     >
       <Suspense fallback={null}>
-        <Facade {...props} />
+        <Scene {...props} />
       </Suspense>
     </Canvas>
   );
 }
 
-export default FacadeScene;
+export default HeroScene;
