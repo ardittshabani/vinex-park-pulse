@@ -61,6 +61,9 @@ const CSS = `
 .bs-car { transform-box: view-box; transform-origin: 0 0; transform: translate(${PARKED_X}px, ${PARK_FLOOR}px); }
 .bs-car-line { fill: var(--background); stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
 .bs-svg[data-focus="parking"] .bs-car-line { stroke: var(--hot); }
+.bs-wheel { transform-box: fill-box; transform-origin: center; }
+.bs-beam { fill: var(--hot); opacity: 0; }
+.bs-warm { fill: none; stroke: var(--hot); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
 .bs-cont { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .bs-label { fill: currentColor; font-size: 13px; }
 .bs-group { transition: opacity .35s ease; }
@@ -88,6 +91,9 @@ const CSS = `
   .bs-run .bs-fan { animation: bs-spin 0.55s linear 5s 5; }
   .bs-run .bs-flow { animation: bs-flow ${FLOW_MS}s cubic-bezier(.4,0,.6,1) 5.3s both; }
   .bs-run .bs-car { animation: bs-drive ${DRIVE_S}s linear 7.8s both; }
+  .bs-run .bs-wheel { animation: bs-roll .45s linear 7.8s ${(DRIVE_S / 0.45).toFixed(2)}; }
+  .bs-run .bs-beam { animation: bs-beam ${DRIVE_S}s linear 7.8s both; }
+  .bs-run .bs-warm { animation: bs-warm ${FLOW_MS}s cubic-bezier(.4,0,.6,1) 5.3s both; }
   /* Replays when a toggle is chosen (restarted by re-setting data-play). */
   .bs-svg[data-play="lift"] .bs-parcel { animation: bs-drop-r 2.6s cubic-bezier(.45,0,.55,1) .2s both; }
   .bs-svg[data-play="lift"] .bs-hatch { animation: bs-in .01s both, bs-flash-r 0.7s ease calc(var(--hr, 0s) + .2s) backwards; }
@@ -95,6 +101,9 @@ const CSS = `
   .bs-svg[data-play="heat"] .bs-flow { animation: bs-flow-r ${FLOW_MS}s cubic-bezier(.4,0,.6,1) .3s both; }
   .bs-svg[data-play="heat"] .bs-pump { animation: bs-in .01s both, bs-glow-r 0.9s ease calc(var(--pr, 0s) + .3s) backwards; }
   .bs-svg[data-play="parking"] .bs-car { animation: bs-drive-r ${DRIVE_S}s linear .2s both; }
+  .bs-svg[data-play="parking"] .bs-wheel { animation: bs-roll-r .45s linear .2s ${(DRIVE_S / 0.45).toFixed(2)}; }
+  .bs-svg[data-play="parking"] .bs-beam { animation: bs-beam-r ${DRIVE_S}s linear .2s both; }
+  .bs-svg[data-play="heat"] .bs-warm { animation: bs-warm-r ${FLOW_MS}s cubic-bezier(.4,0,.6,1) .3s both; }
 }
 /* Along the street, tilt onto the ramp, down to the parking floor, level out, roll to a stop. */
 @keyframes bs-drive {
@@ -118,18 +127,38 @@ const CSS = `
 @keyframes bs-draw { 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; stroke-dasharray: none; } }
 @keyframes bs-fade { from { opacity: 0; } }
 @keyframes bs-in { from { opacity: 0; } to { opacity: 1; } }
+/* Falls, lands with a small bounce, settles and fades. */
 @keyframes bs-drop {
-  0% { opacity: 0; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(0); animation-timing-function: cubic-bezier(.5,0,.9,.6); }
   6% { opacity: 1; }
-  94% { opacity: 1; }
+  82% { transform: translateY(${GROUND - floorTop(9) - 18}px); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  89% { transform: translateY(${GROUND - floorTop(9) - 24}px); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  94% { opacity: 1; transform: translateY(${GROUND - floorTop(9) - 18}px); }
   100% { opacity: 0; transform: translateY(${GROUND - floorTop(9) - 18}px); }
+}
+@keyframes bs-roll { to { transform: rotate(360deg); } }
+@keyframes bs-beam { 0%, 24% { opacity: 0; } 32%, 84% { opacity: .3; } 100% { opacity: 0; } }
+@keyframes bs-warm {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  80% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
 }
 @keyframes bs-flash { 0% { fill: var(--background); } 35% { fill: var(--hot); } 100% { fill: var(--background); } }
 @keyframes bs-glow { 0% { fill: var(--background); } 40% { fill: var(--hot); } 100% { fill: var(--background); } }
 `;
 
 /** Copies of the sequence keyframes under new names, used by the toggle replays. */
-const REPLAY_CSS = replayKeyframes(CSS, ["bs-drop", "bs-flash", "bs-spin", "bs-flow", "bs-glow", "bs-drive"]);
+const REPLAY_CSS = replayKeyframes(CSS, [
+  "bs-drop",
+  "bs-flash",
+  "bs-spin",
+  "bs-flow",
+  "bs-glow",
+  "bs-drive",
+  "bs-roll",
+  "bs-beam",
+  "bs-warm",
+]);
 
 export function BuildingSection() {
   const { t } = useT();
@@ -163,7 +192,7 @@ export function BuildingSection() {
   // Timing (seconds): frame draws first, then floors bottom-up; the parcel passes floor 9 → 1;
   // then the roof units start and the warm pulse lights floor 10 → 1 on its way down.
   const floorDelay = (n: number) => 0.35 + n * 0.12;
-  const hatchIn = (n: number) => ((9 - n) / 9) * 2.4 + 0.15; // after the parcel starts
+  const hatchIn = (n: number) => ((9 - n) / 9) * 2.0 + 0.15; // after the parcel starts
   const hatchAt = (n: number) => 2.3 + hatchIn(n);
   const pumpAt = (n: number) => 5.3 + pulseAt(n);
 
@@ -444,6 +473,12 @@ export function BuildingSection() {
                   </g>
                 );
               })}
+              {/* Warm line that fills the riser behind the pulse */}
+              <path
+                className="bs-warm"
+                pathLength={1}
+                d={`M${RISER.x} ${RISER.top}V${RISER.bottom}`}
+              />
               <circle className="bs-flow" cx={RISER.x} cy={RISER.top} r={4.5} />
             </g>
 
@@ -514,12 +549,17 @@ export function BuildingSection() {
               </text>
               {/* A car: side view, origin at the middle of its wheels' contact line */}
               <g className="bs-car" aria-hidden="true">
+                <polygon className="bs-beam" points="17,-8 48,-14 48,-1" />
                 <path
                   className="bs-car-line"
                   d="M-17 -4 L-17 -9 L-9 -10 L-5 -15 L7 -15 L11 -10 L17 -9 L17 -4 Z"
                 />
-                <circle className="bs-car-line" cx={-9} cy={-3} r={3} />
-                <circle className="bs-car-line" cx={9} cy={-3} r={3} />
+                {[-9, 9].map((x) => (
+                  <g key={x} className="bs-wheel">
+                    <circle className="bs-car-line" cx={x} cy={-3} r={3} />
+                    <path className="bs-car-line" d={`M${x - 2.4} -3h4.8M${x} -5.4v4.8`} />
+                  </g>
+                ))}
               </g>
             </g>
           </svg>
