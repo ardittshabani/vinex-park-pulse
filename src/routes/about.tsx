@@ -70,7 +70,7 @@ function AboutPage() {
   return (
     <>
       <CinematicHero
-        title={t("Where innovation meets nature.")}
+        title={t("The team behind Vinex Park.")}
         subtitle={t(
           "A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.",
         )}

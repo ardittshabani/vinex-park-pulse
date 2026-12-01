@@ -64,6 +64,11 @@ const SQ: Record<string, string> = {
   // ===== Catalog-grounded copy (Vinex Park Katalogu 2026) =====
   "Vinex Park · Viti, Kosovo": "Vinex Park · Viti, Kosovë",
   "Viti, Kosovo": "Viti, Kosovë",
+  "The team behind Vinex Park.": "Ekipi pas Vinex Park.",
+  "November 2026": "Nëntor 2026",
+  "Construction update: November 2026": "Ecuria e ndërtimit: nëntor 2026",
+  "Block 1's structure is complete and finishing works inside and outside are under way. Block 2 is under construction, Block 3 is at foundation stage and Blocks 4–7 are planned.": "Struktura e Bllokut 1 ka përfunduar dhe punimet përfundimtare brenda dhe jashtë janë në vazhdim. Blloku 2 është në ndërtim, Blloku 3 në fazën e themeleve, ndërsa Blloqet 4–7 janë të planifikuara.",
+  "See construction progress": "Shiko ecurinë e ndërtimit",
   "Where innovation meets nature.": "Ku inovacioni takohet me natyrën!",
   "A mixed-use development uniting modern residences, a city park and an integrated shopping centre — in the heart of Viti.":
     "Një zhvillim me përdorim të përzier që bashkon banesat moderne, parkun e qytetit dhe qendrën tregtare të integruar — në zemër të Vitis.",

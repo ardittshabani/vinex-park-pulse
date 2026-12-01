@@ -4,7 +4,6 @@ import { CinematicHero } from "@/components/hero/CinematicHero";
 import { PARK } from "@/components/hero/presets";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
-import heroAerial from "@/assets/catalog/hero-aerial.png.asset.json";
 import { photos } from "@/lib/photos.gen";
 import tourVideo from "@/assets/vinex-tour-720.mp4";
 import tourPoster from "@/assets/vinex-tour-poster.webp";
@@ -30,8 +29,6 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: heroAerial.url },
-      { name: "twitter:image", content: heroAerial.url },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
