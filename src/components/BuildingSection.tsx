@@ -5,12 +5,15 @@ import { useT } from "@/lib/i18n";
  * An architectural section through Block 1, drawn in SVG.
  *
  * Shows only stated facts: nine residential floors, penthouses (with pools) on floor 10 of
- * Block 1, a waste lift on every floor, an individual heat pump per residence and the
- * underground parking level shared across the whole complex. No flat counts, layouts or dimensions: it is captioned as a diagram, not to scale.
+ * Block 1, a waste lift on every floor, an individual heat pump per residence installed on the
+ * roof of the block, and the underground parking level shared across the whole complex. No flat
+ * or unit counts, layouts or dimensions: it is captioned as a diagram, not to scale.
  *
  * One orchestrated moment when it scrolls into view: the linework draws itself floor by floor,
- * a parcel drops down the waste-lift shaft lighting each floor's hatch, and the heat pumps light
- * up floor by floor. Then it is still. The toggles highlight one system and dim the rest.
+ * a parcel drops down the waste-lift shaft lighting each floor's hatch, then the heat pumps on the
+ * roof start and a warm pulse runs down the riser, lighting each floor from 10 down to 1. Then it
+ * is still. The toggles highlight one system and dim the rest; the waste-lift and heat-pump
+ * toggles also replay their sequence.
  * Without JavaScript or with reduced motion, the finished drawing shows straight away.
  */
 
@@ -25,6 +28,15 @@ const FLOOR_H = 36;
 const floorTop = (n: number) => 520 - FLOOR_H * n; // n = 1..9
 const PENT_TOP = floorTop(9) - 40;
 const SHAFT = { x: 420, w: 24 };
+// Heat pumps on the roof: a row of units on the penthouse roof, a riser down the left side.
+const UNITS = [170, 208, 246, 284, 322, 360]; // a repeating pattern, not a unit count
+const UNIT = { y: PENT_TOP - 22, w: 32, h: 20 };
+const RISER = { x: 140, top: PENT_TOP + 4, bottom: floorTop(1) + 18 };
+const FLOW_MS = 2.2; // seconds for the warm pulse to run from the roof to floor 1
+const heatMarker = (n: number) =>
+  n === 10 ? { cx: 172, cy: PENT_TOP + 20 } : { cx: X0 + 26, cy: floorTop(n) + 18 };
+/** Seconds after the pulse leaves the roof until it reaches floor n's branch. */
+const pulseAt = (n: number) => ((heatMarker(n).cy - RISER.top) / (RISER.bottom - RISER.top)) * FLOW_MS;
 
 const CSS = `
 .bs-svg { --ink: var(--espresso); --hot: var(--gold); --fill: var(--gold-soft); }
@@ -33,7 +45,8 @@ const CSS = `
 .bs-fill { fill: var(--fill); opacity: 0.35; stroke: none; }
 .bs-hatch { fill: var(--background); stroke: var(--ink); stroke-width: 1; }
 .bs-pump { fill: var(--background); stroke: var(--ink); stroke-width: 1; }
-.bs-parcel { fill: var(--hot); opacity: 0; }
+.bs-parcel, .bs-flow { fill: var(--hot); opacity: 0; }
+.bs-fan { transform-box: fill-box; transform-origin: center; }
 .bs-cont { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .bs-label { fill: currentColor; font-size: 13px; }
 .bs-group { transition: opacity .35s ease; }
@@ -43,6 +56,7 @@ const CSS = `
 .bs-svg[data-focus="penthouse"] .bs-pent,
 .bs-svg[data-focus="parking"] .bs-park { opacity: 1; }
 .bs-svg[data-focus="lift"] .bs-lift .bs-line,
+.bs-svg[data-focus="heat"] .bs-heat .bs-line,
 .bs-svg[data-focus="penthouse"] .bs-pent .bs-line,
 .bs-svg[data-focus="parking"] .bs-park .bs-line { stroke: var(--hot); stroke-width: 2; }
 .bs-svg[data-focus="parking"] .bs-park .bs-cont { stroke: var(--hot); }
@@ -57,8 +71,25 @@ const CSS = `
   .bs-run .bs-parcel { animation: bs-drop 2.6s cubic-bezier(.45,0,.55,1) 2.3s both; }
   .bs-run .bs-hatch { animation: bs-in 0.6s ease var(--d, 0s) both, bs-flash 0.7s ease var(--h, 0s) backwards; }
   .bs-run .bs-pump { animation: bs-in 0.6s ease var(--d, 0s) both, bs-glow 0.9s ease var(--p, 0s) backwards; }
+  .bs-run .bs-fan { animation: bs-spin 0.55s linear 5s 5; }
+  .bs-run .bs-flow { animation: bs-flow ${FLOW_MS}s cubic-bezier(.4,0,.6,1) 5.3s both; }
+  /* Replays when a toggle is chosen (restarted by re-setting data-play). */
+  .bs-svg[data-play="lift"] .bs-parcel { animation: bs-drop 2.6s cubic-bezier(.45,0,.55,1) .2s both; }
+  .bs-svg[data-play="lift"] .bs-hatch { animation: bs-in .01s both, bs-flash 0.7s ease calc(var(--hr, 0s) + .2s) backwards; }
+  .bs-svg[data-play="heat"] .bs-fan { animation: bs-spin 0.55s linear 0s 5; }
+  .bs-svg[data-play="heat"] .bs-flow { animation: bs-flow ${FLOW_MS}s cubic-bezier(.4,0,.6,1) .3s both; }
+  .bs-svg[data-play="heat"] .bs-pump { animation: bs-in .01s both, bs-glow 0.9s ease calc(var(--pr, 0s) + .3s) backwards; }
 }
-@keyframes bs-draw { to { stroke-dashoffset: 0; } }
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+@keyframes bs-flow {
+  0% { opacity: 0; transform: translateY(0); }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(${RISER.bottom - RISER.top}px); }
+}
+/* The dash is measured with pathLength, which non-scaling strokes skew slightly: switch to a solid
+   stroke at the very end so every line finishes complete. */
+@keyframes bs-draw { 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; stroke-dasharray: none; } }
 @keyframes bs-fade { from { opacity: 0; } }
 @keyframes bs-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bs-drop {
@@ -77,6 +108,7 @@ export function BuildingSection() {
   const [focus, setFocus] = useState<Focus | null>(null);
   const [armed, setArmed] = useState(false);
   const [run, setRun] = useState(false);
+  const [play, setPlay] = useState<Focus | null>(null);
 
   // Arm the drawing (hide it) only when JavaScript runs and motion is allowed, then draw it
   // once it is properly in view. Without JS the finished drawing is simply there.
@@ -107,7 +139,7 @@ export function BuildingSection() {
     {
       id: "heat",
       label: t("Heat pump per residence"),
-      text: t("Every residence has its own heat pump for efficient heating and cooling."),
+      text: t("Every residence has its own heat pump, installed on the roof of the block."),
     },
     {
       id: "penthouse",
@@ -123,10 +155,21 @@ export function BuildingSection() {
   const active = options.find((o) => o.id === focus);
 
   // Timing (seconds): frame draws first, then floors bottom-up; the parcel passes floor 9 → 1;
-  // heat pumps light floor 1 → 10.
+  // then the roof units start and the warm pulse lights floor 10 → 1 on its way down.
   const floorDelay = (n: number) => 0.35 + n * 0.12;
-  const hatchAt = (n: number) => 2.3 + ((9 - n) / 9) * 2.4 + 0.15;
-  const pumpAt = (n: number) => 5.1 + (n - 1) * 0.11;
+  const hatchIn = (n: number) => ((9 - n) / 9) * 2.4 + 0.15; // after the parcel starts
+  const hatchAt = (n: number) => 2.3 + hatchIn(n);
+  const pumpAt = (n: number) => 5.3 + pulseAt(n);
+
+  // Choosing the waste-lift or heat-pump toggle replays that system's sequence.
+  const choose = (id: Focus, on: boolean) => {
+    const next = on ? null : id;
+    setFocus(next);
+    setPlay(null);
+    if (next === "lift" || next === "heat") {
+      requestAnimationFrame(() => requestAnimationFrame(() => setPlay(next)));
+    }
+  };
 
   return (
     <section className="container-luxe section-y">
@@ -136,7 +179,7 @@ export function BuildingSection() {
           <h2 className="text-4xl md:text-5xl text-balance">{t("Inside a Vinex Park block.")}</h2>
           <p className="mt-5 max-w-md text-foreground/70 leading-relaxed">
             {t(
-              "A section through Block 1: nine residential floors, penthouses on floor 10 and parking underground.",
+              "A section through Block 1: nine residential floors, penthouses on floor 10, heat pumps on the roof and parking underground.",
             )}
           </p>
 
@@ -148,7 +191,7 @@ export function BuildingSection() {
                   key={o.id}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setFocus(on ? null : o.id)}
+                  onClick={() => choose(o.id, on)}
                   className={`flex w-full items-center gap-4 border-t border-foreground/15 py-3.5 text-left text-[15px] transition-colors last:border-b ${
                     on ? "text-foreground" : "text-foreground/70 hover:text-foreground"
                   }`}
@@ -177,6 +220,7 @@ export function BuildingSection() {
             viewBox="0 0 600 640"
             className={`bs-svg w-full h-auto max-h-[78vh] text-foreground/75 ${armed ? "bs-armed" : ""} ${run ? "bs-run" : ""}`}
             data-focus={focus ?? undefined}
+            data-play={play ?? undefined}
             role="img"
             aria-labelledby="bs-title"
           >
@@ -302,6 +346,7 @@ export function BuildingSection() {
                   style={{
                     ["--d" as string]: `${floorDelay(n) + 0.5}s`,
                     ["--h" as string]: `${hatchAt(n)}s`,
+                    ["--hr" as string]: `${hatchIn(n)}s`,
                   }}
                 />
               ))}
@@ -314,13 +359,68 @@ export function BuildingSection() {
               />
             </g>
 
-            {/* Heat pumps: one marker per floor stands for "a heat pump in every residence" */}
+            {/* Heat pumps: units on the roof, a riser down the block and a branch to every floor.
+                One marker per floor stands for "a heat pump in every residence". */}
             <g className="bs-group bs-heat">
+              <text
+                className="bs-label"
+                x={(UNITS[0] + UNITS[UNITS.length - 1] + UNIT.w) / 2}
+                y={UNIT.y - 10}
+                textAnchor="middle"
+                style={{ ["--d" as string]: "2.1s" }}
+              >
+                {t("Heat pumps on the roof")}
+              </text>
+              {UNITS.map((x, i) => (
+                <g key={x}>
+                  <rect
+                    className="bs-line bs-thin"
+                    pathLength={1}
+                    x={x}
+                    y={UNIT.y}
+                    width={UNIT.w}
+                    height={UNIT.h}
+                    style={{ ["--d" as string]: `${1.85 + i * 0.05}s` }}
+                  />
+                  <g className="bs-fan">
+                    <circle
+                      className="bs-line bs-thin"
+                      pathLength={1}
+                      cx={x + UNIT.w / 2}
+                      cy={UNIT.y + UNIT.h / 2}
+                      r={6}
+                      style={{ ["--d" as string]: `${1.95 + i * 0.05}s` }}
+                    />
+                    <path
+                      className="bs-line bs-thin"
+                      pathLength={1}
+                      d={`M${x + UNIT.w / 2 - 5} ${UNIT.y + UNIT.h / 2}h10M${x + UNIT.w / 2} ${UNIT.y + UNIT.h / 2 - 5}v10`}
+                      style={{ ["--d" as string]: `${1.95 + i * 0.05}s` }}
+                    />
+                  </g>
+                </g>
+              ))}
+              {/* Riser: from the first unit, over the parapet and down the block */}
+              <path
+                className="bs-line bs-thin"
+                pathLength={1}
+                d={`M${UNITS[0] + UNIT.w / 2} ${UNIT.y + UNIT.h}V${RISER.top}H${RISER.x}V${RISER.bottom}`}
+                style={{ ["--d" as string]: "2s" }}
+              />
               {[...FLOORS, 10].map((n) => {
-                const cx = n === 10 ? 172 : X0 + 26;
-                const cy = n === 10 ? PENT_TOP + 20 : floorTop(n) + 18;
+                const { cx, cy } = heatMarker(n);
+                const fromRight = cx > RISER.x;
                 return (
                   <g key={n}>
+                    <line
+                      className="bs-line bs-thin"
+                      pathLength={1}
+                      x1={RISER.x}
+                      y1={cy}
+                      x2={fromRight ? cx - 7 : cx + 7}
+                      y2={cy}
+                      style={{ ["--d" as string]: `${2.1 + (10 - n) * 0.03}s` }}
+                    />
                     <circle
                       className="bs-pump"
                       cx={cx}
@@ -329,6 +429,7 @@ export function BuildingSection() {
                       style={{
                         ["--d" as string]: `${(n === 10 ? 1.7 : floorDelay(n)) + 0.6}s`,
                         ["--p" as string]: `${pumpAt(n)}s`,
+                        ["--pr" as string]: `${pulseAt(n)}s`,
                       }}
                     />
                     <path
@@ -340,6 +441,7 @@ export function BuildingSection() {
                   </g>
                 );
               })}
+              <circle className="bs-flow" cx={RISER.x} cy={RISER.top} r={4.5} />
             </g>
 
             {/* Underground parking: one shared level under the whole complex, so it runs past
