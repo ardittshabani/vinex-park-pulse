@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import type { Photo } from "@/lib/photo";
-import depthUrl from "@/assets/hero/facade-depth.webp";
-import type { FacadeSceneProps } from "./FacadeScene";
+import type { HeroSceneProps } from "./HeroScene";
+import type { ScenePreset } from "./presets";
 
 /**
- * Home page hero: the opening of an architectural film about the Vinex Park façade.
+ * Home page hero: the opening of an architectural film about a Vinex Park render.
  *
- * - The poster (the façade render, framed exactly like the camera's resting view) paints first:
+ * - The poster (the render, framed exactly like the camera's resting view) paints first:
  *   it is the page's largest element and the fallback for every case below.
  * - On devices with a real GPU, React Three Fiber is loaded after first paint and rebuilds the
- *   render in 3D. The camera opens tilted up at the sky and tower crowns, cranes down and pulls
- *   back onto the façade, then holds still; the mouse turns the view a little.
+ *   render in 3D. The camera opens on the preset's starting shot (./presets.ts) and travels back
+ *   to rest, then holds still; the mouse turns the view a little.
  * - The headline is uncovered in thin horizontal bands, like floor slabs, then the text, the
  *   buttons and the location follow. This is CSS, so it also runs before or without JavaScript.
  *
@@ -23,6 +23,8 @@ type Props = {
   subtitle: string;
   location: string;
   photo: Photo;
+  /** Depth map and opening shot for this photo. */
+  preset: ScenePreset;
   children?: ReactNode;
 };
 
@@ -31,12 +33,20 @@ let playedThisLoad = false;
 const INTRO_WINDOW_MS = 1600; // the scene must be ready while the curtain is still up
 
 const CSS = `
-/* Poster: cover on portrait screens; on wider screens the façade stands full height on the
-   right and fades into the green (see ./framing.ts, COVER and STAGE). */
+/* Poster: fills the hero (see ./framing.ts, COVER). A portrait render (.vh-stage) instead stands
+   full height on the right of wide screens and fades into the green (STAGE). */
 .vh-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 41%; transform: scale(1.1); }
-.vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 88%, transparent) 45%, color-mix(in oklab, var(--espresso) 55%, transparent) 75%, color-mix(in oklab, var(--espresso) 25%, transparent) 100%); }
+.vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 72%, transparent) 40%, color-mix(in oklab, var(--espresso) 25%, transparent) 75%, transparent 100%); }
+/* A white façade needs a deeper shadow for cream text on a phone. */
+.vh-stage .vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 88%, transparent) 45%, color-mix(in oklab, var(--espresso) 55%, transparent) 75%, color-mix(in oklab, var(--espresso) 25%, transparent) 100%); }
 @media (min-aspect-ratio: 1/1) {
-  .vh-poster {
+  .vh-text { max-width: 44rem; }
+  .vh-shade {
+    background:
+      linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 55%, transparent) 38%, transparent 72%),
+      linear-gradient(to right, color-mix(in oklab, var(--espresso) 50%, transparent), transparent 62%);
+  }
+  .vh-stage .vh-poster {
     inset: auto; top: 50%; left: 66%; height: 106%; width: auto; max-width: none; object-fit: fill;
     transform: translate(-50%, -50%);
     -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%);
@@ -44,8 +54,8 @@ const CSS = `
     mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 12%);
     mask-composite: intersect;
   }
-  .vh-text { max-width: min(36rem, 38%); }
-  .vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 45%, transparent) 30%, transparent 60%); }
+  .vh-stage .vh-text { max-width: min(36rem, 38%); }
+  .vh-stage .vh-shade { background: linear-gradient(to top, var(--espresso) 0%, color-mix(in oklab, var(--espresso) 45%, transparent) 30%, transparent 60%); }
 }
 @property --vh-open { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 .vh-scene { opacity: 0; transition: opacity 1.2s ease; }
@@ -110,12 +120,12 @@ function hasGpu() {
   }
 }
 
-export function CinematicHero({ title, subtitle, location, photo, children }: Props) {
+export function CinematicHero({ title, subtitle, location, photo, preset, children }: Props) {
   const hostRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [play] = useState(() => !playedThisLoad);
-  const [Scene, setScene] = useState<ComponentType<FacadeSceneProps> | null>(null);
-  const [sceneProps, setSceneProps] = useState<Omit<FacadeSceneProps, "onReady" | "onFail"> | null>(
+  const [Scene, setScene] = useState<ComponentType<HeroSceneProps> | null>(null);
+  const [sceneProps, setSceneProps] = useState<Omit<HeroSceneProps, "onReady" | "onFail"> | null>(
     null,
   );
   const [sceneOn, setSceneOn] = useState(false);
@@ -140,19 +150,19 @@ export function CinematicHero({ title, subtitle, location, photo, children }: Pr
     const mountedAt = performance.now();
     let cancelled = false;
     const boot = () =>
-      import("./FacadeScene").then((m) => {
+      import("./HeroScene").then((m) => {
         if (cancelled) return;
         const img = imgRef.current;
         setSceneProps({
           host,
           colorUrl: img?.currentSrc || photo.src,
-          depthUrl,
+          preset,
           imageAspect: photo.width / photo.height,
           playIntro: play && performance.now() - mountedAt < INTRO_WINDOW_MS,
           lite: host.clientWidth < 768,
           background: backgroundRgb(host),
         });
-        setScene(() => m.FacadeScene);
+        setScene(() => m.HeroScene);
       });
     const idle = window.requestIdleCallback
       ? window.requestIdleCallback(() => void boot(), { timeout: 300 })
@@ -162,16 +172,16 @@ export function CinematicHero({ title, subtitle, location, photo, children }: Pr
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
     };
-  }, [photo, play]);
+  }, [photo, preset, play]);
 
   return (
     <section
       ref={hostRef}
-      className={`relative w-full overflow-hidden dark-band min-h-[92svh] flex items-end ${play ? "vh-play" : ""}`}
+      className={`relative w-full overflow-hidden dark-band min-h-[92svh] flex items-end ${play ? "vh-play" : ""} ${photo.width < photo.height ? "vh-stage" : ""}`}
     >
       <style>{CSS}</style>
 
-      {/* Poster: framed like the camera's resting view (see ./framing.ts, POSTER). */}
+      {/* Poster: framed like the camera's resting view (see ./framing.ts). */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <picture>
           <source type="image/avif" srcSet={photo.avif} sizes="100vw" />
@@ -202,8 +212,7 @@ export function CinematicHero({ title, subtitle, location, photo, children }: Pr
         )}
       </div>
 
-      {/* Forest-green shadow under the text, so cream type reads on any part of the façade. */}
-      {/* Portrait: the text sits over the façade, so the shadow reaches high. Wide: it only grounds the building. */}
+      {/* Forest-green shadow under the text, so cream type reads on any part of the render. */}
       <div className="vh-shade absolute inset-0" aria-hidden="true" />
 
       {play && (
