@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
+import { MallSection } from "@/components/MallSection";
 import { Figure } from "@/components/Figure";
 import { photos } from "@/lib/photos.gen";
 import { useT } from "@/lib/i18n";
@@ -46,6 +47,8 @@ function MallPage() {
           aspect="aspect-[3/2] md:aspect-[21/9]"
         />
       </section>
+
+      <MallSection />
 
 
       <StatGrid
