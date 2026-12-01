@@ -1,4 +1,5 @@
 // Source: Vinex Park Katalogu 2026. Prices are not published in the catalog.
+// Block 2 floors (1 – 9) confirmed by the Vinex team, December 2026.
 export type Unit = {
   slug: string;
   block: "Block 1" | "Block 2";
@@ -18,9 +19,9 @@ export const units: Unit[] = [
   { slug: "block-1-tipi-5", block: "Block 1", name: "Tipi 5", bedrooms: 1, area: "61.51", floors: "1 – 9" },
   { slug: "block-1-tipi-6", block: "Block 1", name: "Tipi 6", bedrooms: 3, area: "123.00", floors: "1 – 9" },
   { slug: "block-1-tipi-7", block: "Block 1", name: "Tipi 7", bedrooms: 3, area: "121.28", floors: "1 – 9" },
-  { slug: "block-2-tipi-1", block: "Block 2", name: "Tipi 1", bedrooms: 2, area: "103.69", floors: null },
-  { slug: "block-2-tipi-2", block: "Block 2", name: "Tipi 2", bedrooms: 3, area: "131.27", floors: null },
-  { slug: "block-2-tipi-3", block: "Block 2", name: "Tipi 3", bedrooms: 2, area: "99.08", floors: null },
+  { slug: "block-2-tipi-1", block: "Block 2", name: "Tipi 1", bedrooms: 2, area: "103.69", floors: "1 – 9" },
+  { slug: "block-2-tipi-2", block: "Block 2", name: "Tipi 2", bedrooms: 3, area: "131.27", floors: "1 – 9" },
+  { slug: "block-2-tipi-3", block: "Block 2", name: "Tipi 3", bedrooms: 2, area: "99.08", floors: "1 – 9" },
 ];
 
 export const sharedFeatures = [

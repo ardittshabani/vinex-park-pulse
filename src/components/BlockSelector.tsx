@@ -203,7 +203,7 @@ export function BlockSelector() {
                   {b === "Block 1"
                     ? t("Tap a type on the floor plan. Each type repeats on floors 1 to 9.")
                     : b === "Block 2"
-                      ? t("Tap a type to see its plan and size.")
+                      ? t("Tap a type to see its plan. Each type repeats on floors 1 to 9.")
                       : t("Block 3 is at foundation stage. Its apartment types will be shown here once they are ready.")}
                 </p>
               </div>
@@ -261,7 +261,7 @@ export function BlockSelector() {
               <p className="text-foreground/70">
                 {block === "Block 1"
                   ? t("Choose a type on the plan to see its size and floors.")
-                  : t("Choose a type to see its size.")}
+                  : t("Choose a type to see its size and floors.")}
               </p>
             )}
           </div>
