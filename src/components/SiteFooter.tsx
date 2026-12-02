@@ -77,7 +77,11 @@ export function SiteFooter() {
         {/* On phones, extra room below so the floating "Ask Vinex Park" button never covers this row */}
         <div className="container-luxe pt-5 pb-[4.5rem] md:pb-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/75">
           <div>© {new Date().getFullYear()} Vinex Park. {t("All rights reserved.")}</div>
-          <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
+          <div className="flex items-center gap-3">
+            <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
+            <span aria-hidden className="text-foreground/30">·</span>
+            <span className="text-[11px]">{t("Website by Ardit Shabani")}</span>
+          </div>
         </div>
       </div>
     </footer>
