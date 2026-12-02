@@ -381,7 +381,6 @@ const SQ: Record<string, string> = {
     "Bisedoni me ekipin tonë për qiradhënie, rezervime banesash dhe mundësi investimi.",
   
   "All rights reserved.": "Të gjitha të drejtat e rezervuara.",
-  "Website by Ardit Shabani": "Uebfaqja nga Ardit Shabani",
   "Call us": "Na telefononi",
   "Quick contact": "Kontakt i shpejtë",
   "Compare": "Krahaso",
