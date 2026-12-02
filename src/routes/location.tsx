@@ -4,7 +4,6 @@ import { PageHero } from "@/components/PageHero";
 import { StatGrid } from "@/components/StatGrid";
 import { Figure } from "@/components/Figure";
 import { photos } from "@/lib/photos.gen";
-import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import { useT } from "@/lib/i18n";
 import { SiteExplorer } from "@/components/SiteExplorer";
 import { WhyVinex } from "@/components/WhyVinex";
@@ -40,16 +39,6 @@ function LocationPage() {
           { value: "61000", label: t("Postal code") },
         ]}
       />
-
-      <section className="container-luxe pt-12 md:pt-16">
-        <Figure
-          src={masterplan.url}
-          alt={t("Masterplan render showing Vinex Park's residences, park and shopping centre on a single site")}
-          eyebrow={t("Site overview")}
-          caption={t("7 planned residential blocks, a central park and Qendra Tregtare on one address.")}
-          aspect="aspect-[21/9]"
-        />
-      </section>
 
       <section className="container-luxe section-y">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10">

@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useT } from "@/lib/i18n";
-import masterplan from "@/assets/catalog/masterplan.jpg.asset.json";
 import aerial from "@/assets/catalog/aerial-render.jpg.asset.json";
 import { photos as prepared } from "@/lib/photos.gen";
 import { isPhoto, type Photo } from "@/lib/photo";
@@ -36,7 +35,6 @@ type Cat = (typeof categories)[number];
 // Source: Vinex Park Katalogu 2026. A short, curated set: one photo per view, no near-duplicates.
 // Equipment photos (heat pump, waste lift) live on the Infrastructure page.
 const photos: { src: string | Photo; alt: string; cat: Exclude<Cat, "All">; position?: string }[] = [
-  { src: masterplan.url, alt: "Masterplan render showing Vinex Park's residences, park and shopping centre on a single site", cat: "Project" },
   { src: aerial.url, alt: "Street-level render of the Vinex Park residential blocks", cat: "Project" },
   { src: prepared.facade, alt: "The Vinex Park façade rising in the centre of Viti", cat: "Project", position: "object-[center_35%]" },
   { src: mall.url, alt: "Aerial render of Qendra Tregtare at Vinex Park", cat: "Shopping centre" },
