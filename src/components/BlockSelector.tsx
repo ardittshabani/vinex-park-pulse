@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { units, type Unit } from "@/lib/units";
-import { getPlan } from "@/lib/floorplans";
 import {
   PLATE_BLOCK,
   PLATE_BLOCKS,
@@ -12,6 +11,7 @@ import {
   PLATE_VIEWBOX,
   SITE_VIEWBOX,
 } from "@/lib/block1-plate";
+import { B2_BLOCK, B2_UNITS, B2_VIEWBOX } from "@/lib/block2-plate";
 import { B3_BLOCK, B3_UNITS, B3_VIEWBOX } from "@/lib/block3-plate";
 
 /**
@@ -185,9 +185,7 @@ export function BlockSelector() {
                 <p className="mt-5 max-w-sm text-foreground/70 leading-relaxed">
                   {b === "Block 1"
                     ? t("Tap a type on the floor plan. Each type repeats on floors 1 to 9.")
-                    : b === "Block 2"
-                      ? t("Tap a type to see its plan. Each type repeats on floors 1 to 9.")
-                      : t("Tap a type on the floor plan to see its size and plans.")}
+                    : t("Tap a type on the floor plan to see its size and plans.")}
                 </p>
               </div>
             ))}
@@ -232,11 +230,9 @@ export function BlockSelector() {
               </>
             ) : (
               <p className="text-foreground/70">
-                {block === "Block 1"
-                  ? t("Choose a type on the plan to see its size and floors.")
-                  : block === "Block 2"
-                    ? t("Choose a type to see its size and floors.")
-                    : t("Choose a type on the plan to see its size.")}
+                {block === "Block 3"
+                  ? t("Choose a type on the plan to see its size.")
+                  : t("Choose a type on the plan to see its size and floors.")}
               </p>
             )}
           </div>
@@ -336,42 +332,17 @@ export function BlockSelector() {
               />
             </Slide>
 
-            {/* Block 2: no position diagram in the catalogue, so the plans themselves */}
+            {/* Block 2: schematic floor plate derived from the developer's site plan */}
             <Slide i={1} active={active} moved={moved}>
-              <div className="grid grid-cols-3 gap-3 sm:gap-4" role="group" aria-label={t("Block 2 apartment types")}>
-                {BLOCK_UNITS["Block 2"].map((u, k) => {
-                  const on = picked["Block 2"] === u.slug;
-                  return (
-                    <button
-                      key={u.slug}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => pick("Block 2", u.slug)}
-                      className={`bk-rise group text-left border p-2 sm:p-3 transition-colors ${
-                        on ? "border-foreground bg-gold-soft/40" : "border-foreground/20 hover:border-foreground/50"
-                      }`}
-                      style={{ "--i": k } as CSSProperties}
-                    >
-                      {/* Fixed box: an image arriving mid-swipe must not change the height, or
-                          scroll snapping pulls the track back */}
-                      <div className="aspect-square bg-white p-1">
-                        <img
-                          src={getPlan(u.slug, "furnished")}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-contain"
-                        />
-                      </div>
-                      <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
-                        <span className="font-display text-lg sm:text-xl">{u.name}</span>
-                        <span className="mono-stat text-xs sm:text-sm text-foreground/75">{u.area} m²</span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-4 text-xs text-foreground/75">{t("Floor plans from the catalogue.")}</p>
+              <Plate
+                block="Block 2"
+                viewBox={B2_VIEWBOX}
+                outline={B2_BLOCK}
+                shapes={B2_UNITS}
+                picked={picked["Block 2"]}
+                onPick={(slug) => pick("Block 2", slug)}
+                caption={t("Schematic based on the site plan. Diagram, not to scale.")}
+              />
             </Slide>
 
             {/* Block 3: the floor plate */}
