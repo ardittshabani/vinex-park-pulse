@@ -114,7 +114,7 @@ function LocationPage() {
             </div>
             <div className="border-t border-foreground/15 pt-5">
               <div className="font-display text-lg font-semibold text-foreground">{t("Residences")}</div>
-              <p className="mt-3 text-[15px] leading-relaxed">{t("7 residential blocks are planned around the park and shopping centre. Block 1 and Block 2 offer ten apartment types to choose from.")}</p>
+              <p className="mt-3 text-[15px] leading-relaxed">{t("7 residential blocks are planned around the park and shopping centre. Blocks 1, 2 and 3 offer 17 apartment types to choose from.")}</p>
             </div>
           </div>
 

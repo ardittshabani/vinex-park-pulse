@@ -19,7 +19,7 @@ type Item = {
   kind: "unit" | "penthouse";
   block: Unit["block"] | null;
   bedrooms: Unit["bedrooms"] | null;
-  /** Translation key shown above the name: "Block 1", "Block 2" or "Penthouse". */
+  /** Translation key shown above the name: "Block 1", "Block 2", "Block 3" or "Penthouse". */
   category: string;
   name: string;
   area: string;
@@ -63,6 +63,7 @@ const BLOCK_FILTERS: { id: BlockFilter; label: string }[] = [
   { id: "all", label: "All blocks" },
   { id: "Block 1", label: "Block 1" },
   { id: "Block 2", label: "Block 2" },
+  { id: "Block 3", label: "Block 3" },
 ];
 
 const chip = (active: boolean) =>

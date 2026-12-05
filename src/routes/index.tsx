@@ -117,7 +117,7 @@ function Index() {
           { label: t("Address"), value: "Rr. Preshevës" },
           { label: t("Residential blocks"), value: "7" },
           { label: t("Residential floors"), value: "9" },
-          { label: t("Unit types"), value: "10" },
+          { label: t("Unit types"), value: "17" },
           { label: t("Apartment size range"), value: "61 – 137", unit: "m²" },
           { label: t("Penthouse floor"), value: "10" },
           { label: t("Penthouse sizes"), value: "215.47 – 287.10", unit: "m²" },
@@ -132,11 +132,11 @@ function Index() {
             <div className="lg:col-span-4">
               <div className="eyebrow">{t("Unit mix")}</div>
               <h2 className="mt-4 text-4xl md:text-5xl text-balance">
-                {t("Ten plans in Block 1 and Block 2.")}
+                {t("17 plans in Blocks 1, 2 and 3.")}
               </h2>
               <p className="mt-6 text-foreground/70 max-w-sm">
                 {t(
-                  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.",
+                  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m². In Blocks 1 and 2, every type runs across floors 1 to 9.",
                 )}
               </p>
               <Link

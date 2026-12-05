@@ -13,9 +13,9 @@ export const Route = createFileRoute("/residences")({
   head: () => ({
     meta: [
       { title: "Residences — Vinex Park" },
-      { name: "description", content: "Vinex Park, Viti: 7 residential blocks planned. Ten apartment types in Block 1 and Block 2, from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
+      { name: "description", content: "Vinex Park, Viti: 7 residential blocks planned. 17 apartment types in Blocks 1, 2 and 3, from 61 m² 1-bedrooms to 137 m² 3-bedrooms." },
       { property: "og:title", content: "Residences at Vinex Park" },
-      { property: "og:description", content: "Explore ten apartment types in Block 1 and Block 2 of the 7 planned blocks at Vinex Park in Viti." },
+      { property: "og:description", content: "Explore 17 apartment types in Blocks 1, 2 and 3 of the 7 planned blocks at Vinex Park in Viti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -41,9 +41,9 @@ function ResidencesPage() {
       <PageHero
         eyebrow={t("Residences")}
         title={t("A quieter life, in the heart of Viti.")}
-        subtitle={t("Ten apartment types in Block 1 and Block 2 — each plan available on every floor from 1 to 9.")}
+        subtitle={t("17 apartment types in Blocks 1, 2 and 3. In Blocks 1 and 2, each plan is available on every floor from 1 to 9.")}
         stats={[
-          { value: "10", label: t("Unit types") },
+          { value: "17", label: t("Unit types") },
           { value: "7", label: t("Blocks") },
           { value: "9", label: t("Residential floors") },
           { value: "61–137", label: t("Apartment size (m²)") },
@@ -54,14 +54,14 @@ function ResidencesPage() {
         eyebrow={t("Living at Vinex Park")}
         title={t("Designed around light, air and ease.")}
         body={<>
-          <p>{t("Every plan runs across all nine floors, so every type is available with the orientation and view that suit you.")}</p>
+          <p>{t("In Blocks 1 and 2, every plan runs across all nine floors, so every type is available with the orientation and view that suit you.")}</p>
           <p>{t("Each residence comes with its own heat pump, and every floor has a dedicated waste lift — small details that make daily life simpler.")}</p>
         </>}
         rows={[
           { label: t("Residential floors"), value: "1 – 9" },
           { label: t("Residential blocks"), value: "7" },
           { label: t("1-bedroom from"), value: "61.51", unit: "m²" },
-          { label: t("2-bedroom range"), value: "86.68 – 103.69", unit: "m²" },
+          { label: t("2-bedroom range"), value: "86.68 – 104.27", unit: "m²" },
           { label: t("3-bedroom range"), value: "120.18 – 137.10", unit: "m²" },
           { label: t("Penthouses (floor 10)"), value: "215.47 – 287.10", unit: "m²" },
           { label: t("Heating"), value: t("Individual heat pump") },
