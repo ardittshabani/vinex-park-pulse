@@ -33,6 +33,14 @@ const articles: {
   link: { to: "/about" | "/residences"; label: string };
 }[] = [
   {
+    date: "December 2026",
+    category: "Project",
+    title: "Block 3 apartment types published",
+    excerpt:
+      "Seven apartment types for Block 3, from a 63.70 m² 1-bedroom to a 130.29 m² 3-bedroom, each with a furnished layout and a technical plan.",
+    link: { to: "/residences", label: "See the apartment types" },
+  },
+  {
     date: "November 2026",
     category: "Project",
     title: "Construction update: November 2026",

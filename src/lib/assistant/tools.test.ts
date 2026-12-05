@@ -5,14 +5,14 @@ import { runTool } from "./tools";
 const find = (args: object) => JSON.parse(runTool("find_units", JSON.stringify(args)));
 
 describe("assistant tools", () => {
-  it("lists all 10 apartment types and 2 penthouses by default", () => {
+  it("lists all 17 apartment types and 2 penthouses by default", () => {
     const r = find({});
-    assert.equal(r.count, 12);
+    assert.equal(r.count, 19);
     assert.equal(r.units.filter((u: { kind: string }) => u.kind === "penthouse").length, 2);
   });
   it("filters by bedrooms and never matches penthouses on bedrooms", () => {
     const r = find({ bedrooms: 1 });
-    assert.equal(r.count, 1);
+    assert.equal(r.count, 2);
     assert.equal(r.units[0].area_m2, 61.51);
     assert.equal(r.units[0].page, "/residences/block-1-tipi-5");
     assert.equal(r.units[0].price_request, "/contact?unit=block-1-tipi-5");
@@ -30,7 +30,9 @@ describe("assistant tools", () => {
   it("filters by block, type number and area range", () => {
     assert.equal(find({ block: "Block 2" }).count, 3);
     assert.equal(find({ block: "Block 1", type_number: 2, penthouses: "exclude" }).units[0].area_m2, 137.1);
-    assert.equal(find({ min_area: 120, max_area: 140, penthouses: "exclude" }).count, 5);
+    assert.equal(find({ block: "Block 3" }).count, 7);
+    assert.equal(find({ block: "Block 3", type_number: 5 }).units[0].area_m2, 63.7);
+    assert.equal(find({ min_area: 120, max_area: 140, penthouses: "exclude" }).count, 9);
   });
   it("rejects invalid or unknown input without throwing", () => {
     assert.deepEqual(JSON.parse(runTool("find_units", "{not json")), { error: "invalid_arguments" });

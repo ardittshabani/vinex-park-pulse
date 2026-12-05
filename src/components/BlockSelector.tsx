@@ -12,6 +12,7 @@ import {
   PLATE_VIEWBOX,
   SITE_VIEWBOX,
 } from "@/lib/block1-plate";
+import { B3_BLOCK, B3_UNITS, B3_VIEWBOX } from "@/lib/block3-plate";
 
 /**
  * "Choose your apartment", one block per slide: swipe (or tap a tab, an arrow or the key plan)
@@ -19,7 +20,7 @@ import {
  *
  * - Block 1: the seven types on the floor plate, traced from the catalogue's position diagrams.
  * - Block 2: the catalogue has no position diagram, so its three types show as plan cards.
- * - Block 3: at foundation stage; its types are not published yet.
+ * - Block 3: the seven types on the floor plate, traced from the architect's drawings.
  *
  * The key plan above the slides shows where each block sits on the site (positions given by the
  * developer) and follows the swipe. The track is a native scroll-snap row, so swiping is the
@@ -38,7 +39,7 @@ const STATUS: Record<BlockName, string> = {
 const BLOCK_UNITS: Record<BlockName, Unit[]> = {
   "Block 1": units.filter((u) => u.block === "Block 1"),
   "Block 2": units.filter((u) => u.block === "Block 2"),
-  "Block 3": [],
+  "Block 3": units.filter((u) => u.block === "Block 3"),
 };
 
 const SITE_BLOCKS = [PLATE_BLOCK, PLATE_BLOCKS[2], PLATE_BLOCKS[3]];
@@ -75,12 +76,6 @@ const CSS = `
 .key-pin { fill: var(--espresso); }
 .key-halo { fill: none; stroke: var(--espresso); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; }
 
-.b3-ground { stroke: var(--espresso); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-.b3-slab { fill: var(--espresso); opacity: .85; }
-.b3-ghost { fill: none; stroke: var(--espresso); stroke-opacity: .45; stroke-width: 1.2; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
-.b3-crane { fill: none; stroke: var(--espresso); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.b3-tag { fill: var(--gold); }
-.b3-tag-t { fill: var(--espresso); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bk-swap[data-on="false"] { transform: translateY(10px); }
@@ -89,20 +84,10 @@ const CSS = `
      section does not animate on page load. */
   .bk-slide[data-on="true"] .bk-pop { animation: bk-pop .55s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 55ms) both; transform-box: fill-box; transform-origin: center; }
   .bk-slide[data-on="true"] .bk-rise { animation: bk-rise .6s cubic-bezier(.2,.7,.2,1) calc(.1s + var(--i, 0) * 90ms) both; }
-  .bk-slide[data-on="true"] .b3-slab { animation: b3-pour .9s cubic-bezier(.3,.7,.3,1) .15s both; transform-box: fill-box; transform-origin: 50% 0%; }
-  .bk-slide[data-on="true"] .b3-ghost { animation: b3-ghost 1.1s ease .8s both, b3-march 1.2s linear .8s 3; }
-  .bk-slide[data-on="true"] .b3-crane { animation: b3-draw 1s cubic-bezier(.4,0,.2,1) .3s both; stroke-dasharray: 1; }
-  .bk-slide[data-on="true"] .b3-hook { animation: b3-swing 1.6s ease-in-out 1.2s 2 alternate both; transform-box: view-box; transform-origin: 318px 46px; }
-  .bk-slide[data-on="true"] .b3-badge { animation: bk-rise .5s cubic-bezier(.2,.7,.2,1) 1.4s both; }
   .bk-hint-arrow { animation: bk-nudge 1.1s ease-in-out .6s 4; }
 }
 @keyframes bk-pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
 @keyframes bk-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes b3-pour { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes b3-ghost { from { opacity: 0; } to { opacity: 1; } }
-@keyframes b3-march { to { stroke-dashoffset: -20; } }
-@keyframes b3-draw { from { stroke-dashoffset: 1; } 99% { stroke-dashoffset: 0; } to { stroke-dasharray: none; } }
-@keyframes b3-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes bk-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(6px); } }
 @keyframes key-halo { from { opacity: .7; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
 `;
@@ -195,16 +180,14 @@ export function BlockSelector() {
             {BLOCKS.map((b, i) => (
               <div key={b} className="bk-swap [grid-area:1/1]" data-on={i === active} aria-hidden={i !== active}>
                 <h2 className="text-4xl md:text-5xl text-balance">
-                  {b === "Block 3"
-                    ? t("Block 3 apartment types are coming soon.")
-                    : t(`Choose your apartment in ${b}.`)}
+                  {t(`Choose your apartment in ${b}.`)}
                 </h2>
                 <p className="mt-5 max-w-sm text-foreground/70 leading-relaxed">
                   {b === "Block 1"
                     ? t("Tap a type on the floor plan. Each type repeats on floors 1 to 9.")
                     : b === "Block 2"
                       ? t("Tap a type to see its plan. Each type repeats on floors 1 to 9.")
-                      : t("Block 3 is at foundation stage. Its apartment types will be shown here once they are ready.")}
+                      : t("Tap a type on the floor plan to see its size and plans.")}
                 </p>
               </div>
             ))}
@@ -214,17 +197,7 @@ export function BlockSelector() {
         {/* Details of the chosen type: beside the slides on wide screens, below them on phones */}
         <div className="lg:col-span-4 lg:col-start-1 lg:row-start-2 order-3 lg:order-none">
           <div className="border-t border-foreground/15 pt-6 min-h-[13rem]" aria-live="polite">
-            {block === "Block 3" ? (
-              <>
-                <div className="text-sm text-foreground/75">{t("Block 3")}</div>
-                <div className="mt-1 font-display text-3xl">{t("Coming soon")}</div>
-                <div className="mt-6">
-                  <Link to="/contact" className="btn-solid sm:w-auto">
-                    {t("Ask about Block 3")} <ArrowRight className="size-3.5" />
-                  </Link>
-                </div>
-              </>
-            ) : unit ? (
+            {unit ? (
               <>
                 <div className="text-sm text-foreground/75">{t(block)}</div>
                 <div className="mt-1 font-display text-3xl">{unit.name}</div>
@@ -261,7 +234,9 @@ export function BlockSelector() {
               <p className="text-foreground/70">
                 {block === "Block 1"
                   ? t("Choose a type on the plan to see its size and floors.")
-                  : t("Choose a type to see its size and floors.")}
+                  : block === "Block 2"
+                    ? t("Choose a type to see its size and floors.")
+                    : t("Choose a type on the plan to see its size.")}
               </p>
             )}
           </div>
@@ -349,72 +324,15 @@ export function BlockSelector() {
           >
             {/* Block 1: the floor plate */}
             <Slide i={0} active={active} moved={moved}>
-              <figure>
-                <svg
-                  viewBox={PLATE_VIEWBOX}
-                  className="w-full h-auto"
-                  role="group"
-                  aria-label={t("Block 1 floor plan")}
-                >
-                  {PLATE_RING.map((points, i) => (
-                    <polygon
-                      key={i}
-                      points={points}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeOpacity={0.25}
-                      strokeWidth={1}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  ))}
-                  <polygon
-                    points={PLATE_BLOCK}
-                    fill="var(--secondary)"
-                    stroke="var(--espresso)"
-                    strokeWidth={1.5}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  {BLOCK_UNITS["Block 1"].map((u, k) => {
-                    const n = Number(u.name.replace(/\D/g, ""));
-                    const points = PLATE_UNITS[n];
-                    const [cx, cy] = centroid(points);
-                    const on = picked["Block 1"] === u.slug;
-                    return (
-                      <g key={u.slug} className="bk-pop" style={{ "--i": k } as CSSProperties}>
-                        <polygon
-                          className="sel-unit"
-                          points={points}
-                          role="button"
-                          tabIndex={0}
-                          aria-pressed={on}
-                          aria-label={`${t("Block 1")} · ${u.name}, ${u.area} m²`}
-                          onClick={() => pick("Block 1", u.slug)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              pick("Block 1", u.slug);
-                            }
-                          }}
-                        />
-                        <text className="sel-label" x={cx} y={cy + 5} textAnchor="middle">
-                          {n}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-                <figcaption className="mt-4 text-xs text-foreground/75">
-                  {t("Based on the catalogue's position diagrams. Diagram, not to scale.")}
-                </figcaption>
-              </figure>
-
-              {/* The same choice as a row of buttons, easier to hit on a phone. Outside the
-                  figure: a global rule styles figure > div as a photo card. */}
-              <TypeButtons
-                list={BLOCK_UNITS["Block 1"]}
+              <Plate
+                block="Block 1"
+                viewBox={PLATE_VIEWBOX}
+                outline={PLATE_BLOCK}
+                shapes={PLATE_UNITS}
+                context={PLATE_RING}
                 picked={picked["Block 1"]}
-                onPick={(s) => pick("Block 1", s)}
-                label={t("Apartment types")}
+                onPick={(slug) => pick("Block 1", slug)}
+                caption={t("Based on the catalogue's position diagrams. Diagram, not to scale.")}
               />
             </Slide>
 
@@ -456,31 +374,17 @@ export function BlockSelector() {
               <p className="mt-4 text-xs text-foreground/75">{t("Floor plans from the catalogue.")}</p>
             </Slide>
 
-            {/* Block 3: foundation stage */}
+            {/* Block 3: the floor plate */}
             <Slide i={2} active={active} moved={moved}>
-              <figure>
-                <svg viewBox="0 0 400 220" className="w-full h-auto" role="img" aria-label={t("Block 3 is at foundation stage.")}>
-                  {/* the building to come, not drawn to any size */}
-                  <rect className="b3-ghost" x={70} y={52} width={220} height={108} />
-                  {/* crane */}
-                  <path className="b3-crane" pathLength={1} d="M318 160V30M300 30H372M318 30L300 46M318 30l18 -14v14" />
-                  <g className="b3-hook">
-                    <path className="b3-crane" pathLength={1} d="M352 30V68m-5 0h10" />
-                  </g>
-                  <line className="b3-ground" x1={20} y1={160} x2={390} y2={160} />
-                  {/* foundation, below ground */}
-                  <rect className="b3-slab" x={62} y={160} width={236} height={22} />
-                  <g className="b3-badge">
-                    <rect className="b3-tag" x={115} y={92} width={130} height={30} rx={15} />
-                    <text className="b3-tag-t" x={180} y={112} textAnchor="middle">
-                      {t("Coming soon")}
-                    </text>
-                  </g>
-                </svg>
-                <figcaption className="mt-4 text-xs text-foreground/75">
-                  {t("Diagram. Block 3 is at foundation stage.")}
-                </figcaption>
-              </figure>
+              <Plate
+                block="Block 3"
+                viewBox={B3_VIEWBOX}
+                outline={B3_BLOCK}
+                shapes={B3_UNITS}
+                picked={picked["Block 3"]}
+                onPick={(slug) => pick("Block 3", slug)}
+                caption={t("Based on the architect's drawings for Block 3. Diagram, not to scale.")}
+              />
             </Slide>
           </div>
 
@@ -514,6 +418,92 @@ export function BlockSelector() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** A block's floor plate: one button per apartment type, plus a row of type buttons for phones. */
+function Plate({
+  block,
+  viewBox,
+  outline,
+  shapes,
+  context = [],
+  picked,
+  onPick,
+  caption,
+}: {
+  block: BlockName;
+  viewBox: string;
+  outline: string;
+  shapes: Record<number, string>;
+  context?: string[];
+  picked: string | null;
+  onPick: (slug: string) => void;
+  caption: string;
+}) {
+  const { t } = useT();
+  const list = BLOCK_UNITS[block];
+  // Labels keep the same on-screen size whatever the drawing's units
+  const labelSize = (Number(viewBox.split(" ")[2]) * 15) / 362;
+  return (
+    <>
+      <figure>
+        <svg viewBox={viewBox} className="w-full h-auto" role="group" aria-label={t(`${block} floor plan`)}>
+          {/* Context: the building ring, as drawn in the catalogue */}
+          {context.map((points, i) => (
+            <polygon
+              key={i}
+              points={points}
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity={0.25}
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          <polygon
+            points={outline}
+            fill="var(--secondary)"
+            stroke="var(--espresso)"
+            strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke"
+          />
+          {list.map((u, k) => {
+            const n = Number(u.name.replace(/\D/g, ""));
+            const points = shapes[n];
+            const [cx, cy] = centroid(points);
+            const on = picked === u.slug;
+            return (
+              <g key={u.slug} className="bk-pop" style={{ "--i": k } as CSSProperties}>
+                <polygon
+                  className="sel-unit"
+                  points={points}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={on}
+                  aria-label={`${t(block)} · ${u.name}, ${u.area} m²`}
+                  onClick={() => onPick(u.slug)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onPick(u.slug);
+                    }
+                  }}
+                />
+                <text className="sel-label" x={cx} y={cy + labelSize / 3} textAnchor="middle" style={{ fontSize: labelSize }}>
+                  {n}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption className="mt-4 text-xs text-foreground/75">{caption}</figcaption>
+      </figure>
+
+      {/* The same choice as a row of buttons, easier to hit on a phone. Outside the figure: a
+          global rule styles figure > div as a photo card. */}
+      <TypeButtons list={list} picked={picked} onPick={onPick} label={t("Apartment types")} />
+    </>
   );
 }
 

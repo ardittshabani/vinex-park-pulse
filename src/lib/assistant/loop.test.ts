@@ -41,7 +41,7 @@ describe("assistant tool loop", () => {
     assert.deepEqual(second[1], { type: "function_call", call_id: "c1", name: "find_units", arguments: '{"bedrooms":1}' });
     assert.equal(second[2].type, "function_call_output");
     assert.equal(second[2].call_id, "c1");
-    assert.equal(JSON.parse(String(second[2].output)).count, 1);
+    assert.equal(JSON.parse(String(second[2].output)).count, 2); // Block 1 and Block 3 Tipi 5
   });
 
   it("reports tool output and passes the tool context (Albanian labels)", async () => {

@@ -16,7 +16,7 @@ export const TOOL_DEFINITIONS = [
       type: "object",
       properties: {
         bedrooms: { type: "integer", enum: [1, 2, 3], description: "Number of bedrooms." },
-        block: { type: "string", enum: ["Block 1", "Block 2"] },
+        block: { type: "string", enum: ["Block 1", "Block 2", "Block 3"] },
         type_number: { type: "integer", minimum: 1, maximum: 7, description: 'The "Tipi"/"Type" number, e.g. 3 for Tipi 3.' },
         min_area: { type: "number", description: "Minimum area in m²." },
         max_area: { type: "number", description: "Maximum area in m²." },
@@ -45,7 +45,7 @@ export type ToolName = (typeof TOOL_NAMES)[number];
 const findUnitsArgs = z
   .object({
     bedrooms: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
-    block: z.enum(["Block 1", "Block 2"]).optional(),
+    block: z.enum(["Block 1", "Block 2", "Block 3"]).optional(),
     type_number: z.number().int().min(1).max(7).optional(),
     min_area: z.number().nonnegative().optional(),
     max_area: z.number().positive().optional(),

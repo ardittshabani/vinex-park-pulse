@@ -57,7 +57,7 @@ const differentiators = [
   },
   {
     title: "7-block masterplan",
-    text: "7 residential blocks planned. Block 1 and Block 2 have nine floors each and ten apartment types from 61 to 137 m².",
+    text: "7 residential blocks planned. Block 1 and Block 2 have nine floors each, and Blocks 1 to 3 offer 17 apartment types from 61 to 137 m².",
   },
   {
     title: "Built by Vinex sh.p.k.",

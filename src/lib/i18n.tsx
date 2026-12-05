@@ -57,18 +57,20 @@ const SQ: Record<string, string> = {
   "Block 1 floor plan": "Planimetria e Bllokut 1",
   "Based on the catalogue's position diagrams. Diagram, not to scale.": "Bazuar në skemat e pozicionit në katalog. Skemë, jo në shkallë.",
   "Apartment types": "Tipet e banesave",
+  "Choose your apartment in Block 3.": "Zgjidhni banesën në Bllokun 3.",
+  "Tap a type on the floor plan to see its size and plans.": "Prekni një tip në planimetri për të parë sipërfaqen dhe planet.",
+  "Choose a type on the plan to see its size.": "Zgjidhni një tip në planimetri për të parë sipërfaqen.",
+  "Based on the architect's drawings for Block 3. Diagram, not to scale.": "Bazuar në vizatimet e arkitektit për Bllokun 3. Skemë, jo në shkallë.",
+  "Block 3 floor plan": "Planimetria e Bllokut 3",
+  "Block 3 apartment types published": "U publikuan tipet e banesave të Bllokut 3",
+  "Seven apartment types for Block 3, from a 63.70 m² 1-bedroom to a 130.29 m² 3-bedroom, each with a furnished layout and a technical plan.": "Shtatë tipe banesash për Bllokun 3, nga një banesë 1-dhomëshe prej 63.70 m² te një banesë 3-dhomëshe prej 130.29 m², secila me plan të mobiluar dhe plan teknik.",
+  "December 2026": "Dhjetor 2026",
   "Choose your apartment in Block 2.": "Zgjidhni banesën në Bllokun 2.",
   "Tap a type to see its plan. Each type repeats on floors 1 to 9.": "Prekni një tip për të parë planin. Çdo tip përsëritet në katet 1 deri në 9.",
   "Choose a type to see its size and floors.": "Zgjidhni një tip për të parë sipërfaqen dhe katet.",
-  "Block 3 apartment types are coming soon.": "Tipet e banesave të Bllokut 3 vijnë së shpejti.",
-  "Block 3 is at foundation stage. Its apartment types will be shown here once they are ready.": "Blloku 3 është në fazën e themeleve. Tipet e banesave do të shfaqen këtu sapo të jenë gati.",
-  "Coming soon": "Së shpejti",
-  "Ask about Block 3": "Pyetni për Bllokun 3",
   "Site plan": "Plani i kompleksit",
   "Block 2 apartment types": "Tipet e banesave të Bllokut 2",
   "Floor plans from the catalogue.": "Planimetritë nga katalogu.",
-  "Block 3 is at foundation stage.": "Blloku 3 është në fazën e themeleve.",
-  "Diagram. Block 3 is at foundation stage.": "Skemë. Blloku 3 është në fazën e themeleve.",
   "Swipe to see Block 2 and Block 3": "Rrëshqitni për të parë Bllokun 2 dhe Bllokun 3",
   "Previous block": "Blloku i mëparshëm",
   "Next block": "Blloku tjetër",
@@ -203,9 +205,9 @@ const SQ: Record<string, string> = {
   "City park": "Parku i qytetit",
   "Parku i Qytetit": "Parku i Qytetit",
   "Unit mix": "Tipet e banesave",
-  "Ten plans in Block 1 and Block 2.": "Dhjetë plane në Bllokun 1 dhe Bllokun 2.",
-  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m² — every type runs across floors 1 to 9.":
-    "Nga banesa 1-dhomëshe prej 61 m² te banesa 3-dhomëshe prej 137 m² — çdo tip shtrihet nga kati 1 te kati 9.",
+  "17 plans in Blocks 1, 2 and 3.": "17 plane në Blloqet 1, 2 dhe 3.",
+  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m². In Blocks 1 and 2, every type runs across floors 1 to 9.":
+    "Nga banesa 1-dhomëshe prej 61 m² te banesa 3-dhomëshe prej 137 m². Në Blloqet 1 dhe 2, çdo tip shtrihet nga kati 1 te kati 9.",
   "Full unit explorer": "Eksploruesi i plotë i njësive",
   "Block": "Blloku",
   "Type": "Tipi",
@@ -249,11 +251,11 @@ const SQ: Record<string, string> = {
 
   // Residences page
   "A quieter life, in the heart of Viti.": "Një jetë më e qetë, në zemër të Vitis.",
-  "Ten apartment types in Block 1 and Block 2 — each plan available on every floor from 1 to 9.":
-    "Dhjetë tipe banesash në Bllokun 1 dhe Bllokun 2 — çdo plan i disponueshëm në çdo kat nga 1 në 9.",
+  "17 apartment types in Blocks 1, 2 and 3. In Blocks 1 and 2, each plan is available on every floor from 1 to 9.":
+    "17 tipe banesash në Blloqet 1, 2 dhe 3. Në Blloqet 1 dhe 2, çdo plan është i disponueshëm në çdo kat nga 1 në 9.",
   "Size (m²)": "Sipërfaqja (m²)",
-  "Every plan runs across all nine floors, so every type is available with the orientation and view that suit you.":
-    "Çdo plan shtrihet në të nëntë katet, kështu që çdo tip është i disponueshëm me orientimin dhe pamjen që ju përshtatet.",
+  "In Blocks 1 and 2, every plan runs across all nine floors, so every type is available with the orientation and view that suit you.":
+    "Në Blloqet 1 dhe 2, çdo plan shtrihet në të nëntë katet, kështu që çdo tip është i disponueshëm me orientimin dhe pamjen që ju përshtatet.",
   "Each residence comes with its own heat pump, and every floor has a dedicated waste lift — small details that make daily life simpler.":
     "Çdo banesë vjen me pompën e vet termike, dhe çdo kat ka një lift të mbeturinave të dedikuar — detaje të vogla që e bëjnë jetën e përditshme më të thjeshtë.",
   "1-bedroom from": "1-dhomësh nga",
@@ -298,8 +300,8 @@ const SQ: Record<string, string> = {
   "A shopping centre is built into the complex, so daily needs are minutes from your door.":
     "Një qendër tregtare është e ndërtuar në kompleks, kështu që nevojat e përditshme janë minuta nga dera juaj.",
   "7-block masterplan": "Masterplan me 7 blloqe",
-  "7 residential blocks planned. Block 1 and Block 2 have nine floors each and ten apartment types from 61 to 137 m².":
-    "7 blloqe banimi të planifikuara. Blloku 1 dhe Blloku 2 kanë nëntë kate secili dhe dhjetë tipe banesash nga 61 deri në 137 m².",
+  "7 residential blocks planned. Block 1 and Block 2 have nine floors each, and Blocks 1 to 3 offer 17 apartment types from 61 to 137 m².":
+    "7 blloqe banimi të planifikuara. Blloku 1 dhe Blloku 2 kanë nëntë kate secili, ndërsa Blloqet 1 deri në 3 ofrojnë 17 tipe banesash nga 61 deri në 137 m².",
   "Built by Vinex sh.p.k.": "Ndërtuar nga Vinex sh.p.k.",
   "Delivered by an experienced Kosovar construction group with a long-standing focus on quality and durability.":
     "I realizuar nga një grup ndërtimor kosovar me përvojë, me një fokus të gjatë në cilësi dhe qëndrueshmëri.",
@@ -324,8 +326,8 @@ const SQ: Record<string, string> = {
     "Parku i Qytetit është i integruar në masterplan si një hapësirë publike e gjelbër në qendër të Vitis.",
   "Qendra Tregtare sits within the complex, putting everyday retail steps from the residences.":
     "Qendra Tregtare ndodhet brenda kompleksit, duke vendosur tregtinë e përditshme disa hapa larg banesave.",
-  "7 residential blocks are planned around the park and shopping centre. Block 1 and Block 2 offer ten apartment types to choose from.":
-    "7 blloqe banimi janë të planifikuara rreth parkut dhe qendrës tregtare. Blloku 1 dhe Blloku 2 ofrojnë dhjetë tipe banesash për të zgjedhur.",
+  "7 residential blocks are planned around the park and shopping centre. Blocks 1, 2 and 3 offer 17 apartment types to choose from.":
+    "7 blloqe banimi janë të planifikuara rreth parkut dhe qendrës tregtare. Blloqet 1, 2 dhe 3 ofrojnë 17 tipe banesash për të zgjedhur.",
 
   // Mall / Qendra Tregtare
   "Qendra Tregtare": "Qendra Tregtare",
