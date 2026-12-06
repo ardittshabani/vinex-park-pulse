@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
@@ -11,7 +11,7 @@ import {
   PLATE_VIEWBOX,
   SITE_VIEWBOX,
 } from "@/lib/block1-plate";
-import { B2_BLOCK, B2_UNITS, B2_VIEWBOX } from "@/lib/block2-plate";
+import { B2_BLOCK, B2_CORRIDOR, B2_CORRIDOR_LABEL, B2_STAIRS, B2_UNITS, B2_VIEWBOX } from "@/lib/block2-plate";
 import { B3_BLOCK, B3_UNITS, B3_VIEWBOX } from "@/lib/block3-plate";
 
 /**
@@ -57,6 +57,7 @@ const CSS = `
 .sel-unit:focus { outline: none; }
 .sel-unit:focus-visible { stroke: var(--espresso); stroke-width: 3; }
 .sel-label { fill: var(--espresso); font-size: 15px; font-weight: 500; pointer-events: none; }
+.core-label { fill: var(--espresso); fill-opacity: .75; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 6px; }
 
 .bk-track { scrollbar-width: none; overscroll-behavior-x: contain; }
 .bk-track::-webkit-scrollbar { display: none; }
@@ -339,9 +340,12 @@ export function BlockSelector() {
                 viewBox={B2_VIEWBOX}
                 outline={B2_BLOCK}
                 shapes={B2_UNITS}
+                corridor={B2_CORRIDOR}
+                corridorLabel={B2_CORRIDOR_LABEL}
+                stairs={B2_STAIRS}
                 picked={picked["Block 2"]}
                 onPick={(slug) => pick("Block 2", slug)}
-                caption={t("Schematic based on the site plan. Diagram, not to scale.")}
+                caption={t("Assembled from the plans of the three types. Diagram, not to scale.")}
               />
             </Slide>
 
@@ -399,6 +403,9 @@ function Plate({
   outline,
   shapes,
   context = [],
+  corridor,
+  corridorLabel,
+  stairs,
   picked,
   onPick,
   caption,
@@ -408,14 +415,29 @@ function Plate({
   outline: string;
   shapes: Record<number, string>;
   context?: string[];
+  corridor?: string;
+  corridorLabel?: [number, number];
+  stairs?: string;
   picked: string | null;
   onPick: (slug: string) => void;
   caption: string;
 }) {
   const { t } = useT();
+  const treads = `treads${useId().replace(/[^\w-]/g, "")}`;
   const list = BLOCK_UNITS[block];
   // Labels keep the same on-screen size whatever the drawing's units
   const labelSize = (Number(viewBox.split(" ")[2]) * 15) / 362;
+  const core = (points: string, label: string, fill: string, at = centroid(points)) => {
+    const [cx, cy] = at;
+    return (
+      <g aria-hidden>
+        <polygon points={points} fill={fill} stroke="var(--espresso)" strokeOpacity={0.55} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        <text className="core-label" x={cx} y={cy + labelSize / 4} textAnchor="middle" style={{ fontSize: labelSize * 0.62 }}>
+          {label}
+        </text>
+      </g>
+    );
+  };
   return (
     <>
       <figure>
@@ -439,6 +461,16 @@ function Plate({
             strokeWidth={1.5}
             vectorEffect="non-scaling-stroke"
           />
+          {stairs && (
+            <defs>
+              <pattern id={treads} patternUnits="userSpaceOnUse" width={10} height={10}>
+                <rect width={10} height={10} fill="var(--card)" />
+                <line x1={0} y1={0} x2={0} y2={10} stroke="var(--espresso)" strokeOpacity={0.35} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+              </pattern>
+            </defs>
+          )}
+          {corridor && core(corridor, t("Corridor"), "var(--card)", corridorLabel)}
+          {stairs && core(stairs, t("Stairs"), `url(#${treads})`)}
           {list.map((u, k) => {
             const n = Number(u.name.replace(/\D/g, ""));
             const points = shapes[n];
