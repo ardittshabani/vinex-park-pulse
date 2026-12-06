@@ -462,6 +462,7 @@ const SQ: Record<string, string> = {
   "Close menu": "Mbyll menynë",
   "Language": "Gjuha",
   "Main navigation": "Navigimi kryesor",
+  "Skip to content": "Kalo te përmbajtja",
   "Your question": "Pyetja juaj",
   "You've asked a lot of questions in a short time. Please try again in a few minutes or call +383 44 874 177.": "Keni bërë shumë pyetje në një kohë të shkurtër. Provoni përsëri pas disa minutash ose telefononi +383 44 874 177.",
   "Privacy": "Privatësia",
@@ -471,7 +472,7 @@ const SQ: Record<string, string> = {
   "Terms": "Kushtet",
 
   // ===== Home — Hero =====
-  "Vinex Park · Shtime": "Vinex Park · Shtime",
+  "Vinex Park · Viti": "Vinex Park · Viti",
   "A new way to": "Një mënyrë e re për të",
   "live": "jetuar",
   ", shop & thrive.": ", blerë dhe lulëzuar.",
@@ -582,7 +583,7 @@ const SQ: Record<string, string> = {
   "Underground parking, gym, spa, pool, 24/7 concierge, smart-home prewiring, sky terraces and landscaped courtyards — everything you need, downstairs.":
     "Parkim nëntokësor, palestër, spa, pishinë, recepsion 24/7, instalim paraprak për shtëpi inteligjente, tarraca në qiell dhe oborre të rregulluara — gjithçka që ju nevojitet, poshtë.",
   "Location, designed in": "Lokacioni, i projektuar brenda",
-  "The Prishtina-area site puts daily retail, services and transit literally at your doorstep — so your Saturday morning starts with a short walk, not a long drive.":
+  "The central Viti site puts daily retail, services and transit literally at your doorstep — so your Saturday morning starts with a short walk, not a long drive.":
     "Vendndodhja në zonën e Prishtinës i vendit tregtinë e përditshme, shërbimet dhe transportin dosido në pragun tuaj — kështu që mëngjesi juaj i shtunë fillon me një shëtitje të shkurtër, jo një udhëtim të gjatë.",
 
   // ===== Residences =====

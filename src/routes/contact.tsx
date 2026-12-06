@@ -87,6 +87,7 @@ function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?
         <div className="eyebrow">{t("Thank you")}</div>
         <h3 className="mt-4 text-3xl">{t("Your inquiry has been received.")}</h3>
         <p className="mt-3 text-foreground/70">{t("Our team has your details and message.")}</p>
+        <p className="mt-1.5 text-foreground/55 text-sm">{t("A member of our team will respond within one business day.")}</p>
         <Button variant="outline" className="mt-6" onClick={() => { submissionId.current = null; setSent(false); }}>{t("Send another inquiry")}</Button>
       </div>
     );
@@ -104,13 +105,13 @@ function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?
       <div>
         <label htmlFor={`${kind}-name`} className="block text-[11px] uppercase tracking-[0.18em] text-foreground/75 mb-1.5">{t("Full name")}</label>
         <input id={`${kind}-name`} name="name" autoComplete="name" required maxLength={80} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${kind}-name-error` : undefined} className={inputCls} />
-        {errors.name && <p id={`${kind}-name-error`} className="text-destructive text-xs mt-1.5">{errors.name}</p>}
+        {errors.name && <p id={`${kind}-name-error`} role="alert" className="text-destructive text-xs mt-1.5">{errors.name}</p>}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <label htmlFor={`${kind}-email`} className="block text-[11px] uppercase tracking-[0.18em] text-foreground/75 mb-1.5">{t("Email")}</label>
           <input id={`${kind}-email`} name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${kind}-email-error` : undefined} className={inputCls} />
-          {errors.email && <p id={`${kind}-email-error`} className="text-destructive text-xs mt-1.5">{errors.email}</p>}
+          {errors.email && <p id={`${kind}-email-error`} role="alert" className="text-destructive text-xs mt-1.5">{errors.email}</p>}
         </div>
         <div>
           <label htmlFor={`${kind}-phone`} className="block text-[11px] uppercase tracking-[0.18em] text-foreground/75 mb-1.5">{t("Phone (optional)")}</label>
@@ -122,7 +123,7 @@ function ContactForm({ kind, defaultMessage }: { kind: FormKind; defaultMessage?
           {kind === "leasing" ? t("Tell us about your brand & space needs") : t("Your message")}
         </label>
         <textarea id={`${kind}-message`} name="message" required rows={4} maxLength={1000} aria-invalid={!!errors.message} aria-describedby={errors.message ? `${kind}-message-error` : undefined} defaultValue={defaultMessage} className={`${inputCls} resize-none`} />
-        {errors.message && <p id={`${kind}-message-error`} className="text-destructive text-xs mt-1.5">{errors.message}</p>}
+        {errors.message && <p id={`${kind}-message-error`} role="alert" className="text-destructive text-xs mt-1.5">{errors.message}</p>}
       </div>
       </fieldset>
       <p className="text-xs leading-relaxed text-foreground/65">

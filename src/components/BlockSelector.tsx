@@ -79,7 +79,7 @@ const CSS = `
 
 @media (prefers-reduced-motion: no-preference) {
   .bk-swap[data-on="false"] { transform: translateY(10px); }
-  .key-halo { animation: key-halo 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .key-halo { animation: key-halo 2.4s ease-out 3; transform-box: fill-box; transform-origin: center; }
   /* Content of the block just swiped to settles in. Only after the first change of block, so the
      section does not animate on page load. */
   .bk-slide[data-on="true"] .bk-pop { animation: bk-pop .55s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 55ms) both; transform-box: fill-box; transform-origin: center; }
