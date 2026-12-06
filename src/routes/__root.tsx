@@ -109,7 +109,7 @@ function RootComponent() {
     <LanguageProvider>
         <ChatProvider>
         <SiteHeader transparentOnTop={isHome} />
-        <main key={location.pathname} className="min-h-screen">
+        <main id="main-content" key={location.pathname} className="min-h-screen">
           <Outlet />
         </main>
         <SiteFooter />

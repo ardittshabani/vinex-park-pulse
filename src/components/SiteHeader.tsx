@@ -94,6 +94,12 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
         scrolled ? "bg-background/90 backdrop-blur-md border-b border-foreground/10" : "bg-background/85 backdrop-blur-md"
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:outline-none focus:ring-2 focus:ring-foreground"
+      >
+        {t("Skip to content")}
+      </a>
       <div className="container-luxe flex h-16 items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-2.5 group">
           <img src={logo} alt="Vinex Park" className="size-7 object-contain" />
