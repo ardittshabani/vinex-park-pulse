@@ -108,7 +108,7 @@ function ResidencesPage() {
           <div className="eyebrow">{t("Reserve")}</div>
           <h2 className="mt-4 text-4xl md:text-5xl max-w-2xl mx-auto text-balance">{t("Reserve your place at Vinex Park.")}</h2>
           <p className="mt-5 text-foreground/70 max-w-xl mx-auto">{t("Speak with our team to arrange a viewing or request the full catalog.")}</p>
-          <Link to="/contact" className="mt-10 inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
+          <Link to="/contact" search={{ topic: "viewing" }} className="mt-10 inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
             {t("Book a private viewing")} <ArrowRight className="size-3.5" />
           </Link>
         </div>

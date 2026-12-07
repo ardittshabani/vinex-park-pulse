@@ -88,8 +88,9 @@ function Index() {
           <Link to="/residences" className="btn-solid sm:w-auto">
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
-          <Link to="/about" className="btn-ghost sm:w-auto text-cream">
-            {t("About the project")}
+          {/* The second action is a contact one: About is one tap away in the menu. */}
+          <Link to="/contact" search={{ topic: "viewing" }} className="btn-ghost sm:w-auto text-cream">
+            {t("Book a private viewing")}
           </Link>
           <VideoTourModal poster={tourPoster} videoSrc={tourVideo} />
         </div>

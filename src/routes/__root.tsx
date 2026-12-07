@@ -36,14 +36,15 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { t } = useT();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 text-center">
       <div className="max-w-md">
-        <h1 className="font-display text-3xl">Something went wrong</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Try refreshing or head back home.</p>
+        <h1 className="font-display text-3xl">{t("Something went wrong")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("Try refreshing or head back home.")}</p>
         <div className="mt-6 flex justify-center gap-3">
-          <button onClick={() => { router.invalidate(); reset(); }} className="bg-charcoal text-cream px-5 py-2.5 text-xs uppercase tracking-[0.18em]">Try again</button>
-          <a href="/" className="border border-border px-5 py-2.5 text-xs uppercase tracking-[0.18em]">Go home</a>
+          <button onClick={() => { router.invalidate(); reset(); }} className="bg-charcoal text-cream px-5 py-2.5 text-xs uppercase tracking-[0.18em]">{t("Try again")}</button>
+          <a href="/" className="border border-border px-5 py-2.5 text-xs uppercase tracking-[0.18em]">{t("Go home")}</a>
         </div>
       </div>
     </div>

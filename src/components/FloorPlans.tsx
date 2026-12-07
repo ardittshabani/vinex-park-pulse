@@ -33,7 +33,7 @@ export function FloorPlans({ slug, name }: { slug: string; name: string }) {
                   type="button"
                   onClick={() => setView(tab.id)}
                   aria-pressed={view === tab.id}
-                  className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${
+                  className={`min-h-11 px-4 text-xs uppercase tracking-[0.18em] border transition-all ${
                     view === tab.id
                       ? "bg-foreground text-background border-foreground"
                       : "border-foreground/20 hover:border-foreground/60"
@@ -55,7 +55,8 @@ export function FloorPlans({ slug, name }: { slug: string; name: string }) {
               src={current}
               alt={`${t("Floor plan")} — ${name}`}
               className="mx-auto max-h-[70vh] w-auto object-contain"
-              loading="lazy"
+              // The plan is the page's main image, so it loads straight away.
+              fetchPriority="high"
             />
           </button>
         </div>
