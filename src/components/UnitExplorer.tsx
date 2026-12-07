@@ -67,7 +67,7 @@ const BLOCK_FILTERS: { id: BlockFilter; label: string }[] = [
 ];
 
 const chip = (active: boolean) =>
-  `px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] border transition-all ${
+  `min-h-11 px-4 text-xs uppercase tracking-[0.18em] border transition-all ${
     active ? "bg-foreground text-background border-foreground" : "border-foreground/20 hover:border-foreground/60"
   }`;
 
@@ -190,18 +190,26 @@ export function UnitExplorer() {
                     {roomsLabel(u)}
                     {u.kind === "penthouse" && ` · ${t("Floor")} ${u.floors}`}
                   </p>
-                  <div className="mt-5 flex items-center justify-between gap-3">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                     <ItemLink
                       item={u}
-                      className="text-[11px] uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1"
+                      className="min-h-11 text-xs uppercase tracking-[0.18em] text-stone-warm hover:text-foreground inline-flex items-center gap-1"
                     >
                       {t("View details")} <ArrowRight className="size-3" />
                     </ItemLink>
+                    <Link
+                      to="/contact"
+                      search={{ unit: u.slug }}
+                      aria-label={`${t("Request price")}: ${u.name}, ${u.area} m²`}
+                      className="min-h-11 text-xs uppercase tracking-[0.18em] text-foreground/75 hover:text-foreground underline underline-offset-4 decoration-foreground/30 inline-flex items-center"
+                    >
+                      {t("Request price")}
+                    </Link>
                     <button
                       type="button"
                       onClick={() => toggle(u.slug)}
                       aria-pressed={selected}
-                      className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-colors ${
+                      className={`min-h-11 inline-flex items-center gap-1.5 border px-3.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
                         selected ? "bg-foreground text-background border-foreground" : "border-foreground/25 hover:border-foreground/60"
                       }`}
                     >
@@ -247,7 +255,7 @@ function CompareTable({ a, b }: { a: Item; b: Item }) {
     // Penthouse room counts are not stated on their cards, so the table shows a dash there.
     { label: t("Rooms"), va: a.kind === "penthouse" ? "—" : roomsLabel(a), vb: b.kind === "penthouse" ? "—" : roomsLabel(b) },
     { label: t("Area"), va: `${a.area} m²`, vb: `${b.area} m²` },
-    { label: t("Floors"), va: a.floors ?? t("On request"), vb: b.floors ?? t("On request") },
+    { label: t("Floors"), va: a.floors ?? t("To be confirmed"), vb: b.floors ?? t("To be confirmed") },
   ];
   return (
     <div className="mt-6 overflow-x-auto">
