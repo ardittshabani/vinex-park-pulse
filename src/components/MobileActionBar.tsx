@@ -24,7 +24,7 @@ export function MobileActionBar() {
     ? `${t("Hello, I would like the price for")} ${unitLabel} (${unit.area} m²).`
     : t("Hello, I'm interested in Vinex Park.");
   const item =
-    "flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] uppercase tracking-[0.16em] text-cream active:bg-cream/10";
+    "flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] uppercase tracking-[0.14em] text-cream active:bg-cream/10";
   return (
     <nav
       aria-label={t("Quick contact")}

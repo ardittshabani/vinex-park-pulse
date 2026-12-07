@@ -32,7 +32,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="size-9 grid place-items-center border border-foreground/15 hover:border-foreground/40 transition-colors"
+                  className="size-11 grid place-items-center border border-foreground/15 hover:border-foreground/40 transition-colors"
                 >
                   <Icon className="size-3.5" />
                 </a>
@@ -43,14 +43,14 @@ export function SiteFooter() {
 
         <div className="md:col-span-2">
           <div className="eyebrow">{t("Explore")}</div>
-          <ul className="mt-5 space-y-2.5 text-sm">
-            <li><Link to="/about" className="text-foreground/75 hover:text-foreground">{t("About")}</Link></li>
-            <li><Link to="/mall" className="text-foreground/75 hover:text-foreground">{t("The Mall")}</Link></li>
-            <li><Link to="/residences" className="text-foreground/75 hover:text-foreground">{t("Residences")}</Link></li>
-            <li><Link to="/park" className="text-foreground/75 hover:text-foreground">{t("Park")}</Link></li>
-            <li><Link to="/infrastructure" className="text-foreground/75 hover:text-foreground">{t("Infrastructure")}</Link></li>
-            <li><Link to="/location" className="text-foreground/75 hover:text-foreground">{t("Location")}</Link></li>
-            <li><Link to="/gallery" className="text-foreground/75 hover:text-foreground">{t("Gallery")}</Link></li>
+          <ul className="mt-3 md:mt-5 md:space-y-2.5 text-sm">
+            <li><Link to="/about" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("About")}</Link></li>
+            <li><Link to="/mall" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("The Mall")}</Link></li>
+            <li><Link to="/residences" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("Residences")}</Link></li>
+            <li><Link to="/park" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("Park")}</Link></li>
+            <li><Link to="/infrastructure" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("Infrastructure")}</Link></li>
+            <li><Link to="/location" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("Location")}</Link></li>
+            <li><Link to="/gallery" className="inline-flex min-h-11 md:min-h-0 items-center text-foreground/75 hover:text-foreground">{t("Gallery")}</Link></li>
           </ul>
         </div>
 
@@ -65,10 +65,10 @@ export function SiteFooter() {
 
         <div className="md:col-span-3">
           <div className="eyebrow">{t("Contact")}</div>
-          <ul className="mt-5 space-y-2 text-sm text-foreground/75">
-            <li>Rr. Preshevës, 61000 Viti, Kosovë</li>
-            <li><a href="tel:+38344874177" className="hover:text-foreground">+383 44 874 177</a></li>
-            <li><a href="mailto:vinexshpk@gmail.com" className="hover:text-foreground">vinexshpk@gmail.com</a></li>
+          <ul className="mt-3 md:mt-5 md:space-y-2 text-sm text-foreground/75">
+            <li className="py-2 md:py-0">Rr. Preshevës, 61000 Viti, Kosovë</li>
+            <li><a href="tel:+38344874177" className="inline-flex min-h-11 md:min-h-0 items-center hover:text-foreground">+383 44 874 177</a></li>
+            <li><a href="mailto:vinexshpk@gmail.com" className="inline-flex min-h-11 md:min-h-0 items-center hover:text-foreground">vinexshpk@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function SiteFooter() {
         {/* On phones, extra room below so the floating "Ask Vinex Park" button never covers this row */}
         <div className="container-luxe pt-5 pb-[4.5rem] md:pb-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-foreground/75">
           <div>© {new Date().getFullYear()} Vinex Park. {t("All rights reserved.")}</div>
-          <Link to="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
+          <Link to="/privacy" className="inline-flex min-h-11 md:min-h-0 items-center hover:text-foreground">{t("Privacy")}</Link>
         </div>
       </div>
     </footer>

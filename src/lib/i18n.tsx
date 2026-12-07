@@ -604,6 +604,7 @@ const SQ: Record<string, string> = {
   "All units": "Të gjitha njësitë",
   "Studio": "Studio",
   "Penthouse": "Penthouse",
+  "Apartment": "Banesa",
   "Inquire": "Pyet",
   "Amenities": "Komoditetet",
   "Every day, considered.": "Çdo ditë, e menduar.",
@@ -623,6 +624,7 @@ const SQ: Record<string, string> = {
   "Early reservations have access to the best floors, orientations and pricing.":
     "Rezervimet e hershme kanë qasje në katet, orientimet dhe çmimet më të mira.",
   "Book a private viewing": "Rezervo një vizitë private",
+  "I would like to book a private viewing of Vinex Park.": "Dëshiroj të rezervoj një vizitë private në Vinex Park.",
 
   // ===== Mall =====
   "Where the city slows down.": "Aty ku qyteti ngadalëson.",
@@ -755,6 +757,12 @@ const SQ: Record<string, string> = {
   "Page not found": "Faqja nuk u gjet",
   "The page you're looking for doesn't exist.": "Faqja që po kërkoni nuk ekziston.",
   "Return home": "Kthehu në ballinë",
+  "Something went wrong": "Diçka shkoi keq",
+  "Try refreshing or head back home.": "Provoni ta rifreskoni faqen ose kthehuni në ballinë.",
+  "Try again": "Provo përsëri",
+  "Go home": "Në ballinë",
+  "Apartment not found": "Banesa nuk u gjet",
+  "Back to residences": "Kthehu te banesat",
 
   // ===== Contract details form =====
   "Contract details": "Të dhënat për kontratë",
@@ -807,6 +815,44 @@ const SQ: Record<string, string> = {
   "Unable to send details": "Të dhënat nuk mund të dërgohen",
 };
 
+/** Page titles (set in each route's head) and their Albanian versions. */
+const TITLES_SQ: Record<string, string> = {
+  "Vinex Park — Where innovation meets nature": "Vinex Park — Ku inovacioni takohet me natyrën",
+  "About — Vinex Park": "Rreth nesh — Vinex Park",
+  "Contact & Leasing — Vinex Park": "Kontakti dhe qiradhënia — Vinex Park",
+  "Contract details — Vinex Park": "Të dhënat për kontratë — Vinex Park",
+  "Gallery — Vinex Park": "Galeria — Vinex Park",
+  "Infrastructure — Heat pumps, waste lift & parking | Vinex Park":
+    "Infrastruktura — Pompa termike, ashensor për mbeturina dhe parking | Vinex Park",
+  "Location — Vinex Park, Viti": "Lokacioni — Vinex Park, Viti",
+  "News & Events — Vinex Park": "Lajme dhe ngjarje — Vinex Park",
+  "Park & Recreation — Vinex Park, Viti": "Parku dhe rekreacioni — Vinex Park, Viti",
+  "Privacy — Vinex Park": "Privatësia — Vinex Park",
+  "Qendra Tregtare — Vinex Park": "Qendra Tregtare — Vinex Park",
+  "Residences — Vinex Park": "Banesat — Vinex Park",
+};
+const TITLES_EN = Object.fromEntries(Object.entries(TITLES_SQ).map(([en, sq]) => [sq, en]));
+
+/** Keeps the tab title in the chosen language. Edits the title's text node in place, so the
+    router can still update it on navigation; the observer then translates the new title. */
+function useTitleLanguage(lang: Lang) {
+  useEffect(() => {
+    const el = document.querySelector("title");
+    if (!el) return;
+    const apply = () => {
+      const node = el.firstChild;
+      if (!node || node.nodeType !== Node.TEXT_NODE) return;
+      const cur = node.nodeValue ?? "";
+      const next = lang === "sq" ? TITLES_SQ[cur] : TITLES_EN[cur];
+      if (next && next !== cur) node.nodeValue = next;
+    };
+    apply();
+    const obs = new MutationObserver(apply);
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+    return () => obs.disconnect();
+  }, [lang]);
+}
+
 const LangContext = createContext<{
   lang: Lang;
   setLang: (l: Lang) => void;
@@ -837,6 +883,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     if (typeof document !== "undefined") document.documentElement.lang = l === "sq" ? "sq" : "en";
   };
+
+  useTitleLanguage(lang);
 
   const t = (s: string) => (lang === "sq" ? (SQ[s] ?? s) : s);
 

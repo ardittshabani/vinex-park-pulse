@@ -39,12 +39,7 @@ export const Route = createFileRoute("/residences_/$slug")({
       links: [{ rel: "canonical", href: url }],
     };
   },
-  notFoundComponent: () => (
-    <div className="container-luxe section-y pt-40">
-      <h1 className="text-4xl">Apartment not found</h1>
-      <Link to="/residences" className="mt-6 inline-block underline">Back to residences</Link>
-    </div>
-  ),
+  notFoundComponent: UnitNotFound,
   component: ResidencePage,
 });
 
@@ -211,5 +206,15 @@ function PenthousePage({ p }: { p: Penthouse }) {
         </div>
       </section>
     </>
+  );
+}
+
+function UnitNotFound() {
+  const { t } = useT();
+  return (
+    <div className="container-luxe section-y pt-40">
+      <h1 className="text-4xl">{t("Apartment not found")}</h1>
+      <Link to="/residences" className="mt-6 inline-flex min-h-11 items-center underline">{t("Back to residences")}</Link>
+    </div>
   );
 }
