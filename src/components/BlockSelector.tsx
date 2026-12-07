@@ -343,6 +343,7 @@ export function BlockSelector() {
                 corridor={B2_CORRIDOR}
                 corridorLabel={B2_CORRIDOR_LABEL}
                 stairs={B2_STAIRS}
+                upright
                 picked={picked["Block 2"]}
                 onPick={(slug) => pick("Block 2", slug)}
                 caption={t("Assembled from the plans of the three types. Diagram, not to scale.")}
@@ -406,6 +407,7 @@ function Plate({
   corridor,
   corridorLabel,
   stairs,
+  upright = false,
   picked,
   onPick,
   caption,
@@ -418,6 +420,8 @@ function Plate({
   corridor?: string;
   corridorLabel?: [number, number];
   stairs?: string;
+  /** A tall plate: drawn as a narrow column, with the corridor and stair labels turned to run along it. */
+  upright?: boolean;
   picked: string | null;
   onPick: (slug: string) => void;
   caption: string;
@@ -426,13 +430,20 @@ function Plate({
   const treads = `treads${useId().replace(/[^\w-]/g, "")}`;
   const list = BLOCK_UNITS[block];
   // Labels keep the same on-screen size whatever the drawing's units
-  const labelSize = (Number(viewBox.split(" ")[2]) * 15) / 362;
+  const labelSize = (Number(viewBox.split(" ")[2]) * 15) / (upright ? 190 : 362);
   const core = (points: string, label: string, fill: string, at = centroid(points)) => {
     const [cx, cy] = at;
     return (
       <g aria-hidden>
         <polygon points={points} fill={fill} stroke="var(--espresso)" strokeOpacity={0.55} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-        <text className="core-label" x={cx} y={cy + labelSize / 4} textAnchor="middle" style={{ fontSize: labelSize * 0.62 }}>
+        <text
+          className="core-label"
+          x={cx}
+          y={cy + labelSize / 4}
+          textAnchor="middle"
+          transform={upright ? `rotate(-90 ${cx} ${cy})` : undefined}
+          style={{ fontSize: labelSize * 0.62 }}
+        >
           {label}
         </text>
       </g>
@@ -441,7 +452,10 @@ function Plate({
   return (
     <>
       <figure>
-        <svg viewBox={viewBox} className="w-full h-auto" role="group" aria-label={t(`${block} floor plan`)}>
+        <svg
+          viewBox={viewBox}
+          className={upright ? "mx-auto block h-auto w-full max-w-[11.5rem] sm:max-w-[13rem]" : "w-full h-auto"}
+          role="group" aria-label={t(`${block} floor plan`)}>
           {/* Context: the building ring, as drawn in the catalogue */}
           {context.map((points, i) => (
             <polygon
@@ -463,7 +477,13 @@ function Plate({
           />
           {stairs && (
             <defs>
-              <pattern id={treads} patternUnits="userSpaceOnUse" width={10} height={10}>
+              <pattern
+                id={treads}
+                patternUnits="userSpaceOnUse"
+                width={10}
+                height={10}
+                patternTransform={upright ? "rotate(90)" : undefined}
+              >
                 <rect width={10} height={10} fill="var(--card)" />
                 <line x1={0} y1={0} x2={0} y2={10} stroke="var(--espresso)" strokeOpacity={0.35} strokeWidth={1} vectorEffect="non-scaling-stroke" />
               </pattern>
