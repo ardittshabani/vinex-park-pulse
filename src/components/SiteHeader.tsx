@@ -21,7 +21,7 @@ function LangSwitch() {
   const { lang, setLang, t } = useT();
   // At least 24x24px targets (WCAG 2.5.8); the active language is underlined, not only darker.
   const btn = (l: Lang) =>
-    `inline-flex min-h-7 min-w-8 items-center justify-center px-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-foreground ${
+    `inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-foreground ${
       lang === l ? "text-foreground underline decoration-stone-warm underline-offset-4" : "text-foreground/75"
     }`;
   return (

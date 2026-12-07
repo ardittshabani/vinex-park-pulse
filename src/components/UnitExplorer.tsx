@@ -104,7 +104,7 @@ export function UnitExplorer() {
 
   // Bring the comparison into view once two units are chosen (on phones it sits far below the grid).
   useEffect(() => {
-    if (picked.length === 2) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (picked.length === 2) panelRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   }, [picked]);
 
   const list = useMemo(() => {

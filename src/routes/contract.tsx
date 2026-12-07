@@ -152,7 +152,7 @@ function ContractForm({ defaultUnit }: { defaultUnit?: string }) {
         setSent(true);
         // Do not keep personal details in the page once they are saved.
         formRef.current?.reset();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       } else {
         setFailure(
           t(
