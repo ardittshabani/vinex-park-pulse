@@ -41,10 +41,11 @@ export function ChatWidget() {
         // Start downloading the panel as soon as the visitor shows intent.
         onPointerEnter={() => setLoaded(true)}
         onFocus={() => setLoaded(true)}
-        className={`fixed z-40 right-4 md:right-5 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-24 inline-flex items-center gap-2 rounded-full bg-gold text-charcoal shadow-xl h-12 px-4 hover:bg-cream transition-colors ${open ? "hidden" : ""}`}
+        className={`fixed z-40 right-4 md:right-5 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-24 inline-flex items-center justify-center gap-2 rounded-full bg-gold text-charcoal shadow-xl size-12 md:w-auto md:px-4 hover:bg-cream transition-colors ${open ? "hidden" : ""}`}
       >
-        <Sparkles className="size-4" aria-hidden />
-        <span className="text-xs uppercase tracking-[0.16em]">{t("Ask Vinex Park")}</span>
+        <Sparkles className="size-5 md:size-4" aria-hidden />
+        {/* On phones the button is a round icon so it covers less of the page; the name stays for screen readers. */}
+        <span className="sr-only md:not-sr-only text-xs uppercase tracking-[0.16em]">{t("Ask Vinex Park")}</span>
       </button>
       {loaded && (
         <Suspense fallback={null}>
