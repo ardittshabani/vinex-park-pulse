@@ -83,7 +83,7 @@ function UnitPage() {
               { label: t("Type"), value: u.name },
               { label: t("Rooms"), value: t(rooms) },
               { label: t("Area"), value: `${u.area} m²` },
-              { label: t("Floors"), value: u.floors ?? t("On request") },
+              { label: t("Floors"), value: u.floors ?? t("To be confirmed") },
               ...(u.status
                 ? [{ label: t("Status"), value: t(u.status === "available" ? "Available" : u.status === "reserved" ? "Reserved" : "Sold") }]
                 : []),

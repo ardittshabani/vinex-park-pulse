@@ -91,6 +91,7 @@ const SQ: Record<string, string> = {
   "All residences": "Të gjitha banesat",
   "Price": "Çmimi",
   "On request": "Me kërkesë",
+  "To be confirmed": "Për t'u konfirmuar",
   "Features": "Karakteristikat",
   "Request price": "Kërko çmimin",
   "Next type": "Tipi tjetër",
