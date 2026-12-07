@@ -302,7 +302,7 @@ export function BlockSelector() {
                 aria-controls={`bk-slide-${i}`}
                 onClick={() => go(i)}
                 className={`min-h-11 text-sm transition-colors ${
-                  i === active ? "text-foreground" : "text-foreground/60 hover:text-foreground"
+                  i === active ? "text-foreground" : "text-foreground/75 hover:text-foreground"
                 }`}
               >
                 {t(b)}

@@ -102,7 +102,7 @@ function UnitPage() {
                 <li key={f} className="flex gap-3 text-foreground/80"><Check className="size-4 mt-1 text-stone-warm shrink-0" />{t(f)}</li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-foreground/60">{t("Prices are shared per apartment, on request. Request this unit and our team will send you the current price by phone, WhatsApp or email.")}</p>
+            <p className="mt-8 text-sm text-foreground/75">{t("Prices are shared per apartment, on request. Request this unit and our team will send you the current price by phone, WhatsApp or email.")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" search={{ unit: u.slug }} className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-foreground text-background px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-stone-warm transition-colors">
                 {t("Request price")} <ArrowRight className="size-3.5" />
@@ -186,7 +186,7 @@ function PenthousePage({ p }: { p: Penthouse }) {
             ))}
           </dl>
           <div className="lg:col-span-6">
-            <p className="text-sm text-foreground/60">
+            <p className="text-sm text-foreground/75">
               {t("Prices are shared per apartment, on request. Request this unit and our team will send you the current price by phone, WhatsApp or email.")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
