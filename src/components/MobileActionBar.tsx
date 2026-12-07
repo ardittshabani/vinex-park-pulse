@@ -47,7 +47,7 @@ export function MobileActionBar() {
           <Send className="size-4" /> {t("Request price")}
         </Link>
       ) : onContact ? (
-        <a href="#top" className={item} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+        <a href="#top" className={item} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
           <Send className="size-4" /> {t("Inquire")}
         </a>
       ) : (

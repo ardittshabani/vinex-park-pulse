@@ -61,18 +61,18 @@ const CSS = `
 .vh-scene { opacity: 0; transition: opacity 1.2s ease; }
 .vh-scene[data-on="true"] { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .vh-play .vh-curtain { animation: vh-curtain 1.3s cubic-bezier(.6,0,.2,1) .35s both; }
+  .vh-play .vh-curtain { animation: vh-curtain 1s cubic-bezier(.6,0,.2,1) .2s both; }
   .vh-play .vh-title {
     -webkit-mask-size: 100% 0.13em; mask-size: 100% 0.13em;
     -webkit-mask-repeat: repeat-y; mask-repeat: repeat-y;
-    animation: vh-slabs 1.6s cubic-bezier(.65,0,.25,1) 2s both;
+    animation: vh-slabs 1.6s cubic-bezier(.65,0,.25,1) 1s both;
   }
-  .vh-play .vh-sub { animation: vh-rise 1.1s cubic-bezier(.16,1,.3,1) 3.05s both; }
+  .vh-play .vh-sub { animation: vh-rise 1.1s cubic-bezier(.16,1,.3,1) 2s both; }
   .vh-play .vh-cta > div > * { animation: vh-rise 0.9s cubic-bezier(.16,1,.3,1) both; }
-  .vh-play .vh-cta > div > :nth-child(1) { animation-delay: 3.45s; }
-  .vh-play .vh-cta > div > :nth-child(2) { animation-delay: 3.55s; }
-  .vh-play .vh-cta > div > :nth-child(3) { animation-delay: 3.65s; }
-  .vh-play .vh-place { animation: vh-fade 1.4s ease 4.1s both; }
+  .vh-play .vh-cta > div > :nth-child(1) { animation-delay: 2.3s; }
+  .vh-play .vh-cta > div > :nth-child(2) { animation-delay: 2.4s; }
+  .vh-play .vh-cta > div > :nth-child(3) { animation-delay: 2.5s; }
+  .vh-play .vh-place { animation: vh-fade 1.4s ease 2.9s both; }
 }
 @keyframes vh-curtain { to { opacity: 0; visibility: hidden; } }
 @keyframes vh-slabs {
