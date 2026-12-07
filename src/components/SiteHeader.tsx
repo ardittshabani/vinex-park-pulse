@@ -124,11 +124,19 @@ export function SiteHeader({ transparentOnTop: _t = false }: { transparentOnTop?
 
         <div className="hidden lg:flex items-center gap-6">
           <LangSwitch />
+          {/* Room for it beside the nine links (in Albanian) only from 2xl up */}
+          <Link to="/contact" className="hidden 2xl:inline-flex items-center h-10 whitespace-nowrap px-4 bg-foreground text-background text-[11px] uppercase tracking-[0.18em] hover:bg-stone-warm transition-colors">
+            {t("Request price")}
+          </Link>
         </div>
 
         <div className="lg:hidden flex items-center gap-4">
           <LangSwitch />
-          <button ref={menuButtonRef} type="button" onClick={() => setOpen(true)} className="p-2 text-foreground" aria-label={t("Open menu")} aria-expanded={open}>
+          {/* Tablets have no bottom action bar, so the main action sits in the header */}
+          <Link to="/contact" className="hidden md:inline-flex items-center h-10 whitespace-nowrap px-4 bg-foreground text-background text-[11px] uppercase tracking-[0.18em] hover:bg-stone-warm transition-colors">
+            {t("Request price")}
+          </Link>
+          <button ref={menuButtonRef} type="button" onClick={() => setOpen(true)} className="grid size-11 place-items-center text-foreground" aria-label={t("Open menu")} aria-expanded={open}>
             <Menu className="size-5" />
           </button>
         </div>
