@@ -430,7 +430,7 @@ function Plate({
   const treads = `treads${useId().replace(/[^\w-]/g, "")}`;
   const list = BLOCK_UNITS[block];
   // Labels keep the same on-screen size whatever the drawing's units
-  const labelSize = (Number(viewBox.split(" ")[2]) * 15) / (upright ? 190 : 362);
+  const labelSize = (Number(viewBox.split(" ")[2]) * 15) / (upright ? 150 : 362);
   const core = (points: string, label: string, fill: string, at = centroid(points)) => {
     const [cx, cy] = at;
     return (
@@ -454,7 +454,7 @@ function Plate({
       <figure>
         <svg
           viewBox={viewBox}
-          className={upright ? "mx-auto block h-auto w-full max-w-[11.5rem] sm:max-w-[13rem]" : "w-full h-auto"}
+          className={upright ? "mx-auto block h-auto w-full max-w-[8.5rem] sm:max-w-[9.5rem]" : "w-full h-auto"}
           role="group" aria-label={t(`${block} floor plan`)}>
           {/* Context: the building ring, as drawn in the catalogue */}
           {context.map((points, i) => (
