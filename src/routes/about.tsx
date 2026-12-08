@@ -14,13 +14,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Vinex sh.p.k. — the developer behind Vinex Park: sustainable construction, modern design, in harmony with nature.",
+          "Vinex sh.p.k. — the investor behind Vinex Park: modern, sustainable spaces in Viti, in harmony with nature.",
       },
       { property: "og:title", content: "About Vinex Park" },
       {
         property: "og:description",
         content:
-          "Vinex sh.p.k. — sustainable construction and modern design at Vinex Park in Viti.",
+          "Vinex sh.p.k. invests in Vinex Park in Viti: modern, sustainable spaces in harmony with nature.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -72,7 +72,7 @@ function AboutPage() {
       <CinematicHero
         title={t("The team behind Vinex Park.")}
         subtitle={t(
-          "A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.",
+          "A long-term investment by Vinex sh.p.k. in Viti — modern, sustainable spaces in harmony with nature.",
         )}
         location={t("Viti, Kosovo")}
         photo={photos.facade}
@@ -111,7 +111,7 @@ function AboutPage() {
           </>
         }
         rows={[
-          { label: t("Developer"), value: "Vinex sh.p.k." },
+          { label: t("Investor"), value: "Vinex sh.p.k." },
           { label: t("Project"), value: "Vinex Park" },
           { label: t("Location"), value: "Viti, Kosovo" },
           { label: t("Catalog"), value: "2026" },
