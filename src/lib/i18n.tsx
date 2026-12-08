@@ -275,8 +275,8 @@ const SQ: Record<string, string> = {
   "units shown": "njësi të shfaqura",
 
   // About
-  "A long-term vision by Vinex sh.p.k. — a Kosovar developer building modern, sustainable spaces in harmony with the landscape.":
-    "Një vizion afatgjatë nga Vinex sh.p.k. — një zhvillues kosovar që ndërton hapësira moderne dhe të qëndrueshme në harmoni me natyrën.",
+  "A long-term investment by Vinex sh.p.k. in Viti — modern, sustainable spaces in harmony with nature.":
+    "Një investim afatgjatë i Vinex sh.p.k. në Viti — hapësira moderne dhe të qëndrueshme në harmoni me natyrën.",
   "About Vinex": "Rreth Vinex",
   "Sustainable construction, modern design.": "Ndërtim i qëndrueshëm, dizajn modern.",
   "At Vinex Park we take pride in delivering exceptional, sustainable construction. With many years of experience in the industry, we specialise in high-quality, innovative buildings that meet our clients' needs and the demands of modern design.":
@@ -285,7 +285,7 @@ const SQ: Record<string, string> = {
     "Ekipi ynë i arkitektëve, inxhinierëve dhe profesionistëve të aftë të ndërtimit punon ngushtë me çdo klient për të siguruar që çdo projekt të përfundojë në kohë, brenda buxhetit dhe me standardet më të larta të cilësisë — qoftë ndërtim komercial, rezidencial apo industrial.",
   "From the initial design phase through to final construction, we focus on personalised service, advanced technologies and sustainable building practices, so our projects stand the test of time. At Vinex, we don't just build buildings — we create spaces that inspire and support communities and businesses in harmony with nature.":
     "Nga faza fillestare e projektimit deri në ndërtimin përfundimtar, ne fokusohemi në ofrimin e shërbimeve të personalizuara, teknologjive më të avancuara dhe praktikave të qëndrueshme të ndërtimit, që projektet tona t'i qëndrojnë testit të kohës. Në Vinex, ne nuk ndërtojmë vetëm ndërtesa — ne krijojmë hapësira që frymëzojnë dhe mbështesin komunitetet dhe bizneset në harmoni me natyrën.",
-  "Developer": "Zhvilluesi",
+  "Investor": "Investitori",
   "Project": "Projekti",
   "What sets the project apart.": "Çfarë e dallon projektin.",
   "Six commitments that show up in the floor plans, the technical specs and the public spaces.":
