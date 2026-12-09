@@ -9,7 +9,6 @@ import tourVideo from "@/assets/vinex-tour-720.mp4";
 import tourPoster from "@/assets/vinex-tour-poster.webp";
 import { useT } from "@/lib/i18n";
 import { VideoTourModal } from "@/components/VideoTourModal";
-import { units as catalogUnits } from "@/lib/units";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { SITE_URL } from "@/lib/site";
 
@@ -62,15 +61,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Source: Vinex Park Katalogu 2026 (see src/lib/units.ts)
-const unitMix = catalogUnits.map((u) => ({
-  slug: u.slug,
-  block: u.block,
-  type: u.name,
-  rooms: `${u.bedrooms}-bedroom`,
-  size: `${u.area} m²`,
-}));
-
 function Index() {
   const { t } = useT();
   return (
@@ -89,7 +79,11 @@ function Index() {
             {t("Browse residences")} <ArrowRight className="size-3.5" />
           </Link>
           {/* The second action is a contact one: About is one tap away in the menu. */}
-          <Link to="/contact" search={{ topic: "viewing" }} className="btn-ghost sm:w-auto text-cream">
+          <Link
+            to="/contact"
+            search={{ topic: "viewing" }}
+            className="btn-ghost sm:w-auto text-cream"
+          >
             {t("Book a private viewing")}
           </Link>
           <VideoTourModal poster={tourPoster} videoSrc={tourVideo} />
@@ -126,53 +120,6 @@ function Index() {
           { label: t("City park"), value: t("Parku i Qytetit") },
         ]}
       />
-
-      <section className="border-y border-foreground/10 bg-secondary/50">
-        <div className="container-luxe section-y">
-          <div className="grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <div className="eyebrow">{t("Unit mix")}</div>
-              <h2 className="mt-4 text-4xl md:text-5xl text-balance">
-                {t("17 plans in Blocks 1, 2 and 3.")}
-              </h2>
-              <p className="mt-6 text-foreground/70 max-w-sm">
-                {t(
-                  "From 1-bedroom homes of 61 m² to 3-bedroom residences of 137 m². In Blocks 1 and 2, every type runs across floors 1 to 9.",
-                )}
-              </p>
-              <Link
-                to="/residences"
-                className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground hover:text-stone-warm"
-              >
-                {t("Full unit explorer")} <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
-            <div className="lg:col-span-8">
-              <div className="border-t border-foreground/20">
-                <div className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3 text-[11px] uppercase tracking-[0.16em] text-foreground/75 border-b border-foreground/15">
-                  <span>{t("Block")}</span>
-                  <span>{t("Type")}</span>
-                  <span>{t("Rooms")}</span>
-                  <span>{t("Area")}</span>
-                </div>
-                {unitMix.map((u) => (
-                  <Link
-                    key={u.slug}
-                    to="/residences/$slug"
-                    params={{ slug: u.slug }}
-                    className="grid grid-cols-[0.9fr_0.8fr_1fr_1fr] gap-4 py-3.5 border-b border-foreground/10 items-baseline transition-colors duration-200 hover:bg-gold/10"
-                  >
-                    <span className="text-sm text-foreground/70">{t(u.block)}</span>
-                    <span className="text-sm font-medium">{u.type}</span>
-                    <span className="text-sm text-foreground/80">{t(u.rooms)}</span>
-                    <span className="mono-stat text-sm">{u.size}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="container-luxe section-y">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
