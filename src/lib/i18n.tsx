@@ -407,6 +407,8 @@ const SQ: Record<string, string> = {
   "Aerial render of Qendra Tregtare at Vinex Park": "Pamje ajrore e Qendrës Tregtare në Vinex Park",
   "Aerial view of the city park inside Vinex Park": "Pamje ajrore e parkut të qytetit brenda Vinex Park",
   "Block render": "Pamje e bllokut",
+  "Choose your apartment": "Zgjidhni banesën tuaj",
+  "From the whole complex to your home.": "Nga i gjithë kompleksi, te shtëpia juaj.",
   "Façade": "Fasada",
   "Façade of the residential blocks at Vinex Park": "Fasada e blloqeve të banimit në Vinex Park",
   "Gallery": "Galeria",
