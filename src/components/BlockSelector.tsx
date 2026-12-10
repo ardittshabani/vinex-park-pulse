@@ -188,7 +188,11 @@ export function BlockSelector() {
   const [kx, ky] = SITE_CENTRES[active];
 
   return (
-    <section className="container-luxe section-y" aria-roledescription="carousel">
+    <section
+      id="choose-apartment"
+      className="container-luxe section-y scroll-mt-16"
+      aria-roledescription="carousel"
+    >
       <style>{CSS}</style>
       <div className="grid lg:grid-cols-12 gap-x-16 gap-y-8 items-start">
         <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
