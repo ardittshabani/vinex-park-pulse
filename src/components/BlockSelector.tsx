@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useT } from "@/lib/i18n";
@@ -11,8 +19,17 @@ import {
   PLATE_VIEWBOX,
   SITE_VIEWBOX,
 } from "@/lib/block1-plate";
-import { B2_BLOCK, B2_CORRIDOR, B2_CORRIDOR_LABEL, B2_STAIRS, B2_UNITS, B2_VIEWBOX } from "@/lib/block2-plate";
+import {
+  B2_BLOCK,
+  B2_CORRIDOR,
+  B2_CORRIDOR_LABEL,
+  B2_STAIRS,
+  B2_UNITS,
+  B2_VIEWBOX,
+} from "@/lib/block2-plate";
 import { B3_BLOCK, B3_UNITS, B3_VIEWBOX } from "@/lib/block3-plate";
+import { getPlan } from "@/lib/floorplans";
+import { PlanStage } from "@/components/PlanStage";
 
 /**
  * "Choose your apartment", one block per slide: swipe (or tap a tab, an arrow or the key plan)
@@ -179,7 +196,12 @@ export function BlockSelector() {
               (which would push the slides down mid-swipe); the current one fades in. */}
           <div className="grid">
             {BLOCKS.map((b, i) => (
-              <div key={b} className="bk-swap [grid-area:1/1]" data-on={i === active} aria-hidden={i !== active}>
+              <div
+                key={b}
+                className="bk-swap [grid-area:1/1]"
+                data-on={i === active}
+                aria-hidden={i !== active}
+              >
                 <h2 className="text-4xl md:text-5xl text-balance">
                   {t(`Choose your apartment in ${b}.`)}
                 </h2>
@@ -216,6 +238,16 @@ export function BlockSelector() {
                     </div>
                   )}
                 </dl>
+                {/* The chosen type's plan rises onto its stage, as on the unit page. */}
+                <div className="mt-5">
+                  <PlanStage
+                    key={unit.slug}
+                    compact
+                    rise
+                    furnished={getPlan(unit.slug, "furnished")}
+                    name={`${t(block)} · ${unit.name}`}
+                  />
+                </div>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to="/residences/$slug"
@@ -248,7 +280,11 @@ export function BlockSelector() {
               role="group"
               aria-label={t("Site plan")}
             >
-              <path className="key-ring" fillRule="evenodd" d={PLATE_RING.map((r) => `M${r}Z`).join("")} />
+              <path
+                className="key-ring"
+                fillRule="evenodd"
+                d={PLATE_RING.map((r) => `M${r}Z`).join("")}
+              />
               {SITE_BLOCKS.map((points, i) => (
                 <polygon
                   key={i}
@@ -262,12 +298,23 @@ export function BlockSelector() {
                 />
               ))}
               {SITE_CENTRES.map(([x, y], i) => (
-                <text key={i} className="key-n" x={x} y={y + 18} textAnchor="middle" opacity={i === active ? 0 : 1}>
+                <text
+                  key={i}
+                  className="key-n"
+                  x={x}
+                  y={y + 18}
+                  textAnchor="middle"
+                  opacity={i === active ? 0 : 1}
+                >
                   {i + 1}
                 </text>
               ))}
               {/* A marker glides to the chosen block */}
-              <g className="key-dot" style={{ transform: `translate(${kx}px, ${ky}px)` }} aria-hidden>
+              <g
+                className="key-dot"
+                style={{ transform: `translate(${kx}px, ${ky}px)` }}
+                aria-hidden
+              >
                 <circle className="key-halo" r={40} />
                 <circle className="key-pin" r={40} />
                 <text className="key-pin-n" y={18} textAnchor="middle">
@@ -277,8 +324,15 @@ export function BlockSelector() {
             </svg>
             <div className="min-w-0 grid">
               {BLOCKS.map((b, i) => (
-                <div key={b} className="bk-swap [grid-area:1/1] self-center" data-on={i === active} aria-hidden={i !== active}>
-                  <div className="text-xs uppercase tracking-[0.18em] text-foreground/75">{t(b)}</div>
+                <div
+                  key={b}
+                  className="bk-swap [grid-area:1/1] self-center"
+                  data-on={i === active}
+                  aria-hidden={i !== active}
+                >
+                  <div className="text-xs uppercase tracking-[0.18em] text-foreground/75">
+                    {t(b)}
+                  </div>
                   <div className="mt-1 text-sm leading-snug text-foreground/85">{t(STATUS[b])}</div>
                 </div>
               ))}
@@ -366,7 +420,10 @@ export function BlockSelector() {
 
           {/* Arrows and a swipe hint */}
           <div className="mt-5 flex items-center justify-between gap-4">
-            <p className={`text-xs text-foreground/75 transition-opacity ${moved ? "opacity-0" : ""}`} aria-hidden>
+            <p
+              className={`text-xs text-foreground/75 transition-opacity ${moved ? "opacity-0" : ""}`}
+              aria-hidden
+            >
               {t("Swipe to see Block 2 and Block 3")}{" "}
               <span className="bk-hint-arrow inline-block">→</span>
             </p>
@@ -435,7 +492,14 @@ function Plate({
     const [cx, cy] = at;
     return (
       <g aria-hidden>
-        <polygon points={points} fill={fill} stroke="var(--espresso)" strokeOpacity={0.55} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        <polygon
+          points={points}
+          fill={fill}
+          stroke="var(--espresso)"
+          strokeOpacity={0.55}
+          strokeWidth={1}
+          vectorEffect="non-scaling-stroke"
+        />
         <text
           className="core-label"
           x={cx}
@@ -454,8 +518,14 @@ function Plate({
       <figure>
         <svg
           viewBox={viewBox}
-          className={upright ? "mx-auto block h-auto w-full max-w-[8.5rem] sm:max-w-[9.5rem]" : "w-full h-auto"}
-          role="group" aria-label={t(`${block} floor plan`)}>
+          className={
+            upright
+              ? "mx-auto block h-auto w-full max-w-[8.5rem] sm:max-w-[9.5rem]"
+              : "w-full h-auto"
+          }
+          role="group"
+          aria-label={t(`${block} floor plan`)}
+        >
           {/* Context: the building ring, as drawn in the catalogue */}
           {context.map((points, i) => (
             <polygon
@@ -485,7 +555,16 @@ function Plate({
                 patternTransform={upright ? "rotate(90)" : undefined}
               >
                 <rect width={10} height={10} fill="var(--card)" />
-                <line x1={0} y1={0} x2={0} y2={10} stroke="var(--espresso)" strokeOpacity={0.35} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+                <line
+                  x1={0}
+                  y1={0}
+                  x2={0}
+                  y2={10}
+                  stroke="var(--espresso)"
+                  strokeOpacity={0.35}
+                  strokeWidth={1}
+                  vectorEffect="non-scaling-stroke"
+                />
               </pattern>
             </defs>
           )}
@@ -513,7 +592,13 @@ function Plate({
                     }
                   }}
                 />
-                <text className="sel-label" x={cx} y={cy + labelSize / 3} textAnchor="middle" style={{ fontSize: labelSize }}>
+                <text
+                  className="sel-label"
+                  x={cx}
+                  y={cy + labelSize / 3}
+                  textAnchor="middle"
+                  style={{ fontSize: labelSize }}
+                >
                   {n}
                 </text>
               </g>
